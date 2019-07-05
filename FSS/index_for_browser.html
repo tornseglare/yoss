@@ -1,0 +1,36 @@
+<html>
+<head>
+  <title>Your Own Screen Saver</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Adapted to run in ordinary browser -->
+  <script src="javascript.js"></script>
+</head>
+<style>
+body
+{
+  -webkit-user-select:none;
+  background-color: #005500;
+}
+#canvas
+{
+	position:absolute;
+	top:0px;
+	left:0px;
+}
+</style>
+<body onLoad="yossInit();">
+	<canvas id="canvas">
+	</canvas>
+</body>
+<script>
+function yossInit()
+{
+  // jsFileLoader.getFralla("Ostfralla", 42);
+    
+  // Initialize and start running the user-selected screen saver code.
+  init();
+}
+</script>
+</html>

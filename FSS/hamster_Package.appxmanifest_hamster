@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/2010/manifest">
+  <Identity Name="48472MadskullCreations.YourOwnScreenSaver" 
+            Version="1.0.0.0" 
+            Publisher="CN=E2A96497-0043-4688-BDC5-F9D656F015E6" />
+  <Properties>
+    <DisplayName>Your Own Screen Saver</DisplayName>
+    <PublisherDisplayName>Madskull Creations</PublisherDisplayName>
+    <Logo>yoss.png</Logo>
+  </Properties>
+  <Prerequisites>
+    <OSMinVersion>Windows.Desktop.10.0.0.0</OSMinVersion>
+    <OSMaxVersionTested>10.0.14393.0</OSMaxVersionTested>
+  </Prerequisites>
+  <Resources>
+    <Resource Language="" />
+  </Resources>
+  <Applications>
+    <Application Id="MyApp" StartPage="index.php">
+      <VisualElements DisplayName="Your Own Screen Saver" Description=""
+           Logo="yoss.png" SmallLogo="yoss.png"  
+           ForegroundText="dark" BackgroundColor="#FFFFFF">
+         <SplashScreen Image="yoss.png" />
+      </VisualElements>
+    </Application>
+  </Applications>
+</Package>

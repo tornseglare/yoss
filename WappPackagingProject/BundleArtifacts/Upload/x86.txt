@@ -1,0 +1,6 @@
+MainPackage=E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0_x86.appx
+SymbolPackage=E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0\WappPackagingProject_1.1.6.0_x86.appxsym
+ResourcePack=E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0_scale-100.appx
+ResourcePack=E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0_scale-125.appx
+ResourcePack=E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0_scale-150.appx
+ResourcePack=E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0_scale-400.appx

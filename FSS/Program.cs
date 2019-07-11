@@ -10,12 +10,14 @@ using CefSharp.WinForms;
 using CefSharp;
 using Windows.ApplicationModel;
 using Windows.Storage;
+using Microsoft.Win32;
 
 namespace FSS
 {
     static class Program
     {
         private static string pathToDocs = null;
+        private static ScreenSaver screenSaver = null;
 
         /// <summary>
         /// The main entry point for the application.
@@ -73,6 +75,8 @@ namespace FSS
         {
             FetchDocumentsPathAsync();
 
+            SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
+
             // Init cefsharp when app starts to avoid certain problems.
             {
                 CefSharp.Cef.EnableHighDPISupport();
@@ -99,7 +103,8 @@ namespace FSS
 
             try
             {
-                Application.Run(new ScreenSaver(arg));
+                screenSaver = new ScreenSaver(arg);
+                Application.Run(screenSaver);
             }
             catch (Exception ex)
             {
@@ -112,6 +117,11 @@ namespace FSS
                 objWriter.Write("Source: " + ex.Source);
                 objWriter.Write("StackTrace: " + ex.StackTrace);
                 objWriter.Close();
+            }
+            finally
+            {
+                // App finished running, do cleanup.
+                SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
             }
         }
 
@@ -127,6 +137,32 @@ namespace FSS
 #else
             pathToDocs = @"C:\\yoss";
 #endif
+        }
+
+        /**
+         * Lock, login, unlock, logout. We want to keep track of these events so the screen saver does not start while user have
+         * the lock screen or has not even logged in yet.
+         * 
+         * Still not working when user _start_ the computer, as we must assume user is starting the app from the start menu, 
+         * i.e we must assume we are logged in when starting. Which is not the case when the computer starts.
+         */
+        private static void SystemEvents_SessionSwitch(object sender, SessionSwitchEventArgs e)
+        {
+            if (screenSaver == null)
+                return;
+
+            if (e.Reason == SessionSwitchReason.SessionUnlock ||
+                e.Reason == SessionSwitchReason.SessionLogon)
+            {
+                // Console.WriteLine("Unlocking computer!" + e.Reason.ToString());
+                screenSaver.ComputerIsLocked = false;
+            }
+            else if (e.Reason == SessionSwitchReason.SessionLock ||
+                e.Reason == SessionSwitchReason.SessionLogoff)
+            {
+                // Console.WriteLine("Locking computer!" + e.Reason.ToString());
+                screenSaver.ComputerIsLocked = true;
+            }
         }
     }
 }

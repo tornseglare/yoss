@@ -18,6 +18,7 @@ using Windows.Storage;
 using Windows.ApplicationModel.Activation;
 using CefSharp.Handler;
 
+using System.Runtime.InteropServices;
 
 namespace FSS
 {
@@ -79,6 +80,8 @@ namespace FSS
 
     public partial class ScreenSaver : Form
     {
+        // protected SensEvents SensEvents = new SensEvents();
+
         protected System.Timers.Timer aTimer;
 
         private delegate void SafeCallDelegate();
@@ -104,6 +107,8 @@ namespace FSS
         public double maxProcessorLoad = 0.3;
         public static string javascriptToRun = "";
 
+        protected bool computerIsLocked = false;       // Set to true when it is locked, so we dont boot up the screen saver in lock mode.
+
         protected ChromiumWebBrowser browser = null;
         protected string urlToLoad = "app://local/index.html";
 
@@ -119,36 +124,11 @@ namespace FSS
 
         protected Boolean MaximizeInDebug = true; // false if you want the window "normal".
 
-        /**
-         * Setter which also save the value to the registry, and update value in jsFileLoader.
-         * It also reload the page in cefsharp so user can see the new screen saver immediately.
-         */
-        public string JavascriptToRun
+        /*static void OnSensLogonEvent(object sender, SensLogonEventArgs e)
         {
-            set
-            {
-                javascriptToRun = value;
-
-                string keyName = regPath + appName;
-                Registry.SetValue(keyName, "selectedJavascriptFileName", javascriptToRun);
-
-                jsFileLoader.userJavascriptFilePath = javascriptToRun;
-
-                if (browser != null)
-                {
-                    browser.Load(urlToLoad);
-
-                    // The browser cache do not reload the javascript, so we must force it.
-                    // https://magpcss.org/ceforum/viewtopic.php?f=7&t=293
-                    // 
-                    browser.Reload(true);
-                }
-            }
-            get
-            {
-                return javascriptToRun;
-            }
-        }
+            String date = DateTime.Now.ToString("M/d/yyyy hh:mm:ss tt");
+            Console.WriteLine("Type:" + e.Type + ", UserName:" + e.UserName + ", SessionId:" + e.SessionId + ", Date :" + date);
+        }*/
 
         /**
          * Constructor.
@@ -156,6 +136,8 @@ namespace FSS
         public ScreenSaver(string arg)
         {
             InitializeComponent();
+
+            // SensEvents.LogonEvent += OnSensLogonEvent;
 
             // When starting for the first time these values don't yet exist, so create them.
             CreateRegistryEntry();
@@ -226,6 +208,55 @@ namespace FSS
             // int a = 3 / b;
 
             VariousTests();
+        }
+
+        /**
+         * Setter which also save the value to the registry, and update value in jsFileLoader.
+         * It also reload the page in cefsharp so user can see the new screen saver immediately.
+         */
+        public string JavascriptToRun
+        {
+            set
+            {
+                javascriptToRun = value;
+
+                string keyName = regPath + appName;
+                Registry.SetValue(keyName, "selectedJavascriptFileName", javascriptToRun);
+
+                jsFileLoader.userJavascriptFilePath = javascriptToRun;
+
+                if (browser != null)
+                {
+                    browser.Load(urlToLoad);
+
+                    // The browser cache do not reload the javascript, so we must force it.
+                    // https://magpcss.org/ceforum/viewtopic.php?f=7&t=293
+                    // 
+                    browser.Reload(true);
+                }
+            }
+            get
+            {
+                return javascriptToRun;
+            }
+        }
+        public bool ComputerIsLocked
+        {
+            get
+            {
+                return computerIsLocked;
+            }
+            set
+            {
+                computerIsLocked = value;
+
+                // If screen saver is running and user locks, we should minimize.
+                if (computerIsLocked && State == States.Running)
+                {
+                    // Don't show balloon now, it pops up on the lock screen and looks buggy.
+                    TransitIntoMinimized(false);
+                }
+            }
         }
 
         /**
@@ -333,7 +364,8 @@ namespace FSS
                     }
                     else if (newState == States.Minimized)
                     {
-                        result = TransitIntoMinimized(false); // Don't show notification bubble during startup.
+                        // Better to see it flash by when starting for the first time. (people seem to forget where it gets minimized, and assume its broken.)
+                        result = TransitIntoMinimized();
                     }
                     break;
                 case States.Minimized:
@@ -392,8 +424,7 @@ namespace FSS
 
             notifyIcon1.Visible = true;
 
-            // Always visible, better to see it flash by when starting for the first time.
-            //if (showNotification)
+            if (showNotification)
             {
                 notifyIcon1.ShowBalloonTip(1000);
             }
@@ -466,8 +497,13 @@ namespace FSS
             return true;
         }
 
-        protected async void VariousTests()
+        protected void VariousTests()
         {
+            //System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBuffer
+            //System.ServiceProcess
+            //Windows.ApplicationModel.Background
+            //Windows.ApplicationModel.Background.SystemTriggerType.UserAway
+
             /*
             // Skicka med parametrar till en clickonce app.
             // https://robindotnet.wordpress.com/2010/03/21/how-to-pass-arguments-to-an-offline-clickonce-application/
@@ -682,7 +718,8 @@ namespace FSS
 
         private void ATimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            if (State == States.Minimized)
+            // Never start when computer is locked or user logged out. 
+            if (State == States.Minimized && computerIsLocked == false)
             {
                 uint idleTime = IdleTimeFinder.GetIdleTime();
                 Console.WriteLine("idleTime: " + idleTime);

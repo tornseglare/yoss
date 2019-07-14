@@ -17,8 +17,7 @@ using Windows.ApplicationModel;
 using Windows.Storage;
 using Windows.ApplicationModel.Activation;
 using CefSharp.Handler;
-
-using System.Runtime.InteropServices;
+using System.Management;
 
 namespace FSS
 {
@@ -112,7 +111,12 @@ namespace FSS
         protected ChromiumWebBrowser browser = null;
         protected string urlToLoad = "app://local/index.html";
 
+        // List of most performance counters:
+        //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
+        // Computer System Hardware Classes:
+        //  https://docs.microsoft.com/sv-se/windows/win32/cimwin32prov/computer-system-hardware-classes
         // https://stackoverflow.com/questions/278071/how-to-get-the-cpu-usage-in-c
+        // 
         protected PerformanceCounter cpuCounter = new PerformanceCounter("Processor", "% Processor Time", "_Total");
         protected int wannaStartCount = 0;
         protected double processorLoadAverage = 0.5; // Working up or down from 50%. 
@@ -173,7 +177,7 @@ namespace FSS
             // browser = new ChromiumWebBrowser("www.google.com");
             browser = new ChromiumWebBrowser(urlToLoad);
 
-            // Add our file loader for the javascript to call.
+            // Add our file loader for the javascript to call. (NOTE: No, it is not used for anything yet, but kept because it works.)
             jsFileLoader fl = new jsFileLoader();
             // fl.getFralla("Hej", 12);
             // fl.setFilePath("/");
@@ -223,17 +227,9 @@ namespace FSS
                 string keyName = regPath + appName;
                 Registry.SetValue(keyName, "selectedJavascriptFileName", javascriptToRun);
 
-                jsFileLoader.userJavascriptFilePath = javascriptToRun;
+                // jsFileLoader.userJavascriptFilePath = javascriptToRun;
 
-                if (browser != null)
-                {
-                    browser.Load(urlToLoad);
-
-                    // The browser cache do not reload the javascript, so we must force it.
-                    // https://magpcss.org/ceforum/viewtopic.php?f=7&t=293
-                    // 
-                    browser.Reload(true);
-                }
+                ReloadPage();
             }
             get
             {
@@ -256,6 +252,23 @@ namespace FSS
                     // Don't show balloon now, it pops up on the lock screen and looks buggy.
                     TransitIntoMinimized(false);
                 }
+            }
+        }
+
+        /**
+         * Reload the browser's page, ignoring cache to make sure an updated js-file gets loaded.
+         * 
+         */
+        protected void ReloadPage()
+        {
+            if (browser != null)
+            {
+                browser.Load(urlToLoad);
+
+                // The browser cache do not reload the javascript, so we must force it.
+                // https://magpcss.org/ceforum/viewtopic.php?f=7&t=293
+                // 
+                browser.Reload(true);
             }
         }
 
@@ -497,8 +510,74 @@ namespace FSS
             return true;
         }
 
+        protected void GetComponent(string hwClass, string syntax)
+        {
+            ManagementObjectSearcher mos = new ManagementObjectSearcher("root\\CIMV2", "SELECT * FROM " + hwClass);
+            foreach(ManagementObject mo in mos.Get())
+            {
+                Console.WriteLine(syntax + ": " + Convert.ToString(mo[syntax]));
+            }
+        }
+
         protected void VariousTests()
         {
+            FileSystemWatcher fsw = new FileSystemWatcher();
+            fsw.Changed += Files_Changed;
+            fsw.Created += Files_Created;
+            fsw.Deleted += Files_Deleted;
+            fsw.Renamed += Files_Renamed;
+            // TODO: created, deleted, renamed - kan jag använda för att uppdatera listan i settings.
+
+            fsw.Path = MySchemeHandler.PathToDocs;
+            fsw.EnableRaisingEvents = true;
+
+            // video tests
+            Win32_VideoController.AcceleratorCapabilities();
+            Win32_VideoController.AdapterCompatibility();
+            Win32_VideoController.AdapterDACType();
+            Win32_VideoController.AdapterRAM();
+            Win32_VideoController.Availability();
+            Win32_VideoController.CapabilityDescriptions();
+            Win32_VideoController.Caption();
+            Win32_VideoController.ColorTableEntries();
+            Win32_VideoController.CurrentBitsPerPixel();
+            Win32_VideoController.CurrentHorizontalResolution();
+            Win32_VideoController.CurrentNumberOfColors();
+            Win32_VideoController.CurrentRefreshRate();
+            Win32_VideoController.Description();
+            Win32_VideoController.PowerManagementCapabilities();
+            Win32_VideoController.Status();
+            Win32_VideoController.StatusInfo();
+            Win32_VideoController.VideoProcessor();
+
+            // Krashar med access denied:
+            // MSAcpi_ThermalZoneTemperature.CurrentTemperature();
+
+            PerformanceCounterCategory[] Array = PerformanceCounterCategory.GetCategories();
+            for (int i = 0; i < Array.Length; i++)
+            {
+                Console.Out.WriteLine("{0}. Name={1} Help={2}", i, Array[i].CategoryName, Array[i].CategoryHelp);
+
+                // Det här kraschar väldigt fort.. och struntar i min catch, bara avslutar.
+                /*PerformanceCounter[] pcArr = Array[i].GetCounters();
+                for (int j = 0; j < pcArr.Length; j++)
+                {
+                    try
+                    {
+                        string catName = pcArr[j].CategoryName;
+                        string countName = pcArr[j].CounterName;
+                        string raw = pcArr[j].RawValue.ToString();
+
+                        Console.Out.WriteLine("*--> {0}. Name={1} Help={2} Raw={3}", j, catName, countName, raw);
+                    }
+                    catch(Exception)
+                    {
+                        // go on, happens a lot.
+                    }
+                }*/
+            }
+
+            int a = 3;
             //System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBuffer
             //System.ServiceProcess
             //Windows.ApplicationModel.Background
@@ -538,6 +617,31 @@ namespace FSS
             // info
             // Process process = new Process();
             //process
+        }
+
+        private void Files_Renamed(object sender, RenamedEventArgs e)
+        {
+            // Called once, e contains old name and new name.
+            int a = 3;
+        }
+
+        private void Files_Deleted(object sender, FileSystemEventArgs e)
+        {
+            // A file deletion call this once.
+            int a = 3;
+        }
+
+        private void Files_Created(object sender, FileSystemEventArgs e)
+        {
+            // Called once, check again.
+            int a = 3;
+        }
+
+        private void Files_Changed(object sender, FileSystemEventArgs e)
+        {
+            // Might be that the current javascript has changed, so reload it.
+            // NOTE: Always happen twice for each file save. And each file creation.
+            ReloadPage();
         }
 
         /**
@@ -892,8 +996,16 @@ namespace FSS
      */
     public class MySchemeHandler : ISchemeHandlerFactory
     {
-        private string pathToDocs = "";
+        private static string pathToDocs = "";
         private string reservedFilename = "user_selected_javascript.js";
+
+        public static string PathToDocs
+        {
+            get
+            {
+                return pathToDocs;
+            }
+        }
 
         public MySchemeHandler()
         {
@@ -979,7 +1091,17 @@ namespace FSS
         public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
         {
             var uri = new Uri(request.Url);
-            return ResourceHandler.FromString(GetFileContent(uri, out var extension), extension);
+            string fileContent = GetFileContent(uri, out var extension);
+
+            if (fileContent != null)
+            {
+                return ResourceHandler.FromString(fileContent, extension);
+            }
+            else
+            {
+                // File not found. Crash.
+                throw new Exception("File not found: " + uri.ToString() + " in MySchemeHandler::Create().");
+            }
         }
     }
 

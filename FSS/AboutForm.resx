@@ -2644,4 +2644,9 @@
         SUVORK5CYII=
 </value>
   </data>
+  <data name="textBox1.Text" xml:space="preserve">
+    <value>yoss, a screen saver running a chromium web browser. This allows code written in javascript to run.
+
+Have fun writing your own screen savers! Get started by editing the javascript.js file, or download more screen  savers from app.maskullcreations.com/yoss</value>
+  </data>
 </root>

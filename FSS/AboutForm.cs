@@ -34,5 +34,12 @@ namespace FSS
 
             this.Close();
         }
+
+        private void BtnOnline_Click(object sender, EventArgs e)
+        {
+            System.Diagnostics.Process.Start("https://app.madskullcreations.com/yoss");
+
+            MessageBox.Show("The web page should open in a browser window. If not, please visit app.madskullcreations.com/yoss", ScreenSaver.friendlyAppName);
+        }
     }
 }

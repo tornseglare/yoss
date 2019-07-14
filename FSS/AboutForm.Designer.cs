@@ -39,6 +39,7 @@
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.btnClose = new System.Windows.Forms.Button();
             this.btnShowWelcomeScreen = new System.Windows.Forms.Button();
+            this.btnOnline = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
@@ -70,7 +71,7 @@
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(393, 215);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(393, 235);
             this.tableLayoutPanel1.TabIndex = 3;
             // 
             // tableLayoutPanel2
@@ -90,13 +91,13 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 15F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 15F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 55F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(272, 211);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(272, 231);
             this.tableLayoutPanel2.TabIndex = 1;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(8, 70);
+            this.label3.Location = new System.Drawing.Point(8, 76);
             this.label3.Margin = new System.Windows.Forms.Padding(8, 8, 0, 0);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(174, 13);
@@ -107,16 +108,14 @@
             // 
             this.textBox1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.textBox1.Enabled = false;
-            this.textBox1.Location = new System.Drawing.Point(2, 95);
+            this.textBox1.Location = new System.Drawing.Point(2, 104);
             this.textBox1.Margin = new System.Windows.Forms.Padding(2);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
-            this.textBox1.Size = new System.Drawing.Size(268, 114);
+            this.textBox1.Size = new System.Drawing.Size(268, 125);
             this.textBox1.TabIndex = 0;
-            this.textBox1.Text = "yoss is a simple screen saver running a chromium web browser, allowing code writt" +
-    "en in javascript to run.\r\n\r\nHave fun writing your own screen saver by editing th" +
-    "e javascript.js file!";
+            this.textBox1.Text = resources.GetString("textBox1.Text");
             // 
             // label1
             // 
@@ -131,35 +130,37 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(8, 39);
+            this.label2.Location = new System.Drawing.Point(8, 42);
             this.label2.Margin = new System.Windows.Forms.Padding(8, 8, 0, 0);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(60, 13);
             this.label2.TabIndex = 2;
-            this.label2.Text = "Version 1.0";
+            this.label2.Text = "Version 1.2";
             // 
             // tableLayoutPanel3
             // 
             this.tableLayoutPanel3.ColumnCount = 1;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Controls.Add(this.btnClose, 0, 2);
             this.tableLayoutPanel3.Controls.Add(this.pictureBox1, 0, 0);
             this.tableLayoutPanel3.Controls.Add(this.btnShowWelcomeScreen, 0, 1);
+            this.tableLayoutPanel3.Controls.Add(this.btnOnline, 0, 2);
+            this.tableLayoutPanel3.Controls.Add(this.btnClose, 0, 3);
             this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel3.Location = new System.Drawing.Point(2, 2);
             this.tableLayoutPanel3.Margin = new System.Windows.Forms.Padding(2);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 3;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 60F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(113, 211);
+            this.tableLayoutPanel3.RowCount = 4;
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(113, 231);
             this.tableLayoutPanel3.TabIndex = 2;
             // 
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnClose.Location = new System.Drawing.Point(2, 176);
+            this.btnClose.Location = new System.Drawing.Point(2, 196);
             this.btnClose.Margin = new System.Windows.Forms.Padding(2);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(108, 33);
@@ -171,7 +172,7 @@
             // btnShowWelcomeScreen
             // 
             this.btnShowWelcomeScreen.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnShowWelcomeScreen.Location = new System.Drawing.Point(2, 133);
+            this.btnShowWelcomeScreen.Location = new System.Drawing.Point(2, 118);
             this.btnShowWelcomeScreen.Margin = new System.Windows.Forms.Padding(2);
             this.btnShowWelcomeScreen.Name = "btnShowWelcomeScreen";
             this.btnShowWelcomeScreen.Size = new System.Drawing.Size(108, 33);
@@ -180,11 +181,23 @@
             this.btnShowWelcomeScreen.UseVisualStyleBackColor = true;
             this.btnShowWelcomeScreen.Click += new System.EventHandler(this.btnShowWelcomeScreen_Click);
             // 
+            // btnOnline
+            // 
+            this.btnOnline.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.btnOnline.Location = new System.Drawing.Point(2, 156);
+            this.btnOnline.Margin = new System.Windows.Forms.Padding(2);
+            this.btnOnline.Name = "btnOnline";
+            this.btnOnline.Size = new System.Drawing.Size(108, 33);
+            this.btnOnline.TabIndex = 11;
+            this.btnOnline.Text = "yoss online!";
+            this.btnOnline.UseVisualStyleBackColor = true;
+            this.btnOnline.Click += new System.EventHandler(this.BtnOnline_Click);
+            // 
             // AboutForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(425, 247);
+            this.ClientSize = new System.Drawing.Size(425, 267);
             this.Controls.Add(this.tableLayoutPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(2);
@@ -214,5 +227,6 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.Button btnShowWelcomeScreen;
+        private System.Windows.Forms.Button btnOnline;
     }
 }

@@ -228,5 +228,33 @@ namespace FSS
             // DonateForm dform = new DonateForm(this);
             // dform.ShowDialog();
         }
+
+        private delegate void SafeCallDelegateDateTime(DateTime dt);
+        private delegate void SafeCallDelegateString(string filename);
+        
+        public void UpdateFileChangedLabel(DateTime dt)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new SafeCallDelegateDateTime(UpdateFileChangedLabel);
+                Invoke(d, new object[] {dt});
+            }
+            else
+            {
+                lblFileChanged.Text = "File changed: " + dt.ToShortDateString() + " " + dt.ToShortTimeString();
+            }
+        }
+        public void UpdateFilenameLabel(string filename)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new SafeCallDelegateString(UpdateFilenameLabel);
+                Invoke(d, new object[] { filename });
+            }
+            else
+            {
+                lblFilename.Text = filename;
+            }
+        }
     }
 }

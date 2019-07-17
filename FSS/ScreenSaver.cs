@@ -207,6 +207,8 @@ namespace FSS
             // First value are always 0.0, so get rid of it.
             cpuCounter.NextValue();
 
+            SetupFileEvents();
+
             // Crash me!
             // int b = 0;
             // int a = 3 / b;
@@ -270,11 +272,29 @@ namespace FSS
                 // 
                 browser.Reload(true);
             }
+
+            UpdateJavascriptFileChangeDate();
+        }
+
+        protected void UpdateJavascriptFileChangeDate()
+        {
+            if (State == States.Settings)
+            {
+                if (File.Exists(javascriptToRun))
+                {
+                    DateTime dt = File.GetLastWriteTime(javascriptToRun);
+
+                    settingsForm.UpdateFileChangedLabel(dt);
+                    settingsForm.UpdateFilenameLabel(javascriptToRun);
+                }
+            }
         }
 
         /**
          * Create the folder YourOwnScreenSaver in user's Documents folder and copy the javascript.js file in there,
          * so the user can edit the file as he/she wishes.
+         * 
+         * NOTE: Only called in release mode.
          */
         protected async void SetupUserFolder()
         {
@@ -290,6 +310,10 @@ namespace FSS
             StorageFolder installedLocation = Package.Current.InstalledLocation;
             //StorageFolder appFolder = Windows.Storage.ApplicationData.Current.LocalFolder;
 
+            // NOTE: Since the project name is "Fancy Screen Saver" its sub-folder gets that name too.
+            // The installation path can be something like this: 
+            //    C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
+            // 
             StorageFolder fssFolder = await installedLocation.GetFolderAsync("Fancy Screen Saver");
             StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
 
@@ -491,11 +515,14 @@ namespace FSS
             notifyIcon1.Visible = false;
 
             State = States.Settings;
+
+            UpdateJavascriptFileChangeDate();
+
             return true;
         }
         protected bool TransitIntoExiting()
         {
-            var confirmResult = MessageBox.Show("Are you sure? Minimize to system tray to keep screensaver running.", "Click Yes to quit", MessageBoxButtons.YesNo);
+            var confirmResult = MessageBox.Show("Are you sure? You can minimize to system tray if you want to keep the screensaver in the background.", "Click Yes to quit", MessageBoxButtons.YesNo);
 
             if (confirmResult != DialogResult.Yes)
             {
@@ -503,6 +530,9 @@ namespace FSS
             }
 
             State = States.Exiting;
+
+            // Hide the windows since shutting down cef takes some seconds. Looks nicer this way.
+            Hide();
 
             //ShutdownCef();
             this.Close();
@@ -521,16 +551,7 @@ namespace FSS
 
         protected void VariousTests()
         {
-            // https://jeremylindsayni.wordpress.com/2016/04/10/how-to-use-the-filesystemwatcher-in-c-to-report-file-changes-on-disk/
-            FileSystemWatcher fsw = new FileSystemWatcher();
-            fsw.Changed += Files_Changed;
-            fsw.Created += Files_Created;
-            fsw.Deleted += Files_Deleted;
-            fsw.Renamed += Files_Renamed;
-            // TODO: created, deleted, renamed - kan jag använda för att uppdatera listan i settings.
-
-            fsw.Path = MySchemeHandler.PathToDocs;
-            fsw.EnableRaisingEvents = true;
+            return;
 
             // video tests
             Win32_VideoController.AcceleratorCapabilities();
@@ -620,28 +641,74 @@ namespace FSS
             //process
         }
 
+        /**
+         * Listen for file changes in the users Documents\YourOwnScreenSaver folder.
+         * 
+         * https://jeremylindsayni.wordpress.com/2016/04/10/how-to-use-the-filesystemwatcher-in-c-to-report-file-changes-on-disk/
+         */
+        protected void SetupFileEvents()
+        {
+            FileSystemWatcher fsw = new FileSystemWatcher();
+            fsw.Changed += Files_Changed;
+            fsw.Created += Files_Created;
+            fsw.Deleted += Files_Deleted;
+            fsw.Renamed += Files_Renamed;
+            // TODO: created, deleted, renamed - kan jag använda för att uppdatera listan i settings.
+
+            fsw.Path = MySchemeHandler.PathToDocs;
+            fsw.EnableRaisingEvents = true;
+        }
+
+        /**
+         * If the current javascript gets renamed, we update to the new name here automatically.
+         * 
+         * Called once, e contains old name and new name.
+         */
         private void Files_Renamed(object sender, RenamedEventArgs e)
         {
-            // Called once, e contains old name and new name.
-            int a = 3;
+            if(e.OldFullPath == javascriptToRun)
+            {
+                JavascriptToRun = e.FullPath;
+            }
         }
 
+        /**
+         * If the file destroyed is the current javascript, screensaver uses the default screensaver, and make sure it exists by copying it
+         * to the users folder again.
+         * 
+         * A file deletion call this once.
+         */
         private void Files_Deleted(object sender, FileSystemEventArgs e)
         {
-            // A file deletion call this once.
-            int a = 3;
+            if(e.FullPath == javascriptToRun)
+            {
+                // Default to the standard screensaver, make sure the file exists.
+                JavascriptToRun = "";
+
+#if !DEBUG
+                // Can only happen in release mode.
+                SetupUserFolder();
+#endif
+            }
         }
 
+        /**
+         * A file was created. 
+         * 
+         * Called once.
+         */
         private void Files_Created(object sender, FileSystemEventArgs e)
         {
-            // Called once, check again.
-            int a = 3;
+            // Do nothing.
         }
 
+        /**
+         * A file has changed. We lazily reload the current javascript to be sure we have the latest version.
+         * 
+         * NOTE: Always happen twice for each file save. (And each file creation)
+         */
         private void Files_Changed(object sender, FileSystemEventArgs e)
         {
-            // Might be that the current javascript has changed, so reload it.
-            // NOTE: Always happen twice for each file save. And each file creation.
             ReloadPage();
         }
 

@@ -521,6 +521,7 @@ namespace FSS
 
         protected void VariousTests()
         {
+            // https://jeremylindsayni.wordpress.com/2016/04/10/how-to-use-the-filesystemwatcher-in-c-to-report-file-changes-on-disk/
             FileSystemWatcher fsw = new FileSystemWatcher();
             fsw.Changed += Files_Changed;
             fsw.Created += Files_Created;

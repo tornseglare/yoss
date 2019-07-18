@@ -45,7 +45,8 @@ namespace FSS
                 fileName = "[no file selected!]";
             lblFilename.Text = fileName;
 
-            FillList();
+            // NOTE: Removed since it is simply simpler to select a js-file with the file selector than a dropdown!
+            // FillList();
 
             // NOTE: Reason it is removed is Microsoft does not allow donation-addons, an addon
             // should be actual functionality.
@@ -265,7 +266,7 @@ namespace FSS
         {
             System.Diagnostics.Process.Start("https://app.madskullcreations.com/yoss");
 
-            MessageBox.Show("The web page should open in a browser window. If not, please visit app.madskullcreations.com/yoss", ScreenSaver.friendlyAppName);
+            MessageBox.Show(this, "The web page should open in a browser window. If not, please visit app.madskullcreations.com/yoss", ScreenSaver.friendlyAppName);
         }
 
         private void BtnDonate_Click(object sender, EventArgs e)

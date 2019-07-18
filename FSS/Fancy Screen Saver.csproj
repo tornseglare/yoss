@@ -248,6 +248,12 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="yoss_colorstorm.js" />
+    <Content Include="yoss_controlling_framerate.js" />
+    <Content Include="yoss_exploding_suns.js" />
+    <Content Include="yoss_fibrous.js" />
+    <Content Include="yoss_javascript_clean.js" />
+    <Content Include="yoss_winterstorm.js" />
     <None Include="yoss.png" />
     <None Include="bin\x86\Release\CefSharp.BrowserSubprocess.Core.dll" />
     <None Include="bin\x86\Release\CefSharp.BrowserSubprocess.Core.pdb" />

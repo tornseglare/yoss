@@ -40,6 +40,9 @@ namespace FSS
     // Installer: 
     // https://marketplace.visualstudio.com/items?itemName=visualstudioclient.MicrosoftVisualStudio2017InstallerProjects
     // https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-packaging-dot-net
+    //
+    // Cefsharp:
+    // https://magpcss.org/ceforum/viewtopic.php?f=6&t=16135
 
     // TODO: https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-prepare
     //  <-Specifikt: Läs inte in filer från Current Working Directory, det kanske inte fungerar.. Förstår inte exakt vad de menar.
@@ -291,10 +294,11 @@ namespace FSS
         }
 
         /**
-         * Create the folder YourOwnScreenSaver in user's Documents folder and copy the javascript.js file in there,
-         * so the user can edit the file as he/she wishes.
+         * Create the folder YourOwnScreenSaver in user's Documents folder and copy the .js files from app installation folder to it,
+         * so the user can see and edit the files as he/she wishes.
          * 
          * NOTE: Only called in release mode.
+         * NOTE 2: !! You MUST include every .js file you want to have in the release into the vs project Fancy Screen Saver !!
          */
         protected async void SetupUserFolder()
         {
@@ -315,19 +319,39 @@ namespace FSS
             //    C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
             // 
             StorageFolder fssFolder = await installedLocation.GetFolderAsync("Fancy Screen Saver");
-            StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
+            //StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
+            //fssFolder.GetFilesAsync(Windows.Storage.Search.CommonFileQuery.)
 
             StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
             StorageFolder ourFolder = await docsFolder.CreateFolderAsync(appName, CreationCollisionOption.OpenIfExists);
 
-            try
+            // Good for debugging a 'released' package. 
+            // (I can't debug this piece of code because the call to KnownFolders.DocumentsLibrary crashes with the 
+            //  fantastic error message 'Value does not fall within the expected range.', and googling it just gives nothing.)
+            // 
+            //string pathToDocs = @"C:\\yoss\tomten.txt";
+            //System.IO.StreamWriter objWriter = new System.IO.StreamWriter(pathToDocs, true);
+            //objWriter.Write("Tomtar. " + fssFolder.Path + Environment.NewLine);
+
+            foreach (string path in Directory.EnumerateFiles(fssFolder.Path, "*.js"))
             {
-                await jsFile.CopyAsync(ourFolder, "javascript.js", NameCollisionOption.FailIfExists);
+                string name = Path.GetFileName(path);
+
+                //objWriter.Write("Fil: " + name + Environment.NewLine);
+
+                StorageFile jsFile = await fssFolder.GetFileAsync(name);
+
+                try
+                {
+                    await jsFile.CopyAsync(ourFolder, name, NameCollisionOption.FailIfExists);
+                }
+                catch (Exception)
+                {
+                    // Do nothing, file already copied earlier. (Don't replace it, user might have edited it!)
+                }
             }
-            catch (Exception)
-            {
-                // Do nothing, file already copied earlier. (Don't replace it, user might have edited it!)
-            }
+
+            //objWriter.Close();
 
             if (JavascriptToRun == "")
             {
@@ -529,10 +553,15 @@ namespace FSS
                 return false;
             }
 
-            State = States.Exiting;
-
             // Hide the windows since shutting down cef takes some seconds. Looks nicer this way.
-            Hide();
+            if(State == States.Settings)
+            {
+                settingsForm.Hide();
+            }
+
+            this.Hide();
+
+            State = States.Exiting;
 
             //ShutdownCef();
             this.Close();
@@ -689,6 +718,8 @@ namespace FSS
                 // Can only happen in release mode.
                 SetupUserFolder();
 #endif
+
+                MessageBox.Show(this, "The current javascript file got deleted. The screensaver will use the default file javascript.js. It will also re-create the file javascript.js if it was deleted.", ScreenSaver.friendlyAppName);
             }
         }
 
@@ -736,7 +767,7 @@ namespace FSS
                 {
                     case Windows.ApplicationModel.StartupTaskState.DisabledByUser:
                         //MessageBox.Show("The task has been disabled by the user");
-                        MessageBox.Show(this, "Please enable the app from Windows settings. Go to Apps & Features, then Start-up, then find "+ friendlyAppName + " in the list and enable it.", "The app has been disabled from Windows settings");
+                        MessageBox.Show(this, "Please enable the app from Windows settings. Go to Apps & Features, then Start-up, then find "+ friendlyAppName + " in the list and enable it.", ScreenSaver.friendlyAppName + " has been disabled from Windows settings");
                         break;
                     case Windows.ApplicationModel.StartupTaskState.Enabled:
                         //MessageBox.Show("The task has been enabled");

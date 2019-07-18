@@ -1,1 +1,1 @@
-E:\Use\Programming\CSharp\ScreenSaverX\WappPackagingProject\bin\x86\Release\Upload\WappPackagingProject_1.1.6.0\WappPackagingProject_1.1.6.0_x86.appxbundle
+E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\Upload\WappPackagingProject_1.2.7.0\WappPackagingProject_1.2.7.0_x86_x64.appxbundle

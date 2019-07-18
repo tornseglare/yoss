@@ -11,6 +11,7 @@ using System.Windows.Forms;
 using System.IO;
 using System.Diagnostics;
 //using System.Reflection;
+using Windows.Storage;
 
 using Windows.Services.Store;
 using System.Runtime.InteropServices;
@@ -23,6 +24,8 @@ namespace FSS
 
         // I named the addon 9P9WSPB7JZQR_DONATE but the Store ID for the addon are 9MZ8C7S1CRC4.
         protected string StoreId_Donate = "9MZ8C7S1CRC4";
+
+        protected string homeFolder = "";
 
         StoreContext context = null;
         StoreProduct product = null; // The donate addon.
@@ -41,6 +44,8 @@ namespace FSS
             if (fileName == "")
                 fileName = "[no file selected!]";
             lblFilename.Text = fileName;
+
+            FillList();
 
             // NOTE: Reason it is removed is Microsoft does not allow donation-addons, an addon
             // should be actual functionality.
@@ -122,6 +127,37 @@ namespace FSS
             return result;
         }
 
+        // Fill list with all javascript files in the home folder.
+        protected async void FillList()
+        {
+            cmboxSelectFile.Items.Clear();
+
+            string homeFolder = await FetchHomeFolder();
+            int selectedIndex = -1;
+
+            foreach (string path in Directory.EnumerateFiles(homeFolder, "*.js"))
+            {
+                string name = Path.GetFileName(path);
+
+                int index = cmboxSelectFile.Items.Add(name);
+                
+                if(ScreenSaver.javascriptToRun == path)
+                {
+                    selectedIndex = index;
+                }
+            }
+
+            if(selectedIndex != -1)
+                cmboxSelectFile.SelectedIndex = selectedIndex;
+
+            // Works too, but gives a mountain of (interesting) data about each file, which we dont care about right now.
+            /*DirectoryInfo di = new DirectoryInfo(homeFolder);
+            foreach(FileInfo fi in di.EnumerateFiles("*.js"))
+            {
+                cmboxSelectFile.Items.Add(fi.Name);
+            }*/
+        }
+
         private void btnEditSource_Click(object sender, EventArgs e)
         {
             // string appPath = Path.GetDirectoryName(Application.ExecutablePath);
@@ -188,7 +224,7 @@ namespace FSS
             }
         }
 
-        private void btnSelectJavascript_Click(object sender, EventArgs e)
+        private async void btnSelectJavascript_Click(object sender, EventArgs e)
         {
             OpenFileDialog fileDialog = new OpenFileDialog();
 
@@ -196,14 +232,28 @@ namespace FSS
             fileDialog.CheckPathExists = true;
             fileDialog.DefaultExt = ".js";
             fileDialog.Filter = "Javascript files (*.js)|*.js";
-            fileDialog.InitialDirectory = @"C:\Users\jonle\Documents\YourOwnScreenSaver";
             fileDialog.Title = "Select javascript file";
 
-            if(fileDialog.ShowDialog() == DialogResult.OK)
+            fileDialog.InitialDirectory = await FetchHomeFolder();
+
+            if (fileDialog.ShowDialog() == DialogResult.OK)
             {
                 lblFilename.Text = fileDialog.FileName;
                 ScreenSaverForm.JavascriptToRun = fileDialog.FileName;
             }
+        }
+
+        protected async Task<string> FetchHomeFolder()
+        {
+            // Fixed 18/7; I shipped it with 'jonle' as username... Fantastic.
+            //  return @"C:\Users\jonle\Documents\" + ScreenSaver.appName;
+
+            StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
+            StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+
+            homeFolder = ourFolder.Path;
+
+            return homeFolder;
         }
 
         private void BtnReloadPage_Click(object sender, EventArgs e)
@@ -255,6 +305,13 @@ namespace FSS
             {
                 lblFilename.Text = filename;
             }
+        }
+
+        private void CmboxSelectFile_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            string filename = (string)((ComboBox)sender).SelectedItem;
+
+            ScreenSaverForm.JavascriptToRun = homeFolder + @"\" + filename;
         }
     }
 }

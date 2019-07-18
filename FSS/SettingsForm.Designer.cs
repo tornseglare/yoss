@@ -55,7 +55,6 @@
             this.tpJavascript = new System.Windows.Forms.TabPage();
             this.cmboxSelectFile = new System.Windows.Forms.ComboBox();
             this.lblFileChanged = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownMinutesBeforeStart)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownProcessorUsage)).BeginInit();
@@ -68,7 +67,7 @@
             // 
             // btnEditSource
             // 
-            this.btnEditSource.Location = new System.Drawing.Point(5, 45);
+            this.btnEditSource.Location = new System.Drawing.Point(5, 126);
             this.btnEditSource.Margin = new System.Windows.Forms.Padding(2);
             this.btnEditSource.Name = "btnEditSource";
             this.btnEditSource.Size = new System.Drawing.Size(140, 33);
@@ -226,7 +225,7 @@
             // 
             // btnSelectJavascript
             // 
-            this.btnSelectJavascript.Location = new System.Drawing.Point(6, 45);
+            this.btnSelectJavascript.Location = new System.Drawing.Point(5, 6);
             this.btnSelectJavascript.Margin = new System.Windows.Forms.Padding(2);
             this.btnSelectJavascript.Name = "btnSelectJavascript";
             this.btnSelectJavascript.Size = new System.Drawing.Size(140, 33);
@@ -247,7 +246,7 @@
             // 
             // btnReloadPage
             // 
-            this.btnReloadPage.Location = new System.Drawing.Point(5, 82);
+            this.btnReloadPage.Location = new System.Drawing.Point(5, 163);
             this.btnReloadPage.Margin = new System.Windows.Forms.Padding(2);
             this.btnReloadPage.Name = "btnReloadPage";
             this.btnReloadPage.Size = new System.Drawing.Size(140, 33);
@@ -335,7 +334,6 @@
             this.tpJavascript.Controls.Add(this.groupBox1);
             this.tpJavascript.Controls.Add(this.cmboxSelectFile);
             this.tpJavascript.Controls.Add(this.textBox1);
-            this.tpJavascript.Controls.Add(this.label6);
             this.tpJavascript.Controls.Add(this.btnSelectJavascript);
             this.tpJavascript.Location = new System.Drawing.Point(4, 22);
             this.tpJavascript.Name = "tpJavascript";
@@ -350,32 +348,23 @@
             this.cmboxSelectFile.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmboxSelectFile.FormattingEnabled = true;
             this.cmboxSelectFile.ItemHeight = 13;
-            this.cmboxSelectFile.Location = new System.Drawing.Point(6, 19);
+            this.cmboxSelectFile.Location = new System.Drawing.Point(238, 6);
             this.cmboxSelectFile.Name = "cmboxSelectFile";
             this.cmboxSelectFile.Size = new System.Drawing.Size(176, 21);
             this.cmboxSelectFile.TabIndex = 18;
+            this.cmboxSelectFile.Visible = false;
             this.cmboxSelectFile.SelectedIndexChanged += new System.EventHandler(this.CmboxSelectFile_SelectedIndexChanged);
             // 
             // lblFileChanged
             // 
             this.lblFileChanged.AutoSize = true;
             this.lblFileChanged.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lblFileChanged.Location = new System.Drawing.Point(5, 30);
+            this.lblFileChanged.Location = new System.Drawing.Point(5, 29);
             this.lblFileChanged.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblFileChanged.Name = "lblFileChanged";
             this.lblFileChanged.Size = new System.Drawing.Size(55, 13);
             this.lblFileChanged.TabIndex = 17;
             this.lblFileChanged.Text = "[changed]";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(2, 3);
-            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(85, 13);
-            this.label6.TabIndex = 16;
-            this.label6.Text = "Select javascript";
             // 
             // groupBox1
             // 
@@ -383,9 +372,9 @@
             this.groupBox1.Controls.Add(this.btnEditSource);
             this.groupBox1.Controls.Add(this.lblFileChanged);
             this.groupBox1.Controls.Add(this.lblFilename);
-            this.groupBox1.Location = new System.Drawing.Point(8, 83);
+            this.groupBox1.Location = new System.Drawing.Point(8, 44);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(406, 162);
+            this.groupBox1.Size = new System.Drawing.Size(406, 201);
             this.groupBox1.TabIndex = 19;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Current javascript";
@@ -451,7 +440,6 @@
         private System.Windows.Forms.TabControl tabControl1;
         private System.Windows.Forms.TabPage tpSettings;
         private System.Windows.Forms.TabPage tpJavascript;
-        private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label lblFileChanged;
         private System.Windows.Forms.ComboBox cmboxSelectFile;
         private System.Windows.Forms.GroupBox groupBox1;

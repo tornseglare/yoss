@@ -121,8 +121,10 @@
     <value>When you start editing the default file, make sure to save your changes into a new file. 
 That way you always have the original file to go back to if you mess things up!
 
-Click Reload when you have made changes to the file! Then click Boot the matrix to see your changes in action.
-</value>
+When you save your changes to the file, yoss should detect the change and reload the file.
+Click Boot the matrix to see your changes in action.
+
+All files are available online as well: https://app.madskullcreations.com/yoss</value>
   </data>
   <metadata name="toolTipDonatedBadge.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>

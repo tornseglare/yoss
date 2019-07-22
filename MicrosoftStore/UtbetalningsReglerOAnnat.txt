@@ -1,0 +1,45 @@
+Den här snubben verkar kunna sin sak!!
+  https://medium.com/@MarkusSvensson/s%C3%A4lja-appar-ett-skattem%C3%A4ssigt-perspektiv-20ba799163fa
+
+Exempel — Applikationsförsäljning med moms
+  1. Via Apple App Store säljer du en app för 1,2 € till en användare i Frankrike.
+  2. Momsen i Frankrike är 20% så Apple betalar alltså 0,2 € (1,2-1,2/(1+0,2)) till franska skatteverket.
+  3. Apple tar själva 30% av försäljningssumman i förmedlingsavgift. Apple får därmed 0,36 € (1,2 * 0,3).
+  4. Kvar finns 0,64 € (1,2–0,2–0,36) som Apple kommer betala ut till ditt registrerade konto. I det här fallet får alltså utvecklaren ut 53% av försäljningsvärdet.
+
+-------------------------------
+
+Utdrag och kommentarer ur avtalet app-developer-agreement:
+  https://docs.microsoft.com/sv-se/legal/windows/agreements/app-developer-agreement
+
+"en evig licens att reproducera..." :O 
+
+Sekretesspolicy. Du måste ha en sekretesspolicy om 
+(1) Appen får åtkomst till, samlar in eller överför personlig information till dig eller tredje man, 
+(2) du väljer att ta emot appanalyser och Data för Felrapportering som anges i avsnitt 9 eller 
+(3) det på annat sätt krävs enligt lag. Du ansvarar för att informera Kunderna om din sekretesspolicy (och att skicka in policyn till oss så att vi kan göra den tillgänglig för Kunderna). Din sekretesspolicy måste 
+  (i) följa tillämplig lagstiftning och gällande bestämmelser, 
+  (ii) informera användarna om vilken information som Appen kommer åt, samlar in eller överför och hur denna information används, lagras, skyddas och lämnas ut samt 
+  (iii) beskriva på vilket sätt användarna kan kontrollera hur informationen används och delas och hur de kan komma åt sin information. Sekretesspolicyer för Omfattade Parter gäller inte för en Kunds användning av din App.
+  
+OBSERVERA punkt 2: jag tar emot appanalyser samt Data för Felrapportering. Läs mer! Uppdatera din sekretesspolicy.
+
+Här ser man att Sverige är ett av få länder som tvingar Microsoft att dra av skatt: 
+  https://docs.microsoft.com/sv-se/windows/uwp/publish/tax-details-for-paid-apps#mixremit
+  <-"Price minus 25% tax, minus Store fee"
+
+Tänk på att åldersgränsen är satt till "ingen" och därmed kan barn använda skärmsläckaren. Då gäller vissa regler angående uppmaning att köpa en addon tex:
+ "...inklusive lagstiftning som förbjuder direkta uppmaningar till barn att köpa annonserade produkter samt..."
+ 
+ 
+"Om Appen gör det möjligt att göra inköp inifrån Appen måste du tydligt ange i produktbeskrivningen att det finns en köpfunktion i Appen."
+  -Helt enkelt beskriva addonet ordentligt i produktbeskrivningen. "You can expand the capabilites of the screensaver by buying the available addon. You can choose to buy this addon from inside the app."
+  
+Gör jag detta nu iom att jag släpper den till xbox??
+  "Xbox Live-tjänster. Om du väljer att aktivera Xbox Live-tjänster i din App skickar du in din App via certifieringsprocessen för Xbox, och du måste godkänna och följa villkoren och policyerna för Xbox Live-tjänster på http://go.microsoft.com/fwlink/p/?LinkId=529963. Du förstår att aktivering av Xbox Live-tjänster kan leda till att din app samlar in Personlig information."
+  
+Detta kanske kan bli intressant en dag:
+  Annonsering. Om du väljer att använda Microsofts annonseringstjänster är du underställd och godkänner villkoren som anges i bilaga E i detta Avtal. Om du väljer att delta i programmet Marknadsför din app (Promote Your App), enligt definition i bilaga F, är du underställd och godkänner villkoren som anges i bilaga F i detta Avtal.
+  
+Skatter på betalningar. Du ansvarar för att betala dina egna skatter, inklusive skatter som gäller i det land du befinner dig, i samband med betalningar som du kan få enligt det här Avtalet. Du ansvarar även för att betala eventuell skatt för försäljning, användning eller moms i samband med Store-avgiften som Microsoft debiterar dig. Du måste ange korrekt information om din skatteprofil som begärs av Microsoft. Om du fyller i och skickar in ett Intyg på utländsk status till Microsoft innebär det att du (1) intygar att dina tjänster inte tillhandahålls i USA, i annat fall (2) måste du meddela Microsoft via e-post till us_services_notify@microsoft.com att dina tjänster utförs i USA. Om skatt ska tas ut på belopp som Microsoft betalar till dig kan Microsoft dra av sådan skatt från det utestående beloppet och betala dem till skattemyndigheten och, vid behov, tillhandahålla dig ett officiellt kvitto på den avdragna skatten. Microsoft kommer att vidta rimliga åtgärder för att minska sådan skatt i den omfattning det är tillåtet enligt lag. Alla parter kommer att samarbeta för att få lägsta möjliga skattesats eller eliminera sådan skatt enligt gällande bestämmelser för inkomstskatt. 
+

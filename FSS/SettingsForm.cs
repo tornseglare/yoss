@@ -34,6 +34,10 @@ namespace FSS
         {
             InitializeComponent();
 
+#if DEBUG
+            this.TopMost = false;
+#endif
+
             ScreenSaverForm = ssf;
 
             chkBoxStartWhenWindowsStarts.Checked = ScreenSaverForm.startWhenWindowsStart;

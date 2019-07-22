@@ -101,6 +101,11 @@ namespace FSS
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            // Exceptions happening in other threads must be catched this way.
+            //  http://seesharpconcepts.blogspot.com/2013/11/catching-exceptions-from-different.html
+            // 
+            AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+
             try
             {
                 screenSaver = new ScreenSaver(arg);
@@ -108,21 +113,34 @@ namespace FSS
             }
             catch (Exception ex)
             {
-                string path = pathToDocs + @"\errors.txt";
-
-                // We are looking for a file not found exception in release mode, so store all we can about it. 
-                System.IO.StreamWriter objWriter = new System.IO.StreamWriter(path, false);
-
-                objWriter.Write("Message: " + ex.Message);
-                objWriter.Write("Source: " + ex.Source);
-                objWriter.Write("StackTrace: " + ex.StackTrace);
-                objWriter.Close();
+                // Exceptions in this thread is catched here.
+                StoreExceptionMessage(ex);
             }
             finally
             {
                 // App finished running, do cleanup.
                 SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
             }
+        }
+
+        private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
+        {
+            Exception ex = (Exception)e.ExceptionObject;
+
+            StoreExceptionMessage(ex);
+        }
+
+        // We are looking for a file not found exception in release mode, so store all we can about it. 
+        private static void StoreExceptionMessage(Exception ex)
+        {
+            string path = pathToDocs + @"\errors.txt";
+
+            System.IO.StreamWriter objWriter = new System.IO.StreamWriter(path, false);
+
+            objWriter.Write("Message: " + ex.Message);
+            objWriter.Write("Source: " + ex.Source);
+            objWriter.Write("StackTrace: " + ex.StackTrace);
+            objWriter.Close();
         }
 
         // In release mode, sets the path to Documents\YourOwnScreenSaver. 

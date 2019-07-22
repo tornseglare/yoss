@@ -1112,7 +1112,8 @@ namespace FSS
         }
 
         /**
-         * Cefsharp call this function for loading of any file, html, js, css. 
+         * Converts the uri to a local path, loads the file content and return it.
+         * 
          * Tries to find the file first in the Documents/YourOwnScreenSaver directory, 
          * then in the app installation directory.
          * Meaning user can replace index.html and javascript.js with his own files.
@@ -1120,8 +1121,10 @@ namespace FSS
          * If the requested filename equals reservedFilename it will be replaced with whatever file the
          * user has selected. (This is reserved for the javascript file.)
          * 
+         * Returns the string or byte array depending on the file's extension. 
+         * The parameter extension are set to the file's extension.
          */
-        private string GetFileContent(Uri uri, out string extension)
+        private IResourceHandler GetFileContent(Uri uri, out string extension)
         {
             var path = uri.LocalPath.Substring(1);
             path = string.IsNullOrWhiteSpace(path) ? "" : path;
@@ -1135,7 +1138,9 @@ namespace FSS
 
                     string fileContent = File.ReadAllText(ScreenSaver.javascriptToRun);
 
-                    return fileContent;
+                    // if() probably unneccesary since ReadAllText() throws an exception if file are not found.
+                    if(fileContent != null)
+                        return ResourceHandler.FromString(fileContent, extension);
                 }
                 catch(Exception)
                 {
@@ -1147,7 +1152,7 @@ namespace FSS
                 }
             }
 
-            // First try to find the file in the app installation directory, then the Documents dir.
+            // First try to find the file in the Documents dir, THEN the app installation directory. (look for users file first)
             string appPath = Path.GetDirectoryName(Application.ExecutablePath);
             string ap = Path.Combine(appPath, path);
             string dp = Path.Combine(pathToDocs, path);
@@ -1160,10 +1165,26 @@ namespace FSS
                 {
                     extension = Path.GetExtension(p);
 
-                    string fileContent = File.ReadAllText(p);
+                    // Try fetch the file content and return a resourcehandler to cefsharp. 
+                    switch(extension)
+                    {
+                        case ".js":
+                        case ".html":
+                            {
+                                string fileContent = File.ReadAllText(p);
+                                if (fileContent != null)
+                                    return ResourceHandler.FromString(fileContent, extension);
+                                break;
+                            }
+                        default:
+                            {
+                                byte[] fileContent = File.ReadAllBytes(p);
+                                if (fileContent != null)
+                                    return ResourceHandler.FromByteArray(fileContent, extension);
+                                break;
+                            }
+                    }
 
-                    // If file existed we are happily returning it's content. If not, an exception was thrown.
-                    return fileContent;
                 }
                 catch(Exception)
                 {
@@ -1171,7 +1192,7 @@ namespace FSS
                 }
             }
 
-            // No file found, return null.
+            // No file found, return null. (This will produce a crash in Create() further down.)
             extension = "";
             return null;
         }
@@ -1187,14 +1208,20 @@ namespace FSS
             pathToDocs = ourFolder.Path;
         }
 
+        /**
+         * Cefsharp call this function for loading of any file, html, js, css. 
+         * 
+         * Calls GetFileContent() internally.
+         * 
+         */
         public IResourceHandler Create(IBrowser browser, IFrame frame, string schemeName, IRequest request)
         {
             var uri = new Uri(request.Url);
-            string fileContent = GetFileContent(uri, out var extension);
+            IResourceHandler fileContent = GetFileContent(uri, out var extension);
 
             if (fileContent != null)
             {
-                return ResourceHandler.FromString(fileContent, extension);
+                return fileContent;
             }
             else
             {

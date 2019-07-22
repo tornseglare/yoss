@@ -18,7 +18,7 @@ namespace FSS
      * 2. getContactList() to create an insulter screen saver which insult all your friends.
      * 3. ... anything actually. :)
      */
-    public class jsFileLoader
+    public class jsYossGeneral
     {
         protected string lastError = "";
 
@@ -37,6 +37,43 @@ namespace FSS
             MessageBox.Show("Skrolf: " + paramOne + " med hallon " + paramTwo);
 
             return "Fralla";
+        }
+
+        /* Returns a semi-colon separated list of all files in the users Documents\YourOwnScreenSaver directory.
+         * 
+         * searchPattern can be used to filter specific file format(s).
+         * Example:
+         *  files = jsFileLoader.getHomeDirectoryFiles("*.html|*.js");
+         *  files might look like this: "index.html;last.html;all.js;mostly.js"
+         *  First the html files, then the js files, the order you specify in the searchPattern.
+         */
+        public string getHomeDirectoryFiles(string searchPattern = "*.*")
+        {
+            string[] patterns = searchPattern.Split('|');
+
+            string dir = Program.pathToDocs;
+            string files = "";
+
+            foreach (string pattern in patterns)
+            {
+                string[] fileNames = Directory.GetFiles(dir, pattern);
+
+                foreach (string fileName in fileNames)
+                {
+                    files += Path.GetFileName(fileName) + ";";
+                }
+            }
+
+            if(files.Length > 0)
+            {
+                // Just remove last semicolon.
+                files = files.Substring(0, files.Length - 1);
+            }
+
+
+            Console.WriteLine(files);
+
+            return files;
         }
 
         /* Returns the files content as a string, or null if it could not be loaded.

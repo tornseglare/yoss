@@ -181,7 +181,8 @@ namespace FSS
             browser = new ChromiumWebBrowser(urlToLoad);
 
             // Add our file loader for the javascript to call. (NOTE: No, it is not used for anything yet, but kept because it works.)
-            jsFileLoader fl = new jsFileLoader();
+            jsYossGeneral fl = new jsYossGeneral();
+            // fl.getHomeDirectoryFiles("*.html|*.txt");
             // fl.getFralla("Hej", 12);
             // fl.setFilePath("/");
             // string le = fl.LastError;

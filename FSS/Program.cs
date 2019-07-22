@@ -16,7 +16,9 @@ namespace FSS
 {
     static class Program
     {
-        private static string pathToDocs = null;
+        // Cannot be readonly since it is assigned in FetchDocumentsPathAsync().
+        public static string pathToDocs = null;
+
         private static ScreenSaver screenSaver = null;
 
         /// <summary>
@@ -147,14 +149,10 @@ namespace FSS
         // In debug mode it simply sets it to C:\\yoss.
         private static async void FetchDocumentsPathAsync()
         {
-#if !DEBUG
             StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
             StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
 
             pathToDocs = ourFolder.Path;
-#else
-            pathToDocs = @"C:\\yoss";
-#endif
         }
 
         /**

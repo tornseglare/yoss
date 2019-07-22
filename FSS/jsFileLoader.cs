@@ -75,27 +75,5 @@ namespace FSS
 
             return files;
         }
-
-        /* Returns the files content as a string, or null if it could not be loaded.
-         * 
-         */
-        /*public string loadUserJavascript()
-        {
-            try
-            {
-                StreamReader sr = new StreamReader(userJavascriptFilePath);
-
-                string text = sr.ReadToEnd();
-
-                sr.Close();
-
-                return text;
-            }
-            catch (Exception ex)
-            {
-                lastError = ex.Message;
-                return null;
-            }
-        }*/
     }
 }

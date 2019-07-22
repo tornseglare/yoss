@@ -188,7 +188,7 @@ namespace FSS
             // string le = fl.LastError;
             //fl.SaveAsFile("murvlars anamma", "Murvlars.txt");
             // string content = fl.loadUserJavascript();
-            browser.RegisterJsObject("jsFileLoader", fl);
+            browser.RegisterJsObject("jsYossGeneral", fl);
 
             daPanel.Controls.Add(browser);
 

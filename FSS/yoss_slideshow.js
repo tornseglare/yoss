@@ -9,10 +9,17 @@
   * See more code examples at http://app.madskullcreations.com/yoss to get a better understanding about events and how to use the screen saver in different ways!
  *
  * What's this? 
- *    This is an example of how to preload an image and draw the image when it have finished loading.
+ *    This is an example of how to get content of the directory Documents\YourOwnScreenSaver. 
+ *    It preloads the available images (png, jpg, gif) and draw them when they have finished loading.
+ *    
  *    It scale down big images and scale up small images to cover as much of the screen as possible.
  * 
  *    scaleUp - Set to false if you dont want to scale up lowres images.
+ * 
+ *    This is the magic line:
+ *      jsYossGeneral.getHomeDirectoryFiles("*.jpg|*.png|*.gif");
+ *    See an extensive list of functionality in the jsYossGeneral package online, at 
+ *      http://app.madskullcreations.com/yoss
  */
   
 // See Resize().
@@ -75,7 +82,7 @@ function init()
   Resize();
     
   // Note: It show the first frame of a gif, but does not animate it.
-  var imgs = jsFileLoader.getHomeDirectoryFiles("*.jpg|*.png|*.gif");
+  var imgs = jsYossGeneral.getHomeDirectoryFiles("*.jpg|*.png|*.gif");
   fileNames = imgs.split(";");
     
   fileNames.forEach(function(item, index){

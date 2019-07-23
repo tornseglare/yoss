@@ -36,7 +36,7 @@ var Now = 0;
 var LastDraw = 0;
 var ElapsedTime = 0;
 
-var fps = 4;
+var fps = 8;
 var fpsInterval = 1000 / fps; // milliseconds.
 
 var totalPreloadCount = 0;      // Total nbr of images to preload.
@@ -47,7 +47,7 @@ var yossImages = [];  // Array of the images when they have finished loading.
 var scaleUp = false;   // Set to false if you dont want to scale up lowres images.
 
 var currentImageNr = -1;            // Which image in the array yossImages are currently visible.
-var changeImageEvery = 1000;        // milliseconds.
+var changeImageEvery = 3000;        // milliseconds.
 var lastChange = -changeImageEvery; // Just to make sure it flips to the first image at once.
 
 // The onresize, visibilitychange, blur and focus events makes sure the javascript detects when the 

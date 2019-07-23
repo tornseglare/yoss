@@ -310,7 +310,8 @@ namespace FSS
 
             // Setup done each time application starts:
             // 1. Make sure the folder exists. 
-            // 2. Copy the javascript.js from the application folder, if it does not already exist.
+            // 2. Copy every *.js file from the application folder, if it does not already exist.
+            // 3. Copy every img*.jpg in the same way.
 
             StorageFolder installedLocation = Package.Current.InstalledLocation;
             //StorageFolder appFolder = Windows.Storage.ApplicationData.Current.LocalFolder;
@@ -334,21 +335,26 @@ namespace FSS
             //System.IO.StreamWriter objWriter = new System.IO.StreamWriter(pathToDocs, true);
             //objWriter.Write("Tomtar. " + fssFolder.Path + Environment.NewLine);
 
-            foreach (string path in Directory.EnumerateFiles(fssFolder.Path, "*.js"))
+            string[] patterns = new string[] { "*.js", "img*.jpg" };
+
+            foreach (string pattern in patterns)
             {
-                string name = Path.GetFileName(path);
-
-                //objWriter.Write("Fil: " + name + Environment.NewLine);
-
-                StorageFile jsFile = await fssFolder.GetFileAsync(name);
-
-                try
+                foreach (string path in Directory.EnumerateFiles(fssFolder.Path, pattern))
                 {
-                    await jsFile.CopyAsync(ourFolder, name, NameCollisionOption.FailIfExists);
-                }
-                catch (Exception)
-                {
-                    // Do nothing, file already copied earlier. (Don't replace it, user might have edited it!)
+                    string name = Path.GetFileName(path);
+
+                    //objWriter.Write("Fil: " + name + Environment.NewLine);
+
+                    StorageFile daFile = await fssFolder.GetFileAsync(name);
+
+                    try
+                    {
+                        await daFile.CopyAsync(ourFolder, name, NameCollisionOption.FailIfExists);
+                    }
+                    catch (Exception)
+                    {
+                        // Do nothing, file already copied earlier. (Don't replace it, user might have edited it!)
+                    }
                 }
             }
 

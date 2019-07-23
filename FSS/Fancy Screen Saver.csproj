@@ -248,6 +248,19 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="img01.jpg" />
+    <Content Include="img02.jpg" />
+    <Content Include="img03.jpg" />
+    <Content Include="img04.jpg" />
+    <Content Include="img05.jpg" />
+    <Content Include="img06.jpg" />
+    <Content Include="img07.jpg" />
+    <Content Include="img08.jpg" />
+    <Content Include="img10.jpg" />
+    <Content Include="img11.jpg" />
+    <Content Include="img12.jpg" />
+    <Content Include="img13.jpg" />
+    <Content Include="img14.jpg" />
     <Content Include="yoss_colorstorm.js" />
     <Content Include="yoss_controlling_framerate.js" />
     <Content Include="yoss_exploding_suns.js" />

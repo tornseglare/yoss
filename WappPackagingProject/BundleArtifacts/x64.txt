@@ -1,6 +1,6 @@
-MainPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.2.7.0_x64.appx
-SymbolPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\obj\x64\Release\Symbols\WappPackagingProject_1.2.7.0_x64.appxsym
-ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.2.7.0_scale-100.appx
-ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.2.7.0_scale-125.appx
-ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.2.7.0_scale-150.appx
-ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.2.7.0_scale-400.appx
+MainPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.3.2.0_x64.appx
+SymbolPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\obj\x64\Release\Symbols\WappPackagingProject_1.3.2.0_x64.appxsym
+ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.3.2.0_scale-100.appx
+ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.3.2.0_scale-125.appx
+ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.3.2.0_scale-150.appx
+ResourcePack=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\WappPackagingProject_1.3.2.0_scale-400.appx

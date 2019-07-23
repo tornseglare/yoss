@@ -1,2 +1,2 @@
-MainPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x86\Release\WappPackagingProject_1.2.7.0_x86.appx
-SymbolPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\obj\x86\Release\Symbols\WappPackagingProject_1.2.7.0_x86.appxsym
+MainPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x86\Release\WappPackagingProject_1.3.1.0_x86.appx
+SymbolPackage=E:\Use\Programming\CSharp\yoss\WappPackagingProject\obj\x86\Release\Symbols\WappPackagingProject_1.3.1.0_x86.appxsym

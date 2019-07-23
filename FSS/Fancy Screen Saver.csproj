@@ -254,7 +254,7 @@
     <Content Include="yoss_fibrous.js" />
     <Content Include="yoss_javascript_clean.js" />
     <Content Include="yoss_picture.js" />
-    <Content Include="yoss_pictures.js" />
+    <Content Include="yoss_slideshow.js" />
     <Content Include="yoss_winterstorm.js" />
     <None Include="yoss.png" />
     <None Include="bin\x86\Release\CefSharp.BrowserSubprocess.Core.dll" />

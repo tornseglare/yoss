@@ -4,7 +4,11 @@ Den här länken är jättehemlig: (mina submissions är här)
   
 Microsofts forum:
   https://social.msdn.microsoft.com/Forums/en-US/home
-  
+ 
+NU: Fråga: "Jag har fyllt i rutan men det syns inte" Svar: "Fyll i rutan så syns det." FFS!! https://social.msdn.microsoft.com/Forums/en-US/e1f42109-6ba9-4278-995e-fca8b79e36c6/publishing-update-to-app-whats-new-is-not-shown?forum=partnercenterapi 
+Jag ställde om frågan här, omformulerad:
+https://social.msdn.microsoft.com/Forums/en-US/72323b6a-7deb-4366-9de0-02eb9570ed77/this-calling-device-type-is-not-allowed-to-perform-the-operation?forum=partnercenterapi
+
 {
   Xbox!
     https://docs.microsoft.com/sv-se/windows/uwp/xbox-apps/
@@ -20,16 +24,42 @@ Microsofts forum:
     Med jonlennryd@yahoo.se adressen.
     Detta är det vanliga kontot som jag också loggar in med på partner-centret och forumen.
     
+  SVAR PÅ FRÅGAN HUR MAN SKAPAR ETT xbox test account: https://social.msdn.microsoft.com/Forums/en-US/86bcc99e-9dcf-452b-a31d-f1e1132ed8b0/create-an-xbox-test-account-not-working?forum=partnercenterapi
+  HOWTO: https://docs.microsoft.com/en-us/gaming/xbox-live/xbox-live-sandboxes
+  VAR: https://partner.microsoft.com/en-us/xboxconfig/enablecreators?appid=9P9WSPB7JZQR
+    <-Man ska klicka på Services->Xbox Live i partner-center under your own screen saver projektet.
+      Sedan klickar man på Enable. 
+      Så här!! Products->Your Own Screen Saver->Services->Xbox Live
+  DONE: 
+    Blir inte klok på det, men antar att det är pilligt bara..:
+    <-Jag loggade slutligen in med mitt existerande xbox konto...
+      https://partner.microsoft.com/en-us/xboxconfig/configurecreators?appid=9P9WSPB7JZQR&scid=00000000-0000-0000-0000-00007ddd0547&sandbox=ZZPWFK.58
+      
+  NOTE: Det funkar att köra och debugga en UWP app! Skapar man ett sånt projekt i visual studio så är det bara att välja "Remote Machine" vid den gröna kör-pilen, välja xboxen och sedan köra. Mycket najs.
+    <-TODO: Få samma sak att fungera med Desktop Bridge.
+      
   NU: Har installerat developer mode på xboxen, men det verkar som jag måste vänta på att de godkänt min ansökan, det är flera grejer som bara inte fungerar. Ska väl få ett mail så småningom.. (det är ju faktiskt söndag idag)
     <-Det har med ID@Xbox att göra. Jag har fått ett välkomstmail där de specar stegen, så vänta in fler mail.
+    <-Jag har signerat kontraktet den 24/7 !! Nu ska väl material trilla in.
   
   NU: Installera XBox Dev Mode Companion på pcn, via microsoft store.
     <-Men det går inte att ansluta.
+      <-Jo, nu några dar senare så går det plötsligt. Men den krashade.
     
     Detta funkar däremot via browsern:
       https://xboxone:11443
       admen
       Snorlax
+      <-OBS: Man kan ladda upp appxbundles härigenom, då installeras det fint! 
+        <-Nästa steg är visual studio:
+          1. Debug->Other debug targets->Debug installed app package
+          2. Välj remote machine! Hitta din xboxone.
+          3. Nu tar det en stund tills den fyllt listan med appar. (Installed App Packages)
+          4. Välj din skärmsläckare.
+          5. Start.
+          <-Här får jag ett felmeddelande:
+              "Unable to activate Windows Store app '48472MadskullCreations.YourOwnScreenSaver_syyyn8ad5a8mw!App'. The activation request failed with error 'This app does not support the contract specified or is not installed'."
+        <-DONE: Kompilera endast x64, och se till att ccefsharp är x64 med! (Nu har jag kopierat x86 manuellt eller nåt sånt)
     
       Gick inte att skapa xbox live test account här heller:
         jonlennryd@xboxtest.com
@@ -135,6 +165,8 @@ I arbetskostnaden ingår:
     DONE: Fixa så skärmsläckaren klarar alla upplösningar (min skärm) och lägg upp. 
       <-DONE: Lägg upp en renskalad exempelkod också, som bara har en studsande boll. :) (Dr. Madskull gör det)
 
+Ny submission (nr 4) version 1.3 ivägskickad 23/7 där jag snabbt tagit bort stöd för xbox igen, samt fått in stöd för att visa bilder i javascriptet.
+
 Ny submission version 1.2 ivägskickad 18/7 med viktiga buggfixar, stöd för xbox, 7 olika skärmsläckare och förbättrat interface.
   <-Version 1.2.7.0 i appxpackages.
   <-Publicerades i store 22/7. Nu ska den vara för xbox med!
@@ -163,9 +195,7 @@ BUGG: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått 
   DONE: OBS! Du måste använda reklampengarna på facebook! Tisdag. Det är antalet användare som är viktigt att få upp nu. Steget därefter är att skriva ett betal-plugin med värdefulla funktioner.
   
   ONGOING: Skriva och ladda upp nya skärmsläckare! Om du skriver ihop flera en dag, nöj dig med att ladda upp en om dagen, så det är ett bra flöde på sajten.
-    DONE: Ladda upp yoss_winterstorm. :) 
-    DONE: Snöstorm! Från amigan, den tar föregående frame och zoomar in den, och ritar ut några nya pixlar i mitten.
-
+    TODO: Ladda upp yoss_picture.js och yoss_slideshow.js. Påpeka att de måste ladda ner v1.3 av skärmsläckaren för den innehåller en buggfix för att ladda in bilder, samt ett funktionsbibliotek jsYossGeneral som låter dem ta index på hemkatalogen.
   
   Forum och hemsida:
   app.madskullcreations.com/yoss är hemsidan
@@ -262,13 +292,13 @@ DONE: länka lite.
   Till version 1.3 !! (Som är en panik-version för att det krashade på xbox)
     Detta är Submission nr 4.
   
-  TODO: Ta bort xbox som plattform igen, tills allt är på plats kring det.
+  DONE: Ta bort xbox som plattform igen, tills allt är på plats kring det.
     
   DONE: Det funkar att ladda en eller flera bilder, som man vet filnamnet på.
     DONE: Men du måste ha en getHomeDirectoryFiles() för att kunna få bilder. I jsFileLoader, men döp om den till jsYossGeneral.
     DONE: Gör isåfall en skärmsläckare som laddar bilder i en klassisk filmvisare.
       
-  TODO: Release-text med buggfixarna: 
+  DONE: Release-text med buggfixarna: 
     Now you can load images, yeah, actually any filetype into your javascript! The demo yoss_picture.js show you how. 
     Now it is possible to get directory content of your Documents/YourOwnScreenSaver folder! The demo yoss_slideshow.js show you how to do it!
 }
@@ -632,9 +662,10 @@ För att publicera en "vanlig" app så kolla in videon här:
           Det i sin tur beror på en bugg i deras nuget, se nedan:
         
     För att cefsharps dll-filer och andra filer ska hamna i SAMMA katalog som skärmsläckarens exe-fil:
-      <CefSharpTargetDir` Condition=" '$(CefSharpTargetDir)' == '' ">.</CefSharpTargetDir>
-        <-Detta är en bugg i nuget-paketet för cefsharp. (kanske fixat i en senare version?)
-          https://github.com/cefsharp/CefSharp/issues/2642
+      I filen Fancy Screen Saver.csproj:
+        <CefSharpTargetDir` Condition=" '$(CefSharpTargetDir)' == '' ">.</CefSharpTargetDir>
+          <-Detta är en bugg i nuget-paketet för cefsharp. (kanske fixat i en senare version?)
+            https://github.com/cefsharp/CefSharp/issues/2642
     
     FIXAT: Det funkar inte att få appen att starta med windows!
       Se högst opp i denna textfil.

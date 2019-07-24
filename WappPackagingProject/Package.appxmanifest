@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Package xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5" xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap mp rescap">
-  <Identity Name="48472MadskullCreations.YourOwnScreenSaver" Publisher="CN=E2A96497-0043-4688-BDC5-F9D656F015E6" Version="1.3.2.0" />
+  <Identity Name="48472MadskullCreations.YourOwnScreenSaver" Publisher="CN=E2A96497-0043-4688-BDC5-F9D656F015E6" Version="1.3.4.0" />
   <Properties>
     <DisplayName>Your Own Screen Saver</DisplayName>
     <PublisherDisplayName>Madskull Creations</PublisherDisplayName>

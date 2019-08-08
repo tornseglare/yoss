@@ -18,6 +18,7 @@ using Windows.Storage;
 using Windows.ApplicationModel.Activation;
 using CefSharp.Handler;
 using System.Management;
+using System.Reflection;
 
 namespace FSS
 {
@@ -108,11 +109,14 @@ namespace FSS
         public bool startWhenWindowsStart = true;
         public double maxProcessorLoad = 0.3;
         public static string javascriptToRun = "";
+        public string MessageToShowOnNextMinimize = null; // Instead of the default message, this will be shown, once.
 
-        protected bool computerIsLocked = false;       // Set to true when it is locked, so we dont boot up the screen saver in lock mode.
+        protected int showNotificationCount = 0;        // Increase on each show, and after 3 times it is no longer shown.
+        protected bool computerIsLocked = false;        // Set to true when it is locked, so we dont boot up the screen saver in lock mode.
 
         protected ChromiumWebBrowser browser = null;
         protected string urlToLoad = "app://local/index.html";
+        protected bool screenSaverIsPaused = false;
 
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
@@ -220,6 +224,30 @@ namespace FSS
             VariousTests();
         }
 
+        public bool ScreenSaverIsPaused
+        {
+            get
+            {
+                return screenSaverIsPaused;
+            }
+            set
+            {
+                screenSaverIsPaused = value;
+
+                menuItemPauseScreensaver.Checked = screenSaverIsPaused;
+
+                if (screenSaverIsPaused)
+                {
+                    notifyIcon1.Icon = new Icon("icon_paused.ico");
+                    notifyIcon1.Text = friendlyAppName + " is paused";
+                }
+                else
+                {
+                    notifyIcon1.Icon = new Icon("icon2.ico");
+                    notifyIcon1.Text = friendlyAppName;
+                }
+            }
+        }
         /**
          * Setter which also save the value to the registry, and update value in jsFileLoader.
          * It also reload the page in cefsharp so user can see the new screen saver immediately.
@@ -446,6 +474,10 @@ namespace FSS
                     {
                         result = TransitIntoSettings();
                     }
+                    else if (newState == States.Exiting)
+                    {
+                        result = TransitIntoExiting();
+                    }
                     break;
                 case States.Settings:
                     // From settings it can minimize, go fullscreen or close the screen saver app.
@@ -492,9 +524,25 @@ namespace FSS
 
             notifyIcon1.Visible = true;
 
-            if (showNotification)
+            // Always show specific messages, but the standard minimize-message is only shown three times.
+            if (showNotification && showNotificationCount < 3 || MessageToShowOnNextMinimize != null)
             {
+                string tipTitle = "";
+                if(MessageToShowOnNextMinimize != null)
+                {
+                    tipTitle = MessageToShowOnNextMinimize;
+                    MessageToShowOnNextMinimize = null;
+                }
+                else
+                {
+                    tipTitle = friendlyAppName + " got minimized";
+                }
+
+                // notifyIcon1.ContextMenu = 
+
+                notifyIcon1.BalloonTipTitle = tipTitle;
                 notifyIcon1.ShowBalloonTip(1000);
+                showNotificationCount++;
             }
 
             //this.ShowInTaskbar = false;
@@ -928,8 +976,8 @@ namespace FSS
 
         private void ATimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            // Never start when computer is locked or user logged out. 
-            if (State == States.Minimized && computerIsLocked == false)
+            // Never start when computer is locked or user logged out. Or screensaver is paused.
+            if (State == States.Minimized && computerIsLocked == false && ScreenSaverIsPaused == false)
             {
                 uint idleTime = IdleTimeFinder.GetIdleTime();
                 Console.WriteLine("idleTime: " + idleTime);
@@ -1021,6 +1069,13 @@ namespace FSS
             SetSState(States.Settings);
         }
 
+        private void btnPause_Click(object sender, EventArgs e)
+        {
+            ScreenSaverIsPaused = true;
+            MessageToShowOnNextMinimize = friendlyAppName + " is now paused.";
+            SetSState(States.Minimized);
+        }
+
         private void ScreenSaver_Resize(object sender, EventArgs e)
         {
             if (WindowState == FormWindowState.Normal || WindowState == FormWindowState.Maximized)
@@ -1085,6 +1140,39 @@ namespace FSS
         {
             // Not triggering with Alt+F4 !!
             // MessageBox.Show(e.CloseReason.ToString());
+        }
+
+        /**
+         * These menuitems in the activity fields right click menu.
+         * 
+         */
+        private void MenuItemPauseScreensaver_Click(object sender, EventArgs e)
+        {
+            ScreenSaverIsPaused = !ScreenSaverIsPaused;
+        }
+        private void MenuItemSettings_Click(object sender, EventArgs e)
+        {
+            SetSState(States.Settings);
+        }
+        private void BootScreensaverToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SetSState(States.Running);
+        }
+        private void QuitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SetSState(States.Exiting);
+        }
+
+        /**
+         * Well, to get the menu to show up also when left-clicking, this seem to be the hack needed.
+         * https://stackoverflow.com/questions/2208690/invoke-notifyicons-context-menu
+         */
+        private void NotifyIcon1_Click(object sender, EventArgs e)
+        {
+            MethodInfo mi = typeof(NotifyIcon).GetMethod("ShowContextMenu", BindingFlags.Instance | BindingFlags.NonPublic);
+            mi.Invoke(notifyIcon1, null);
+
+            //notifyIcon1.ContextMenuStrip.Show(Control.MousePosition);
         }
 
         // Does not exist in Forms..

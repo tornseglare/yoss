@@ -50,12 +50,13 @@
             this.btnDonate = new System.Windows.Forms.Button();
             this.pBoxDonatedBadge = new System.Windows.Forms.PictureBox();
             this.toolTipDonatedBadge = new System.Windows.Forms.ToolTip(this.components);
+            this.chkBoxPauseScreensaver = new System.Windows.Forms.CheckBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tpSettings = new System.Windows.Forms.TabPage();
             this.tpJavascript = new System.Windows.Forms.TabPage();
-            this.cmboxSelectFile = new System.Windows.Forms.ComboBox();
-            this.lblFileChanged = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.lblFileChanged = new System.Windows.Forms.Label();
+            this.cmboxSelectFile = new System.Windows.Forms.ComboBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownMinutesBeforeStart)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownProcessorUsage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pBoxDonatedBadge)).BeginInit();
@@ -67,10 +68,10 @@
             // 
             // btnEditSource
             // 
-            this.btnEditSource.Location = new System.Drawing.Point(5, 126);
-            this.btnEditSource.Margin = new System.Windows.Forms.Padding(2);
+            this.btnEditSource.Location = new System.Drawing.Point(7, 155);
+            this.btnEditSource.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnEditSource.Name = "btnEditSource";
-            this.btnEditSource.Size = new System.Drawing.Size(140, 33);
+            this.btnEditSource.Size = new System.Drawing.Size(187, 41);
             this.btnEditSource.TabIndex = 8;
             this.btnEditSource.Text = "Edit javascript";
             this.btnEditSource.UseVisualStyleBackColor = true;
@@ -81,10 +82,10 @@
             this.chkBoxStartWhenWindowsStarts.AutoSize = true;
             this.chkBoxStartWhenWindowsStarts.Checked = true;
             this.chkBoxStartWhenWindowsStarts.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkBoxStartWhenWindowsStarts.Location = new System.Drawing.Point(5, 5);
-            this.chkBoxStartWhenWindowsStarts.Margin = new System.Windows.Forms.Padding(2);
+            this.chkBoxStartWhenWindowsStarts.Location = new System.Drawing.Point(7, 6);
+            this.chkBoxStartWhenWindowsStarts.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.chkBoxStartWhenWindowsStarts.Name = "chkBoxStartWhenWindowsStarts";
-            this.chkBoxStartWhenWindowsStarts.Size = new System.Drawing.Size(481, 17);
+            this.chkBoxStartWhenWindowsStarts.Size = new System.Drawing.Size(639, 21);
             this.chkBoxStartWhenWindowsStarts.TabIndex = 1;
             this.chkBoxStartWhenWindowsStarts.Text = "Start screensaver when Windows starts (if not checked you must start the screensa" +
     "ver manually)";
@@ -93,8 +94,8 @@
             // 
             // numericUpDownMinutesBeforeStart
             // 
-            this.numericUpDownMinutesBeforeStart.Location = new System.Drawing.Point(157, 31);
-            this.numericUpDownMinutesBeforeStart.Margin = new System.Windows.Forms.Padding(2);
+            this.numericUpDownMinutesBeforeStart.Location = new System.Drawing.Point(209, 38);
+            this.numericUpDownMinutesBeforeStart.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.numericUpDownMinutesBeforeStart.Maximum = new decimal(new int[] {
             120,
             0,
@@ -106,7 +107,7 @@
             0,
             0});
             this.numericUpDownMinutesBeforeStart.Name = "numericUpDownMinutesBeforeStart";
-            this.numericUpDownMinutesBeforeStart.Size = new System.Drawing.Size(102, 20);
+            this.numericUpDownMinutesBeforeStart.Size = new System.Drawing.Size(136, 22);
             this.numericUpDownMinutesBeforeStart.TabIndex = 2;
             this.numericUpDownMinutesBeforeStart.Value = new decimal(new int[] {
             5,
@@ -118,29 +119,27 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(4, 33);
-            this.label1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label1.Location = new System.Drawing.Point(5, 41);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(131, 13);
+            this.label1.Size = new System.Drawing.Size(175, 17);
             this.label1.TabIndex = 3;
             this.label1.Text = "Screensaver will start after";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(263, 33);
-            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label2.Location = new System.Drawing.Point(351, 41);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(99, 13);
+            this.label2.Size = new System.Drawing.Size(131, 17);
             this.label2.TabIndex = 4;
             this.label2.Text = "minutes of inactivity";
             // 
             // btnStartScreenSaver
             // 
-            this.btnStartScreenSaver.Location = new System.Drawing.Point(362, 294);
-            this.btnStartScreenSaver.Margin = new System.Windows.Forms.Padding(2);
+            this.btnStartScreenSaver.Location = new System.Drawing.Point(483, 362);
+            this.btnStartScreenSaver.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnStartScreenSaver.Name = "btnStartScreenSaver";
-            this.btnStartScreenSaver.Size = new System.Drawing.Size(119, 33);
+            this.btnStartScreenSaver.Size = new System.Drawing.Size(159, 41);
             this.btnStartScreenSaver.TabIndex = 5;
             this.btnStartScreenSaver.Text = "Boot the matrix";
             this.btnStartScreenSaver.UseVisualStyleBackColor = true;
@@ -148,10 +147,10 @@
             // 
             // btnMinimize
             // 
-            this.btnMinimize.Location = new System.Drawing.Point(11, 294);
-            this.btnMinimize.Margin = new System.Windows.Forms.Padding(2);
+            this.btnMinimize.Location = new System.Drawing.Point(15, 362);
+            this.btnMinimize.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnMinimize.Name = "btnMinimize";
-            this.btnMinimize.Size = new System.Drawing.Size(119, 33);
+            this.btnMinimize.Size = new System.Drawing.Size(159, 41);
             this.btnMinimize.TabIndex = 4;
             this.btnMinimize.Text = "Minimize";
             this.btnMinimize.UseVisualStyleBackColor = true;
@@ -159,10 +158,10 @@
             // 
             // btnAbout
             // 
-            this.btnAbout.Location = new System.Drawing.Point(730, 34);
-            this.btnAbout.Margin = new System.Windows.Forms.Padding(2);
+            this.btnAbout.Location = new System.Drawing.Point(973, 42);
+            this.btnAbout.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnAbout.Name = "btnAbout";
-            this.btnAbout.Size = new System.Drawing.Size(70, 33);
+            this.btnAbout.Size = new System.Drawing.Size(93, 41);
             this.btnAbout.TabIndex = 10;
             this.btnAbout.Text = "About";
             this.btnAbout.UseVisualStyleBackColor = true;
@@ -170,10 +169,10 @@
             // 
             // btnCloseScreenSaver
             // 
-            this.btnCloseScreenSaver.Location = new System.Drawing.Point(670, 294);
-            this.btnCloseScreenSaver.Margin = new System.Windows.Forms.Padding(2);
+            this.btnCloseScreenSaver.Location = new System.Drawing.Point(893, 362);
+            this.btnCloseScreenSaver.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnCloseScreenSaver.Name = "btnCloseScreenSaver";
-            this.btnCloseScreenSaver.Size = new System.Drawing.Size(130, 33);
+            this.btnCloseScreenSaver.Size = new System.Drawing.Size(173, 41);
             this.btnCloseScreenSaver.TabIndex = 6;
             this.btnCloseScreenSaver.Text = "Exit screen saver";
             this.btnCloseScreenSaver.UseVisualStyleBackColor = true;
@@ -182,20 +181,18 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(446, 61);
-            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label4.Location = new System.Drawing.Point(595, 75);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(43, 13);
+            this.label4.Size = new System.Drawing.Size(56, 17);
             this.label4.TabIndex = 12;
             this.label4.Text = "percent";
             // 
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(5, 61);
-            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.label5.Location = new System.Drawing.Point(7, 75);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(277, 13);
+            this.label5.Size = new System.Drawing.Size(374, 17);
             this.label5.TabIndex = 11;
             this.label5.Text = "Don\'t start screensaver until processor usage is less than ";
             // 
@@ -206,15 +203,15 @@
             0,
             0,
             0});
-            this.numericUpDownProcessorUsage.Location = new System.Drawing.Point(331, 58);
-            this.numericUpDownProcessorUsage.Margin = new System.Windows.Forms.Padding(2);
+            this.numericUpDownProcessorUsage.Location = new System.Drawing.Point(441, 71);
+            this.numericUpDownProcessorUsage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.numericUpDownProcessorUsage.Minimum = new decimal(new int[] {
             5,
             0,
             0,
             0});
             this.numericUpDownProcessorUsage.Name = "numericUpDownProcessorUsage";
-            this.numericUpDownProcessorUsage.Size = new System.Drawing.Size(102, 20);
+            this.numericUpDownProcessorUsage.Size = new System.Drawing.Size(136, 22);
             this.numericUpDownProcessorUsage.TabIndex = 3;
             this.numericUpDownProcessorUsage.Value = new decimal(new int[] {
             25,
@@ -225,10 +222,10 @@
             // 
             // btnSelectJavascript
             // 
-            this.btnSelectJavascript.Location = new System.Drawing.Point(5, 6);
-            this.btnSelectJavascript.Margin = new System.Windows.Forms.Padding(2);
+            this.btnSelectJavascript.Location = new System.Drawing.Point(7, 7);
+            this.btnSelectJavascript.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnSelectJavascript.Name = "btnSelectJavascript";
-            this.btnSelectJavascript.Size = new System.Drawing.Size(140, 33);
+            this.btnSelectJavascript.Size = new System.Drawing.Size(187, 41);
             this.btnSelectJavascript.TabIndex = 7;
             this.btnSelectJavascript.Text = "Select javascript";
             this.btnSelectJavascript.UseVisualStyleBackColor = true;
@@ -237,19 +234,18 @@
             // lblFilename
             // 
             this.lblFilename.AutoSize = true;
-            this.lblFilename.Location = new System.Drawing.Point(5, 16);
-            this.lblFilename.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.lblFilename.Location = new System.Drawing.Point(7, 20);
             this.lblFilename.Name = "lblFilename";
-            this.lblFilename.Size = new System.Drawing.Size(26, 13);
+            this.lblFilename.Size = new System.Drawing.Size(34, 17);
             this.lblFilename.TabIndex = 14;
             this.lblFilename.Text = "[file]";
             // 
             // btnReloadPage
             // 
-            this.btnReloadPage.Location = new System.Drawing.Point(5, 163);
-            this.btnReloadPage.Margin = new System.Windows.Forms.Padding(2);
+            this.btnReloadPage.Location = new System.Drawing.Point(7, 201);
+            this.btnReloadPage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnReloadPage.Name = "btnReloadPage";
-            this.btnReloadPage.Size = new System.Drawing.Size(140, 33);
+            this.btnReloadPage.Size = new System.Drawing.Size(187, 41);
             this.btnReloadPage.TabIndex = 9;
             this.btnReloadPage.Text = "Reload javascript file";
             this.btnReloadPage.UseVisualStyleBackColor = true;
@@ -257,22 +253,23 @@
             // 
             // textBox1
             // 
-            this.textBox1.Location = new System.Drawing.Point(420, 6);
+            this.textBox1.Location = new System.Drawing.Point(560, 7);
+            this.textBox1.Margin = new System.Windows.Forms.Padding(4);
             this.textBox1.Multiline = true;
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
             this.textBox1.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.textBox1.Size = new System.Drawing.Size(279, 239);
+            this.textBox1.Size = new System.Drawing.Size(371, 293);
             this.textBox1.TabIndex = 15;
             this.textBox1.TabStop = false;
             this.textBox1.Text = resources.GetString("textBox1.Text");
             // 
             // btnShowPage
             // 
-            this.btnShowPage.Location = new System.Drawing.Point(730, 71);
-            this.btnShowPage.Margin = new System.Windows.Forms.Padding(2);
+            this.btnShowPage.Location = new System.Drawing.Point(973, 87);
+            this.btnShowPage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnShowPage.Name = "btnShowPage";
-            this.btnShowPage.Size = new System.Drawing.Size(70, 33);
+            this.btnShowPage.Size = new System.Drawing.Size(93, 41);
             this.btnShowPage.TabIndex = 16;
             this.btnShowPage.Text = "yoss online!";
             this.btnShowPage.UseVisualStyleBackColor = true;
@@ -280,10 +277,10 @@
             // 
             // btnDonate
             // 
-            this.btnDonate.Location = new System.Drawing.Point(730, 121);
-            this.btnDonate.Margin = new System.Windows.Forms.Padding(2);
+            this.btnDonate.Location = new System.Drawing.Point(973, 149);
+            this.btnDonate.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnDonate.Name = "btnDonate";
-            this.btnDonate.Size = new System.Drawing.Size(70, 32);
+            this.btnDonate.Size = new System.Drawing.Size(93, 39);
             this.btnDonate.TabIndex = 17;
             this.btnDonate.Text = "Donate";
             this.btnDonate.UseVisualStyleBackColor = true;
@@ -293,27 +290,44 @@
             // pBoxDonatedBadge
             // 
             this.pBoxDonatedBadge.Image = global::FSS.Properties.Resources.donatedBadgeSmall;
-            this.pBoxDonatedBadge.Location = new System.Drawing.Point(767, 158);
+            this.pBoxDonatedBadge.Location = new System.Drawing.Point(1023, 194);
+            this.pBoxDonatedBadge.Margin = new System.Windows.Forms.Padding(4);
             this.pBoxDonatedBadge.Name = "pBoxDonatedBadge";
-            this.pBoxDonatedBadge.Size = new System.Drawing.Size(32, 32);
+            this.pBoxDonatedBadge.Size = new System.Drawing.Size(43, 39);
             this.pBoxDonatedBadge.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pBoxDonatedBadge.TabIndex = 18;
             this.pBoxDonatedBadge.TabStop = false;
             this.toolTipDonatedBadge.SetToolTip(this.pBoxDonatedBadge, "Thank you for supporting future development of yoss!");
             this.pBoxDonatedBadge.Visible = false;
             // 
+            // chkBoxPauseScreensaver
+            // 
+            this.chkBoxPauseScreensaver.AutoSize = true;
+            this.chkBoxPauseScreensaver.Location = new System.Drawing.Point(8, 109);
+            this.chkBoxPauseScreensaver.Name = "chkBoxPauseScreensaver";
+            this.chkBoxPauseScreensaver.Size = new System.Drawing.Size(392, 21);
+            this.chkBoxPauseScreensaver.TabIndex = 13;
+            this.chkBoxPauseScreensaver.Text = "Pause screensaver (When watching a movie for example)";
+            this.toolTipDonatedBadge.SetToolTip(this.chkBoxPauseScreensaver, "Sometimes the processor usage just aint enough to detect when computer is busy, s" +
+        "o check this to pause screensaver. Resets when screensaver/computer is restarted" +
+        ".");
+            this.chkBoxPauseScreensaver.UseVisualStyleBackColor = true;
+            this.chkBoxPauseScreensaver.CheckedChanged += new System.EventHandler(this.chkBoxPauseScreensaver_CheckedChanged);
+            // 
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tpSettings);
             this.tabControl1.Controls.Add(this.tpJavascript);
-            this.tabControl1.Location = new System.Drawing.Point(12, 12);
+            this.tabControl1.Location = new System.Drawing.Point(16, 15);
+            this.tabControl1.Margin = new System.Windows.Forms.Padding(4);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(713, 277);
+            this.tabControl1.Size = new System.Drawing.Size(951, 341);
             this.tabControl1.TabIndex = 19;
             // 
             // tpSettings
             // 
+            this.tpSettings.Controls.Add(this.chkBoxPauseScreensaver);
             this.tpSettings.Controls.Add(this.chkBoxStartWhenWindowsStarts);
             this.tpSettings.Controls.Add(this.label1);
             this.tpSettings.Controls.Add(this.numericUpDownMinutesBeforeStart);
@@ -321,10 +335,11 @@
             this.tpSettings.Controls.Add(this.label5);
             this.tpSettings.Controls.Add(this.label4);
             this.tpSettings.Controls.Add(this.numericUpDownProcessorUsage);
-            this.tpSettings.Location = new System.Drawing.Point(4, 22);
+            this.tpSettings.Location = new System.Drawing.Point(4, 25);
+            this.tpSettings.Margin = new System.Windows.Forms.Padding(4);
             this.tpSettings.Name = "tpSettings";
-            this.tpSettings.Padding = new System.Windows.Forms.Padding(3);
-            this.tpSettings.Size = new System.Drawing.Size(705, 251);
+            this.tpSettings.Padding = new System.Windows.Forms.Padding(4);
+            this.tpSettings.Size = new System.Drawing.Size(943, 312);
             this.tpSettings.TabIndex = 0;
             this.tpSettings.Text = "Settings";
             this.tpSettings.UseVisualStyleBackColor = true;
@@ -335,36 +350,14 @@
             this.tpJavascript.Controls.Add(this.cmboxSelectFile);
             this.tpJavascript.Controls.Add(this.textBox1);
             this.tpJavascript.Controls.Add(this.btnSelectJavascript);
-            this.tpJavascript.Location = new System.Drawing.Point(4, 22);
+            this.tpJavascript.Location = new System.Drawing.Point(4, 25);
+            this.tpJavascript.Margin = new System.Windows.Forms.Padding(4);
             this.tpJavascript.Name = "tpJavascript";
-            this.tpJavascript.Padding = new System.Windows.Forms.Padding(3);
-            this.tpJavascript.Size = new System.Drawing.Size(705, 251);
+            this.tpJavascript.Padding = new System.Windows.Forms.Padding(4);
+            this.tpJavascript.Size = new System.Drawing.Size(943, 312);
             this.tpJavascript.TabIndex = 1;
             this.tpJavascript.Text = "Javascript";
             this.tpJavascript.UseVisualStyleBackColor = true;
-            // 
-            // cmboxSelectFile
-            // 
-            this.cmboxSelectFile.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmboxSelectFile.FormattingEnabled = true;
-            this.cmboxSelectFile.ItemHeight = 13;
-            this.cmboxSelectFile.Location = new System.Drawing.Point(238, 6);
-            this.cmboxSelectFile.Name = "cmboxSelectFile";
-            this.cmboxSelectFile.Size = new System.Drawing.Size(176, 21);
-            this.cmboxSelectFile.TabIndex = 18;
-            this.cmboxSelectFile.Visible = false;
-            this.cmboxSelectFile.SelectedIndexChanged += new System.EventHandler(this.CmboxSelectFile_SelectedIndexChanged);
-            // 
-            // lblFileChanged
-            // 
-            this.lblFileChanged.AutoSize = true;
-            this.lblFileChanged.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lblFileChanged.Location = new System.Drawing.Point(5, 29);
-            this.lblFileChanged.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
-            this.lblFileChanged.Name = "lblFileChanged";
-            this.lblFileChanged.Size = new System.Drawing.Size(55, 13);
-            this.lblFileChanged.TabIndex = 17;
-            this.lblFileChanged.Text = "[changed]";
             // 
             // groupBox1
             // 
@@ -372,20 +365,45 @@
             this.groupBox1.Controls.Add(this.btnEditSource);
             this.groupBox1.Controls.Add(this.lblFileChanged);
             this.groupBox1.Controls.Add(this.lblFilename);
-            this.groupBox1.Location = new System.Drawing.Point(8, 44);
+            this.groupBox1.Location = new System.Drawing.Point(11, 54);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(406, 201);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
+            this.groupBox1.Size = new System.Drawing.Size(541, 247);
             this.groupBox1.TabIndex = 19;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Current javascript";
             // 
+            // lblFileChanged
+            // 
+            this.lblFileChanged.AutoSize = true;
+            this.lblFileChanged.ForeColor = System.Drawing.SystemColors.ControlDark;
+            this.lblFileChanged.Location = new System.Drawing.Point(7, 36);
+            this.lblFileChanged.Name = "lblFileChanged";
+            this.lblFileChanged.Size = new System.Drawing.Size(71, 17);
+            this.lblFileChanged.TabIndex = 17;
+            this.lblFileChanged.Text = "[changed]";
+            // 
+            // cmboxSelectFile
+            // 
+            this.cmboxSelectFile.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmboxSelectFile.FormattingEnabled = true;
+            this.cmboxSelectFile.ItemHeight = 16;
+            this.cmboxSelectFile.Location = new System.Drawing.Point(317, 7);
+            this.cmboxSelectFile.Margin = new System.Windows.Forms.Padding(4);
+            this.cmboxSelectFile.Name = "cmboxSelectFile";
+            this.cmboxSelectFile.Size = new System.Drawing.Size(233, 24);
+            this.cmboxSelectFile.TabIndex = 18;
+            this.cmboxSelectFile.Visible = false;
+            this.cmboxSelectFile.SelectedIndexChanged += new System.EventHandler(this.CmboxSelectFile_SelectedIndexChanged);
+            // 
             // SettingsForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.AutoScrollMargin = new System.Drawing.Size(0, 20);
-            this.ClientSize = new System.Drawing.Size(811, 350);
+            this.ClientSize = new System.Drawing.Size(1081, 431);
             this.ControlBox = false;
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.pBoxDonatedBadge);
@@ -396,7 +414,7 @@
             this.Controls.Add(this.btnMinimize);
             this.Controls.Add(this.btnStartScreenSaver);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(2);
+            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "SettingsForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "yoss settings";
@@ -443,5 +461,6 @@
         private System.Windows.Forms.Label lblFileChanged;
         private System.Windows.Forms.ComboBox cmboxSelectFile;
         private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.CheckBox chkBoxPauseScreensaver;
     }
 }

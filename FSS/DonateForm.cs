@@ -200,6 +200,8 @@ namespace FSS
                 // Access the Store info for the product.
                 StoreProduct product = item.Value;
 
+                bool owned = product.IsInUserCollection;
+
                 lblTitle.Text = product.Title;
                 txtBoxResult.Text += product.Title + " " + product.StoreId + Environment.NewLine;
                 txtBoxResult.Text += product.Description + Environment.NewLine;

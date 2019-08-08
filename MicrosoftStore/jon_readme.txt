@@ -60,6 +60,7 @@ https://social.msdn.microsoft.com/Forums/en-US/72323b6a-7deb-4366-9de0-02eb9570e
           <-Här får jag ett felmeddelande:
               "Unable to activate Windows Store app '48472MadskullCreations.YourOwnScreenSaver_syyyn8ad5a8mw!App'. The activation request failed with error 'This app does not support the contract specified or is not installed'."
         <-DONE: Kompilera endast x64, och se till att ccefsharp är x64 med! (Nu har jag kopierat x86 manuellt eller nåt sånt)
+        <-NOPE: Försökte göra ett debug-appxpackage, men man får endast göra release där. Vilket får mig att undra om det ens _går_ att debugga ett installerat package enligt ovan..
     
       Gick inte att skapa xbox live test account här heller:
         jonlennryd@xboxtest.com
@@ -75,6 +76,31 @@ Mer om hur man gör addons, informera användaren om att uppdateringar finns och
   https://docs.microsoft.com/en-us/windows/uwp/packaging/self-install-package-updates#download-and-install-package-updates-with-the-users-permission
 
 {
+  Lite analys av partner.microsoft.com's Analytics section: (https://docs.microsoft.com/en-us/windows/uwp/publish/acquisitions-report)
+    Acquisition funnel
+      345 personer har tittat på/laddat sidan för min app på microsoft store.
+      13%, eller 45 personer har laddat ner den (fått en licens) till sin dator.
+      62%, eller 28 av dessa har sedan installerat den. (Vilket bara betyder att många inte godkänner att pyttemjuk spionerar på vad de gör på sin dator. Säkert är detta nära 100% på riktigt)
+      71%, eller 20 av dessa har sedan 'använt' appen. 
+      <-För acquisitions-funnel ska man tolka siffrorna som hur många som 'överlever' processen att se appen i store till att använda den, och de har delat upp processen i de logiska steg som finns. (se den, ladda ner, installera, använda)
+      Helt rätt ser det ut, det svåraste är att få folk att ladda ner en app. När de väl gjort det brukar man både installera och prova den. OBS: Jag vill veta mer om vad de menar med "använda" en app. OBSARE: Det ser man mer än väl under "Usage".
+      100% verkar ha hittat den via microsoft store. 
+        <-OBS: De kan se ifall användaren kommit till store via en extern länk och sedan laddat ner. Detta betyder faktiskt att 0% laddade ner appen via min hemsida, och indirekt via facebook. Så reklam-kampanjen på fejjan genererade 0 användare!!!
+        (Detta backas upp av att de håller reda på en användare i 24 timmar, dvs. jag klickar på en extern länk, kollar in appen, och laddar sen ner den inom 24 timmar.)
+      Ca. 20% har valt att varken ange kön eller ålder.
+      Ca. 35% har valt att inte ange ålder, men anger kön.
+      Så  45% har angett både ålder och kön.
+      Men: 58% av användarna är 35 eller äldre. Helt klart en generations-app. 
+    Usage (de senate 30 dagarna, idag är det 29/7)
+      370 användare, varav 40 är nya under denna perioden.
+      Men roughly 5 users är aktiva användare, så i princip är detta antalet personer som gillat appen hittills!!
+      Cohort active usage:
+        Antalet nya användare per vecka ligger kring 10. 
+        Det är endast 1 eller 2 av dem som faktiskt behåller appen över tid.
+        Så min överslagsberäkning på fem användare stämmer: kohortanalysen spänner över 9 veckor, och om man tittar på de mittersta 5 veckorna så är det 1 eller 2 'retainers' per vecka, så 7 användare har behållt appen.
+      20 enheter/användare använder version 1.3.3.0, senaste. Det betyder två saker: 1. Auto update drar ner den till existerande användare, 2. nya användare. 
+      Om jag filtrerar på 'Tablet' i device type ser jag att 1 person under 30 dagar använt appen. Resten är PC. Så skit i tablet, ingen vill ändå ha en skärmsläckare på en tablet. (jo! som bildvisare)
+      
   Jag publicerade reklamkampanjen på facebook den 3/7, den ska godkännas först. Jag har en 10 euro kredit, så jag ska inte betala en krona för det:
   Use your €10 credit
   Your €10 credit will be applied to your ad account when you boost a post on this Page. Offer expires 4 Jul 2019, 23:40.
@@ -166,6 +192,8 @@ I arbetskostnaden ingår:
       <-DONE: Lägg upp en renskalad exempelkod också, som bara har en studsande boll. :) (Dr. Madskull gör det)
 
 Ny submission (nr 4) version 1.3 ivägskickad 23/7 där jag snabbt tagit bort stöd för xbox igen, samt fått in stöd för att visa bilder i javascriptet.
+  <-V 1.3.4.0 som appxpackage.
+  <-Jag publicerade appen den 26/7 (natten till) samt återpublicerade så att folk kan ladda ner och hitta den igen.
 
 Ny submission version 1.2 ivägskickad 18/7 med viktiga buggfixar, stöd för xbox, 7 olika skärmsläckare och förbättrat interface.
   <-Version 1.2.7.0 i appxpackages.
@@ -186,8 +214,8 @@ Jag skickade iväg en ny submission den 29/5! 95% av grejerna fungerar som de sk
     Du får nog ha det där lilla minimize-meddelandet även när appen startar. Men den kan visas lite kortare tid, 
     och med ett lite annorlunda meddelande.
 
-BUGG: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
-  <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
+Pågående: Jag tänkte att om jag postar länkar till mina kodexempel lite här och var så gör jag indirekt reklam för skärmsläckaren. Här är sidor jag lagt upp länkar på:
+  https://www.reddit.com/r/atwoodslaw/
 
 {
   DONE: Slå på kontaktformuläret på forumet igen. 
@@ -195,7 +223,15 @@ BUGG: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått 
   DONE: OBS! Du måste använda reklampengarna på facebook! Tisdag. Det är antalet användare som är viktigt att få upp nu. Steget därefter är att skriva ett betal-plugin med värdefulla funktioner.
   
   ONGOING: Skriva och ladda upp nya skärmsläckare! Om du skriver ihop flera en dag, nöj dig med att ladda upp en om dagen, så det är ett bra flöde på sajten.
-    TODO: Ladda upp yoss_picture.js och yoss_slideshow.js. Påpeka att de måste ladda ner v1.3 av skärmsläckaren för den innehåller en buggfix för att ladda in bilder, samt ett funktionsbibliotek jsYossGeneral som låter dem ta index på hemkatalogen.
+  
+  ONGOING: hashtags. Det finns inte i phpbb, vilket ju suger hästsko. En "workaround" är så klart vanliga sökningen, detta fungerar:
+    [url=https://app.madskullcreations.com/forum/search.php?keywords=version1point3]#version1point3[/url]
+    <-Kan den klara sig utan full jävla sökväg?!
+    <-Det går inte med punkt, minus, underscore eller |, så det blev 'point'. Helt jävla värdelöst.
+    <-Här har någon svarat med ett fint exempel där han använder jQuery (!) för att söka upp hashtags på sidan och länka dem till den vanliga sökfunktionen:
+      https://www.phpbb.com/community/viewtopic.php?f=496&t=2338921
+  
+  TODO: Beskriv funktionsbiblioteket jsYossGeneral som låter dem ta index på hemkatalogen, skapa ett nytt forum Docs.
   
   Forum och hemsida:
   app.madskullcreations.com/yoss är hemsidan
@@ -250,6 +286,9 @@ BUGG: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått 
   LATER: Reklam! Det finns ett plugin i phpbb, men jag skulle gärna ha reklam från google.
   DONE: Forumet ska ha en kategori till, "Uploads" och där ska folk lägga upp sina grejer.
   
+  DONE: Nu kan man sätta ett betyg på ett inlägg i forumet Uploads, femstjärnigt system. Plugin:
+    /home/madskull/app.madskullcreations.com/forum/ext/thetopfew/ratekit/
+  
   AVVAKTA: Paypal donate knapp och länkar ska innehålla användarens session id, och vid fullföljd betalning återkommer de till yoss_thankyou, som ska kunna få det i retur från paypal. 
   Sedan ska man kunna petta paypals api med detta och få ut användarens email.
     <-Appen kan också skicka med unikt id för användaren, på så vis kopplas allt rätt direkt. 
@@ -260,20 +299,41 @@ DONE: länka lite.
   https://www.facebook.com/madskullcreations
   Latest, most gruesome app ever released. Take a look: 
 
-
 {
   Till version 1.4 !! 
+  
+  FIXAT: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
+    <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
+    <-Muu? Händer detta ens? Kolla lite siffror. I så fall vore det najs att dra av pausad tid, tror jag kodat det en gång. 
+      <-Jo, det hände, det var ju därför the ancients blev så gamla på en gång när man haft den minimerad en stund.
+  
+  DONE: Fixat ikonerna i de olika formulären så det är samma ikon överallt.
+    <-...suck. Det ändras korrekt i debug-läge, men installationspaketet visar ändå fel ikon. Måste vara nån vansinnig cache i windows.
+  
+  TODO: Det här är en klassiker som skärmsläckare:
+    DONE: http://slicker.me/javascript/fire/fire.htm <-Uppladdad och urfin. :) 
+    http://slicker.me/javascript/scroll.htm
   
   TODO: Få det att fungera på xbox! Se blocket högst upp i filen kring detta.
   Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
   
   TODO: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
+    NOTE: I samband med att du släpper addonet kan du erbjuda det gratis till existerande användare! "promotional code"
+      https://docs.microsoft.com/en-us/windows/uwp/publish/send-push-notifications-to-your-apps-customers
+      Du får en översikt om du klickar på Engage i partner-center. (utanför själva appens sidor, rakt under WINDOWS)
   
-  TODO: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
-  <-Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.
-    <-Denna ska också finnas som ett "P" i fullskärm, så man snabbt kan pausa ihjäl skärmsläckaren. 
-    <-Samt i settings, en enkel kryssbox "Pause screensaver".   
+  DONE: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
+  <-DONE: Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.
+    <-DONE: Denna ska också finnas som ett "P" i fullskärm, så man snabbt kan pausa ihjäl skärmsläckaren. 
+    <-DONE: Samt i settings, en enkel kryssbox "Pause screensaver".   
+    <-DONE: Ikonen i aktivitetsfältet ska ha en liten pausad-ikon också.
 
+  DONE: Got minimized meddelandet visas bara tre gånger, sen slutar den tjata.
+
+  TODO: Fliken Javascript ska vara aktiverad som default. Eller bättre: den minns senaste valet.
+
+  TODO: Under Select javascript knappen ska det finnas en (ljus)grön knapp "download more screensavers online"
+    kanske på två rader med liten, vit text? 
       
   TODO: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
           hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
@@ -286,6 +346,8 @@ DONE: länka lite.
     
     TODO: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. 
       TODO: En skärmsläckare borde kunna spara data i storage eller vad det heter. Cookies.
+      
+  TODO: Gör en video till store, det ser så mycket coolare ut.
 }
 
 {

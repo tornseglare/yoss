@@ -42,8 +42,9 @@
             this.pictureBox1.Dock = System.Windows.Forms.DockStyle.Top;
             this.pictureBox1.Image = global::FSS.Properties.Resources.yoss;
             this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(370, 271);
+            this.pictureBox1.Size = new System.Drawing.Size(493, 334);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
@@ -52,9 +53,10 @@
             // 
             this.richTextBox1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.richTextBox1.ForeColor = System.Drawing.Color.White;
-            this.richTextBox1.Location = new System.Drawing.Point(12, 277);
+            this.richTextBox1.Location = new System.Drawing.Point(16, 341);
+            this.richTextBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.richTextBox1.Name = "richTextBox1";
-            this.richTextBox1.Size = new System.Drawing.Size(346, 187);
+            this.richTextBox1.Size = new System.Drawing.Size(460, 229);
             this.richTextBox1.TabIndex = 1;
             this.richTextBox1.Text = resources.GetString("richTextBox1.Text");
             // 
@@ -62,9 +64,10 @@
             // 
             this.checkBoxDontShowAgain.AutoSize = true;
             this.checkBoxDontShowAgain.ForeColor = System.Drawing.Color.White;
-            this.checkBoxDontShowAgain.Location = new System.Drawing.Point(12, 470);
+            this.checkBoxDontShowAgain.Location = new System.Drawing.Point(16, 578);
+            this.checkBoxDontShowAgain.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.checkBoxDontShowAgain.Name = "checkBoxDontShowAgain";
-            this.checkBoxDontShowAgain.Size = new System.Drawing.Size(200, 17);
+            this.checkBoxDontShowAgain.Size = new System.Drawing.Size(263, 21);
             this.checkBoxDontShowAgain.TabIndex = 2;
             this.checkBoxDontShowAgain.Text = "Got that, don\'t show this dialog again";
             this.checkBoxDontShowAgain.UseVisualStyleBackColor = true;
@@ -72,9 +75,10 @@
             // 
             // btnClose
             // 
-            this.btnClose.Location = new System.Drawing.Point(12, 525);
+            this.btnClose.Location = new System.Drawing.Point(16, 646);
+            this.btnClose.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(75, 23);
+            this.btnClose.Size = new System.Drawing.Size(100, 28);
             this.btnClose.TabIndex = 3;
             this.btnClose.Text = "Close";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -82,9 +86,10 @@
             // 
             // btnShowSettings
             // 
-            this.btnShowSettings.Location = new System.Drawing.Point(283, 525);
+            this.btnShowSettings.Location = new System.Drawing.Point(377, 646);
+            this.btnShowSettings.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnShowSettings.Name = "btnShowSettings";
-            this.btnShowSettings.Size = new System.Drawing.Size(75, 23);
+            this.btnShowSettings.Size = new System.Drawing.Size(100, 28);
             this.btnShowSettings.TabIndex = 4;
             this.btnShowSettings.Text = "Settings";
             this.btnShowSettings.UseVisualStyleBackColor = true;
@@ -92,17 +97,19 @@
             // 
             // WelcomeForm
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.BackColor = System.Drawing.Color.Black;
-            this.ClientSize = new System.Drawing.Size(370, 560);
+            this.ClientSize = new System.Drawing.Size(493, 689);
             this.Controls.Add(this.btnShowSettings);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.checkBoxDontShowAgain);
             this.Controls.Add(this.richTextBox1);
             this.Controls.Add(this.pictureBox1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "WelcomeForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Welcome to Your Own Screen Saver!";

@@ -11,7 +11,6 @@ using System.Threading;
 namespace FSS
 {
     /**
-     * Works, but are not used. 
      * TODO: A few helper functions for people writing a neat screen saver:
      * 1. isMinimized() ..cefsharp do pause the javascript when minimized, at least toggle it down. 
      *    but it might be nice for the js to _know_ it is minimized.

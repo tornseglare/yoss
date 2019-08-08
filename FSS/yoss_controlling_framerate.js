@@ -11,8 +11,11 @@
  * What's this? 
  *  This is an example of how to control the framerate. Normally the browser tries to call your drawing function when it is ready for updating 
  *  the display. It tries to maintain this at 60 fps. 
- *  This demo is redrawing the canvas 10 times a second by just skipping the redrawing until enough time has passed. 
+ *  This demo is redrawing the canvas 3 times a second by just skipping the redrawing until enough time has passed. 
  *  This lower the cpu usage which can be good for a screen saver.
+ *  
+ *  The total pause time and total run time are not part of the framerate-control, but keeps track of how long the javascript 
+ *  has been actively running, and how long time it has been paused. This can have any number of uses.
  * 
  * https://stackoverflow.com/questions/19764018/controlling-fps-with-requestanimationframe
  * 
@@ -37,7 +40,12 @@ var radius=0;
 
 var Now = 0;
 var LastDraw = 0;
-var ElapsedTime = 0;
+var ElapsedTime = 0;    // Since last draw.
+
+var jsStartTime = 0;    // Time when the javascript started.
+var TotalPauseTime=0;   // Recording the total time javascript has been paused.
+var EnterPauseTime = 0;
+var TotalRunTime = 0;   // Total active run time. (time since start of javascript minus time javascript has been paused.)
 
 var fps = 3;
 var fpsInterval = 1000 / fps; // milliseconds.
@@ -80,10 +88,9 @@ function init()
   // Fetch the html element with the id 'canvas'. This is where we will do all drawing.
   var c=document.getElementById("canvas");
   ctx=c.getContext("2d");
-    
-  // Call at startup to get a good start time.
-  ComputeTime();
-
+  
+  jsStartTime = Date.now();
+  
   // Start the game loop!
   GameLoop();
 }
@@ -102,6 +109,8 @@ function EnterSomeKindOfPause()
 {
   // Loosing focus or getting hidden, meaning screen saver should pause.
   screenSaverPaused = true;
+  
+  EnterPauseTime = Date.now();
 }
 function ResumeFromSomeKindOfPause()
 {
@@ -110,6 +119,11 @@ function ResumeFromSomeKindOfPause()
   
   Now = Date.now();
   LastDraw = 0; // Make it draw first frame at once.
+  
+  if(EnterPauseTime != 0)
+  {
+    TotalPauseTime += Now - EnterPauseTime;
+  }
   
   GameLoop();
 }
@@ -125,6 +139,8 @@ function GameLoop()
 
   Now = Date.now();
   ElapsedTime = Now - LastDraw;
+  
+  TotalRunTime = Now - jsStartTime - TotalPauseTime;
   
   if (ElapsedTime >= fpsInterval)
   {
@@ -188,9 +204,15 @@ function Draw(ctx)
     ctx.restore();
     
     ctx.fillStyle="#000";
-    ctx.fillRect(0,0,ScreenWidth / 3,40);
+    ctx.fillRect(0,0,ScreenWidth / 2,40);
     ctx.fillStyle="#fff";
     ctx.font="25px Arial";
-    ctx.fillText("FPS: " + currentFps + " (" + Math.round(averageFps) + ")", 10, 10 + 25);    
+    ctx.fillText(
+      "FPS: " + currentFps + 
+      " (" + Math.round(averageFps) + ") " + 
+      "TotalPauseTime: " + Math.round(TotalPauseTime / 1000) + ", " + 
+      "TotalRunTime: " + Math.round(TotalRunTime / 1000), 
+      10, 
+      10 + 25);
   }
 }

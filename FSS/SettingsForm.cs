@@ -43,6 +43,7 @@ namespace FSS
             chkBoxStartWhenWindowsStarts.Checked = ScreenSaverForm.startWhenWindowsStart;
             numericUpDownMinutesBeforeStart.Value = (int)(ScreenSaverForm.startScreenSaverAfterMilliSeconds / (60 * 1000));
             numericUpDownProcessorUsage.Value = (int)(ScreenSaverForm.maxProcessorLoad * 100);
+            chkBoxPauseScreensaver.Checked = ScreenSaverForm.ScreenSaverIsPaused;
 
             string fileName = ScreenSaverForm.JavascriptToRun;
             if (fileName == "")
@@ -50,6 +51,7 @@ namespace FSS
             lblFilename.Text = fileName;
 
             // NOTE: Removed since it is simply simpler to select a js-file with the file selector than a dropdown!
+            //   <-Grundidén som kom bort var faktiskt att man skulle välja ut typ fem favvisar som den sedan skulle kunna slumpa mellan.
             // FillList();
 
             // NOTE: Reason it is removed is Microsoft does not allow donation-addons, an addon
@@ -317,6 +319,11 @@ namespace FSS
             string filename = (string)((ComboBox)sender).SelectedItem;
 
             ScreenSaverForm.JavascriptToRun = homeFolder + @"\" + filename;
+        }
+
+        private void chkBoxPauseScreensaver_CheckedChanged(object sender, EventArgs e)
+        {
+            this.ScreenSaverForm.ScreenSaverIsPaused = chkBoxPauseScreensaver.Checked;
         }
     }
 }

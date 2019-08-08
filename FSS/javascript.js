@@ -31,6 +31,9 @@
  *    excessLimitBeforeSpread - A life-square must grow this strong before it can spread to a neighbouring square.
  *    mustBeThisWeak - It cannot spread to the neighbour square before the neighbour gets this weak.
  *
+ *  The variable Now takes into account the total pause time. Otherwise things would grow ancient 
+ *  when the screen saver is minimized and paused. 
+ * 
  * PLEASE NOTE:
  *  Save a copy of this file and name it something like "my_own_javascript.js", then select it from the yoss settings in the screen saver 
  *  by clicking "Select javascript" and then selecting your new file. 
@@ -64,6 +67,10 @@ var ctx = null;
 var Now = 0;
 var Past = 0;
 var ElapsedTime = 0;
+
+var jsStartTime = 0;    // Time when the javascript started.
+var TotalPauseTime=0;   // Recording the total time javascript has been paused.
+var EnterPauseTime = 0;
 
 var theLevel = null;
 var levelWidth = 48;    /* Change the size of the plane here. A smaller level might speed up the computation. */
@@ -147,12 +154,14 @@ function init()
   var c=document.getElementById("canvas");
   ctx=c.getContext("2d");
 
-  // TODO: Den laddar inte in bilden...
+  // TODO: 
   // imgOverJoy = PreloadImage("/img/OverJoy.png");
   imgOverJoy = new Image();
     
   ComputeTime(); // Så de inte skapas i tidens begynnelse. (0)
   CreateLevel();  
+  
+  jsStartTime = Date.now();
   
   // Starta!
   GameLoop();
@@ -179,11 +188,18 @@ function EnterSomeKindOfPause()
 {
   // Loosing focus or getting hidden, meaning screen saver should pause.
   screenSaverPaused = true;
+  
+  EnterPauseTime = Date.now();
 }
 function ResumeFromSomeKindOfPause()
 {
   // Regaining focus, meaning screen saver is back in full screen.
   screenSaverPaused = false;
+  
+  if(EnterPauseTime != 0)
+  {
+    TotalPauseTime += Date.now() - EnterPauseTime;
+  }
   
   GameLoop();
 }
@@ -643,9 +659,9 @@ function Create2DArray(w,h)
 function ComputeTime()
 {
   Past = Now;
-  Now = (new Date()).getTime();
+  Now = Date.now() - jsStartTime - TotalPauseTime;
   ElapsedTime = Now - Past;
-  
+    
   //console.log(ElapsedTime);
   
   // Kolla efter en orimligt lång frame, o nollar tiden ifall det händer. 

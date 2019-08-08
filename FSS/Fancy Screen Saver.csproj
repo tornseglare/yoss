@@ -84,7 +84,7 @@
     <StartupObject>FSS.Program</StartupObject>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <ApplicationIcon>icon2.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <SignManifests>true</SignManifests>
@@ -248,6 +248,12 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="icon2.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="icon_paused.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="img01.jpg" />
     <Content Include="img02.jpg" />
     <Content Include="img03.jpg" />
@@ -266,6 +272,7 @@
     <Content Include="yoss_exploding_suns.js" />
     <Content Include="yoss_fibrous.js" />
     <Content Include="yoss_javascript_clean.js" />
+    <Content Include="yoss_lawnmower.js" />
     <Content Include="yoss_picture.js" />
     <Content Include="yoss_slideshow.js" />
     <Content Include="yoss_winterstorm.js" />
@@ -291,7 +298,9 @@
     <None Include="donatedBadge.png" />
     <None Include="donatedBadgeSmall.png" />
     <Content Include="favicon.ico" />
-    <Content Include="icon.ico" />
+    <Content Include="icon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="index.html" />
     <Content Include="javascript.js" />
   </ItemGroup>

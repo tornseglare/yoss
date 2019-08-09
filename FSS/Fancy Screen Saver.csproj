@@ -267,6 +267,9 @@
     <Content Include="img12.jpg" />
     <Content Include="img13.jpg" />
     <Content Include="img14.jpg" />
+    <None Include="moreOnline.png" />
+    <None Include="moreOnline_hilite.png" />
+    <None Include="moreOnline_pressed.png" />
     <Content Include="yoss_colorstorm.js" />
     <Content Include="yoss_controlling_framerate.js" />
     <Content Include="yoss_exploding_suns.js" />

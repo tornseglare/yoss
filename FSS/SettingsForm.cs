@@ -44,6 +44,7 @@ namespace FSS
             numericUpDownMinutesBeforeStart.Value = (int)(ScreenSaverForm.startScreenSaverAfterMilliSeconds / (60 * 1000));
             numericUpDownProcessorUsage.Value = (int)(ScreenSaverForm.maxProcessorLoad * 100);
             chkBoxPauseScreensaver.Checked = ScreenSaverForm.ScreenSaverIsPaused;
+            tabControl1.SelectedIndex = this.ScreenSaverForm.SelectedTabInSettings;
 
             string fileName = ScreenSaverForm.JavascriptToRun;
             if (fileName == "")
@@ -324,6 +325,34 @@ namespace FSS
         private void chkBoxPauseScreensaver_CheckedChanged(object sender, EventArgs e)
         {
             this.ScreenSaverForm.ScreenSaverIsPaused = chkBoxPauseScreensaver.Checked;
+        }
+
+        private void TabControl1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            this.ScreenSaverForm.SelectedTabInSettings = tabControl1.SelectedIndex;
+        }
+
+        private void pBoxDownloadMore_Click(object sender, EventArgs e)
+        {
+            System.Diagnostics.Process.Start("https://app.madskullcreations.com/forum");
+        }
+
+        private void PBoxDownloadMore_MouseEnter(object sender, EventArgs e)
+        {
+            pBoxDownloadMore.Image = Properties.Resources.moreOnline_hilite;
+            pBoxDownloadMore.Invalidate();
+        }
+
+        private void PBoxDownloadMore_MouseLeave(object sender, EventArgs e)
+        {
+            pBoxDownloadMore.Image = Properties.Resources.moreOnline;
+            pBoxDownloadMore.Invalidate();
+        }
+
+        private void PBoxDownloadMore_MouseDown(object sender, MouseEventArgs e)
+        {
+            pBoxDownloadMore.Image = Properties.Resources.moreOnline_pressed;
+            pBoxDownloadMore.Invalidate();
         }
     }
 }

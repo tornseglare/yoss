@@ -110,6 +110,7 @@ namespace FSS
         public double maxProcessorLoad = 0.3;
         public static string javascriptToRun = "";
         public string MessageToShowOnNextMinimize = null; // Instead of the default message, this will be shown, once.
+        public int SelectedTabInSettings = 0;   // Remembers last active tab in settings form for convenience.
 
         protected int showNotificationCount = 0;        // Increase on each show, and after 3 times it is no longer shown.
         protected bool computerIsLocked = false;        // Set to true when it is locked, so we dont boot up the screen saver in lock mode.

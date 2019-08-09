@@ -330,10 +330,11 @@ DONE: länka lite.
 
   DONE: Got minimized meddelandet visas bara tre gånger, sen slutar den tjata.
 
-  TODO: Fliken Javascript ska vara aktiverad som default. Eller bättre: den minns senaste valet.
+  DONE: Settings-fönstret minns vilken flik som senast var aktiv mellan stängningarna.
 
-  TODO: Under Select javascript knappen ska det finnas en (ljus)grön knapp "download more screensavers online"
+  DONE: Under Select javascript knappen ska det finnas en (ljus)grön knapp "download more screensavers online"
     kanske på två rader med liten, vit text? 
+    <-Blev snyggt med 3 bilder, vanlig, hover, mouse down. :) 
       
   TODO: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
           hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.

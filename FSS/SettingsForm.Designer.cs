@@ -48,7 +48,6 @@
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.btnShowPage = new System.Windows.Forms.Button();
             this.btnDonate = new System.Windows.Forms.Button();
-            this.pBoxDonatedBadge = new System.Windows.Forms.PictureBox();
             this.toolTipDonatedBadge = new System.Windows.Forms.ToolTip(this.components);
             this.chkBoxPauseScreensaver = new System.Windows.Forms.CheckBox();
             this.tabControl1 = new System.Windows.Forms.TabControl();
@@ -57,18 +56,21 @@
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.lblFileChanged = new System.Windows.Forms.Label();
             this.cmboxSelectFile = new System.Windows.Forms.ComboBox();
+            this.pBoxDownloadMore = new System.Windows.Forms.PictureBox();
+            this.pBoxDonatedBadge = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownMinutesBeforeStart)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownProcessorUsage)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pBoxDonatedBadge)).BeginInit();
             this.tabControl1.SuspendLayout();
             this.tpSettings.SuspendLayout();
             this.tpJavascript.SuspendLayout();
             this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pBoxDownloadMore)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pBoxDonatedBadge)).BeginInit();
             this.SuspendLayout();
             // 
             // btnEditSource
             // 
-            this.btnEditSource.Location = new System.Drawing.Point(7, 155);
+            this.btnEditSource.Location = new System.Drawing.Point(7, 100);
             this.btnEditSource.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnEditSource.Name = "btnEditSource";
             this.btnEditSource.Size = new System.Drawing.Size(187, 41);
@@ -242,7 +244,7 @@
             // 
             // btnReloadPage
             // 
-            this.btnReloadPage.Location = new System.Drawing.Point(7, 201);
+            this.btnReloadPage.Location = new System.Drawing.Point(7, 145);
             this.btnReloadPage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnReloadPage.Name = "btnReloadPage";
             this.btnReloadPage.Size = new System.Drawing.Size(187, 41);
@@ -287,19 +289,6 @@
             this.btnDonate.Visible = false;
             this.btnDonate.Click += new System.EventHandler(this.BtnDonate_Click);
             // 
-            // pBoxDonatedBadge
-            // 
-            this.pBoxDonatedBadge.Image = global::FSS.Properties.Resources.donatedBadgeSmall;
-            this.pBoxDonatedBadge.Location = new System.Drawing.Point(1023, 194);
-            this.pBoxDonatedBadge.Margin = new System.Windows.Forms.Padding(4);
-            this.pBoxDonatedBadge.Name = "pBoxDonatedBadge";
-            this.pBoxDonatedBadge.Size = new System.Drawing.Size(43, 39);
-            this.pBoxDonatedBadge.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pBoxDonatedBadge.TabIndex = 18;
-            this.pBoxDonatedBadge.TabStop = false;
-            this.toolTipDonatedBadge.SetToolTip(this.pBoxDonatedBadge, "Thank you for supporting future development of yoss!");
-            this.pBoxDonatedBadge.Visible = false;
-            // 
             // chkBoxPauseScreensaver
             // 
             this.chkBoxPauseScreensaver.AutoSize = true;
@@ -324,6 +313,7 @@
             this.tabControl1.SelectedIndex = 0;
             this.tabControl1.Size = new System.Drawing.Size(951, 341);
             this.tabControl1.TabIndex = 19;
+            this.tabControl1.SelectedIndexChanged += new System.EventHandler(this.TabControl1_SelectedIndexChanged);
             // 
             // tpSettings
             // 
@@ -346,6 +336,7 @@
             // 
             // tpJavascript
             // 
+            this.tpJavascript.Controls.Add(this.pBoxDownloadMore);
             this.tpJavascript.Controls.Add(this.groupBox1);
             this.tpJavascript.Controls.Add(this.cmboxSelectFile);
             this.tpJavascript.Controls.Add(this.textBox1);
@@ -365,11 +356,11 @@
             this.groupBox1.Controls.Add(this.btnEditSource);
             this.groupBox1.Controls.Add(this.lblFileChanged);
             this.groupBox1.Controls.Add(this.lblFilename);
-            this.groupBox1.Location = new System.Drawing.Point(11, 54);
+            this.groupBox1.Location = new System.Drawing.Point(11, 109);
             this.groupBox1.Margin = new System.Windows.Forms.Padding(4);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Padding = new System.Windows.Forms.Padding(4);
-            this.groupBox1.Size = new System.Drawing.Size(541, 247);
+            this.groupBox1.Size = new System.Drawing.Size(541, 192);
             this.groupBox1.TabIndex = 19;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Current javascript";
@@ -397,6 +388,33 @@
             this.cmboxSelectFile.Visible = false;
             this.cmboxSelectFile.SelectedIndexChanged += new System.EventHandler(this.CmboxSelectFile_SelectedIndexChanged);
             // 
+            // pBoxDownloadMore
+            // 
+            this.pBoxDownloadMore.Image = global::FSS.Properties.Resources.moreOnline;
+            this.pBoxDownloadMore.Location = new System.Drawing.Point(7, 52);
+            this.pBoxDownloadMore.Name = "pBoxDownloadMore";
+            this.pBoxDownloadMore.Size = new System.Drawing.Size(545, 50);
+            this.pBoxDownloadMore.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pBoxDownloadMore.TabIndex = 20;
+            this.pBoxDownloadMore.TabStop = false;
+            this.pBoxDownloadMore.Click += new System.EventHandler(this.pBoxDownloadMore_Click);
+            this.pBoxDownloadMore.MouseDown += new System.Windows.Forms.MouseEventHandler(this.PBoxDownloadMore_MouseDown);
+            this.pBoxDownloadMore.MouseEnter += new System.EventHandler(this.PBoxDownloadMore_MouseEnter);
+            this.pBoxDownloadMore.MouseLeave += new System.EventHandler(this.PBoxDownloadMore_MouseLeave);
+            // 
+            // pBoxDonatedBadge
+            // 
+            this.pBoxDonatedBadge.Image = global::FSS.Properties.Resources.donatedBadgeSmall;
+            this.pBoxDonatedBadge.Location = new System.Drawing.Point(1023, 194);
+            this.pBoxDonatedBadge.Margin = new System.Windows.Forms.Padding(4);
+            this.pBoxDonatedBadge.Name = "pBoxDonatedBadge";
+            this.pBoxDonatedBadge.Size = new System.Drawing.Size(43, 39);
+            this.pBoxDonatedBadge.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pBoxDonatedBadge.TabIndex = 18;
+            this.pBoxDonatedBadge.TabStop = false;
+            this.toolTipDonatedBadge.SetToolTip(this.pBoxDonatedBadge, "Thank you for supporting future development of yoss!");
+            this.pBoxDonatedBadge.Visible = false;
+            // 
             // SettingsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -421,7 +439,6 @@
             this.TopMost = true;
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownMinutesBeforeStart)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericUpDownProcessorUsage)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pBoxDonatedBadge)).EndInit();
             this.tabControl1.ResumeLayout(false);
             this.tpSettings.ResumeLayout(false);
             this.tpSettings.PerformLayout();
@@ -429,6 +446,8 @@
             this.tpJavascript.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pBoxDownloadMore)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.pBoxDonatedBadge)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -462,5 +481,6 @@
         private System.Windows.Forms.ComboBox cmboxSelectFile;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.CheckBox chkBoxPauseScreensaver;
+        private System.Windows.Forms.PictureBox pBoxDownloadMore;
     }
 }

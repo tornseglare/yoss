@@ -1,1 +1,1 @@
-E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\Upload\WappPackagingProject_1.4.2.0\WappPackagingProject_1.4.2.0_x64.appxbundle
+E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\Upload\WappPackagingProject_1.4.4.0\WappPackagingProject_1.4.4.0_x64.appxbundle

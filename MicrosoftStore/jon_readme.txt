@@ -303,11 +303,15 @@ DONE: länka lite.
   Till version 1.4 !! 
 
   ONGOING: Det krashar clean på Tims dator, och flera andra verkar det som.
-    <-Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar 
-      det tidigt. 
+      FIXAT: yossSchemeHandler::Create() krashar ju med en exception!
+        Den borde så klart ge användaren/kodaren HJÄLP istället för att DÖDA appen. :------|=
+          <-Yep, nu anropar den ScreenSaver.ErrorInJavascript() med felmeddelandet istället, och så fortsätter appen fungera. :-)
+      <-TODO: Låt Tim testa.
+
+    <-NJA: Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar det tidigt. 
       DONE: Jag har nu lagt en try-catch kring _allt_ i startupen, och förbättrat output så att den även dumpar Data-arrayn i undantaget.
       
-    <-OBS: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
+    <-FIXAT: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
       heller inte till microsofts flumbarer. Därmed får jag inget veta!
       <-Den borde helt enkelt kasta vidare undantaget..
         DONE: Meddela användaren och be denna maila mig fel-loggen.

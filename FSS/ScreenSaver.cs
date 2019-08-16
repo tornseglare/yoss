@@ -89,9 +89,9 @@ namespace FSS
         protected System.Timers.Timer aTimer;
 
         private delegate void SafeCallDelegate();
+        private delegate void delegateErrorInJavascript(string s);
 
         protected States State = States.None;
-        protected string StartupArgs = "";
 
         // Access denied.
         //protected string regPath = "HKEY_LOCAL_MACHINE\\Software\\MadskullCreations\\";
@@ -121,7 +121,6 @@ namespace FSS
         protected bool browserSetupDone = false;
         protected bool screenSaverIsPaused = false;
 
-
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
         // Computer System Hardware Classes:
@@ -139,6 +138,8 @@ namespace FSS
 
         protected Boolean MaximizeInDebug = true; // false if you want the window "normal".
 
+        protected static ScreenSaver theSnigelton = null;
+
         /*static void OnSensLogonEvent(object sender, SensLogonEventArgs e)
         {
             String date = DateTime.Now.ToString("M/d/yyyy hh:mm:ss tt");
@@ -147,10 +148,20 @@ namespace FSS
 
         jsYossContacts yc = new jsYossContacts();
 
+        public static ScreenSaver GetInstance()
+        {
+            if (theSnigelton == null)
+            {
+                theSnigelton = new ScreenSaver();
+            }
+
+            return theSnigelton;
+        }
+
         /**
          * Constructor.
          */
-        public ScreenSaver(string arg)
+        private ScreenSaver()
         {
             InitializeComponent();
 
@@ -215,10 +226,6 @@ namespace FSS
             // of this code running.
             browserSetupDone = true;
 
-            StartupArgs = arg;
-            // With or without any arguments, this will transit the screensaver into one of its states.
-            //SetStartupArgs(StartupArgs);
-
             // The timer checks every two seconds. 
             aTimer = new System.Timers.Timer();
             aTimer.Elapsed += ATimer_Elapsed;
@@ -231,8 +238,8 @@ namespace FSS
             SetupFileEvents();
 
             // Crash me!
-            int b = 0;
-            int a = 3 / b;
+            //int b = 0;
+            //int a = 3 / b;
             //NestedRoutine1(true);
 
             VariousTests();
@@ -449,48 +456,6 @@ namespace FSS
                 JavascriptToRun = ourFolder.Path + @"\javascript.js";
             }
         }
-
-        /**
-         * Handle the app args given at startup. (This is almost always "/m" as when windows starts and boot up the screensaver)
-         */
-        /*protected void SetStartupArgs(string arg)
-        {
-#if DEBUG
-            //arg = "/m";
-#endif
-
-            //MessageBox.Show("Args: " + arg);
-
-            StartupArgs = arg;
-
-            switch (StartupArgs)
-            {
-                case "/m":
-                    {
-                        // Start minimized, as when windows starts.
-                        SetSState(States.Minimized);
-                        break;
-                    }
-                case "/f":
-                    {
-                        // Start in fullscreen mode. Like, only in debug mode.
-                        SetSState(States.Running);
-                        break;
-                    }
-                case "/s":
-                    {
-                        // Start in settings.
-                        SetSState(States.Settings);
-                        break;
-                    }
-                default:
-                    {
-                        // No argument given, so startup in minimized-mode.
-                        SetSState(States.Minimized);
-                        break;
-                    }
-            }
-        }*/
 
         /**
          * Tries to transit from current state into the newState, if the transition are allowed.
@@ -803,7 +768,7 @@ namespace FSS
             fsw.Renamed += Files_Renamed;
             // TODO: created, deleted, renamed - kan jag använda för att uppdatera listan i settings.
 
-            fsw.Path = MySchemeHandler.PathToDocs;
+            fsw.Path = yossSchemeHandler.PathToDocs;
             fsw.EnableRaisingEvents = true;
         }
 
@@ -987,6 +952,35 @@ namespace FSS
 
             string keyName = regPath + appName;
             Registry.SetValue(keyName, "happyStartCount", happyStartCount);
+        }
+
+        /**
+         * Try to exit whatever state and enter settings-state, and if so it pops up a message dialog with the information.
+         * If state change fails nothing is shown.
+         */
+        public void ErrorInJavascript(string errorMessage)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateErrorInJavascript(ErrorInJavascript);
+                Invoke(d, new object[] { errorMessage });
+            }
+            else
+            {
+                bool res = true;
+                if (this.State != States.Settings)
+                {
+                    res = this.SetSState(States.Settings);
+                }
+
+                if (res)
+                {
+                    JSDebugForm jsdf = new JSDebugForm(friendlyAppName + " found an error in the javascript", errorMessage);
+                    jsdf.ShowDialog();
+
+                    //MessageBox.Show(errorMessage, friendlyAppName + " found an error in the javascript");
+                }
+            }
         }
 
         /**
@@ -1260,7 +1254,7 @@ namespace FSS
      * See Main() in Program.cs where we register this class.
      * 
      */
-    public class MySchemeHandler : ISchemeHandlerFactory
+    public class yossSchemeHandler : ISchemeHandlerFactory
     {
         private static string pathToDocs = "";
         private string reservedFilename = "user_selected_javascript.js";
@@ -1273,7 +1267,7 @@ namespace FSS
             }
         }
 
-        public MySchemeHandler()
+        public yossSchemeHandler()
         {
             FetchDocumentsPathAsync();
         }
@@ -1392,8 +1386,15 @@ namespace FSS
             }
             else
             {
-                // File not found. Crash.
-                throw new Exception("File not found: " + uri.ToString() + " in MySchemeHandler::Create().");
+                // File not found. Tell user there is a file missing.
+                string fileName = uri.ToString();
+                fileName = fileName.Replace("app://local/", "");
+
+                ScreenSaver ss = ScreenSaver.GetInstance();
+                ss.ErrorInJavascript("File not found: " + fileName + Environment.NewLine);
+
+                // Returning null makes the javascript fail and the console says "Failed to load resource: net::ERR_FAILED".
+                return null;
             }
         }
     }

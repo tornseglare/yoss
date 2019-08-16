@@ -49,25 +49,19 @@ namespace FSS
                     // the mutex becomes busy as soon as one instance is running.
                     // Since we never call mutex.ReleaseMutex() it will always be busy.
 
-                    string arg = "";
+                    /*string arg = "";
 
                     if (args.Length > 0)
                     {
                         // We expect one param only, two characters long: "/s"
                         arg = args[0].ToLower().Trim().Substring(0, 2);
-                    }
+                    }*/
 
-                    string exceptionMsg = RunApplication(arg);
+                    string exceptionMsg = RunApplication();
 
                     if(exceptionMsg != null)
                     {
-                        exceptionMsg = "Ouch, the app crashed! You would help us tremendously if you would copy this error message and send it to support@madskullcreations.com:" +
-                            Environment.NewLine + "[" + Environment.NewLine + exceptionMsg +
-                            Environment.NewLine + "]" + Environment.NewLine +
-                            "Thanks a lot!";
-
-                        CrashForm cf = new CrashForm("An exception happened in " + ScreenSaver.friendlyAppName, exceptionMsg);
-                        cf.ShowDialog();
+                        ShowCrashForm(exceptionMsg);
                     }
                 }
                 else
@@ -85,7 +79,7 @@ namespace FSS
             }
         }
 
-        private static string RunApplication(string arg)
+        private static string RunApplication()
         {
             string exceptionMsg = null;
 
@@ -104,7 +98,7 @@ namespace FSS
                 {
                     CefSharp.Cef.EnableHighDPISupport();
 
-                    MySchemeHandler mySchemeHandler = new MySchemeHandler();
+                    yossSchemeHandler mySchemeHandler = new yossSchemeHandler();
 
                     var settings = new CefSettings();
                     settings.RegisterScheme(new CefCustomScheme
@@ -137,7 +131,7 @@ namespace FSS
 
             try
             {
-                screenSaver = new ScreenSaver(arg);
+                screenSaver = ScreenSaver.GetInstance();
                 Application.Run(screenSaver);
             }
             catch (Exception ex)
@@ -161,7 +155,21 @@ namespace FSS
         {
             Exception ex = (Exception)e.ExceptionObject;
 
-            StoreExceptionMessage(ex);
+            string exceptionMsg = StoreExceptionMessage(ex);
+
+            if(exceptionMsg != null)
+                ShowCrashForm(exceptionMsg);
+        }
+
+        private static void ShowCrashForm(string exceptionMsg)
+        {
+            exceptionMsg = "Ouch, the app crashed! You would help us tremendously if you would copy this error message and send it to support@madskullcreations.com:" +
+                Environment.NewLine + "[" + Environment.NewLine + exceptionMsg +
+                Environment.NewLine + "]" + Environment.NewLine +
+                "Thanks a lot!";
+
+            CrashForm cf = new CrashForm("An exception happened in " + ScreenSaver.friendlyAppName, exceptionMsg);
+            cf.ShowDialog();
         }
 
         // Store all we can about the exception to the file errors.txt. Also return file content as text.

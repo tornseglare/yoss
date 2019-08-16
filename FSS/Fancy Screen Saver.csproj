@@ -156,6 +156,12 @@
     <Compile Include="AboutForm.Designer.cs">
       <DependentUpon>AboutForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="JSDebugForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="JSDebugForm.Designer.cs">
+      <DependentUpon>JSDebugForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="CrashForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -195,6 +201,9 @@
     <Compile Include="Win32_VideoController.cs" />
     <EmbeddedResource Include="AboutForm.resx">
       <DependentUpon>AboutForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="JSDebugForm.resx">
+      <DependentUpon>JSDebugForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CrashForm.resx">
       <DependentUpon>CrashForm.cs</DependentUpon>

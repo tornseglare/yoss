@@ -1,4 +1,6 @@
 
+De här kan jag fräsa iväg på fejjan, och också ha i store som fraser i bilder och texter. Startsidan /yoss borde också ha en "ordväxlare" som slumpar mellan dessa fraser. Gärna med ett bildspel när du börjar få in vettiga bilder.
+
 make yourself a clock that show you the time you want it
 get the calendar the way you like it
 tweak your contact list to show the one you need right now
@@ -15,12 +17,3 @@ just fix that piece of code too
 
 ----------------
 
-Alla sådana här funktioner ligger i ett köpe-addon, 7 kronor. Sen släpper jag ett till med fler funktioner i.
-Ett köpe-addon fungerar helt enkelt så här: 
-  1. De ligger med i koden från början!
-  2. Vid startup kontrollerar den vilka addons som köpts in, och så sparas det ner i en variabel, true/false.
-  3. När StartScreenSaverAtThisTime(kl) anropas, kollar den ifall addonet är inköpt. 
-    a. Yep. Kör koden. 
-    b. Nope. Flompa upp en dialogruta som säger att man måste köpa addon x, och returnera false. Den fortsätter köra, men kanske kraschar javascriptet. (mina kodexempel defaultar till nåt vettigt ifall man inte köpt addon x)
-
-Installera #addon-2 paket i forumet så man kan tagga. (och filtrera)

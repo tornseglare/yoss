@@ -11,6 +11,7 @@ using CefSharp;
 using Windows.ApplicationModel;
 using Windows.Storage;
 using Microsoft.Win32;
+using System.Collections;
 
 namespace FSS
 {
@@ -56,7 +57,18 @@ namespace FSS
                         arg = args[0].ToLower().Trim().Substring(0, 2);
                     }
 
-                    RunApplication(arg);
+                    string exceptionMsg = RunApplication(arg);
+
+                    if(exceptionMsg != null)
+                    {
+                        exceptionMsg = "Ouch, the app crashed! You would help us tremendously if you would copy this error message and send it to support@madskullcreations.com:" +
+                            Environment.NewLine + "[" + Environment.NewLine + exceptionMsg +
+                            Environment.NewLine + "]" + Environment.NewLine +
+                            "Thanks a lot!";
+
+                        CrashForm cf = new CrashForm("An exception happened in " + ScreenSaver.friendlyAppName, exceptionMsg);
+                        cf.ShowDialog();
+                    }
                 }
                 else
                 {
@@ -73,40 +85,55 @@ namespace FSS
             }
         }
 
-        private static void RunApplication(string arg)
+        private static string RunApplication(string arg)
         {
-            FetchDocumentsPathAsync();
-
-            SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
-
-            // Init cefsharp when app starts to avoid certain problems.
-            {
-                CefSharp.Cef.EnableHighDPISupport();
-
-                MySchemeHandler mySchemeHandler = new MySchemeHandler();
-
-                var settings = new CefSettings();
-                settings.RegisterScheme(new CefCustomScheme
-                {
-                    SchemeName = "app",     // Make sure any call to "app://local/blargh.html" trigger MySchemeHandler!
-                    SchemeHandlerFactory = mySchemeHandler,
-                    IsSecure = true     //treated with the same security rules as those applied to "https" URLs
-                });
-
-                // Disabling cache since we want the button "Reload script" to actually reload it from disc.
-                settings.CachePath = null;
-                settings.CefCommandLineArgs.Add("disable-application-cache", "1");
-
-                CefSharp.Cef.Initialize(settings);
-            }
-
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            string exceptionMsg = null;
 
             // Exceptions happening in other threads must be catched this way.
             //  http://seesharpconcepts.blogspot.com/2013/11/catching-exceptions-from-different.html
             // 
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
+
+            try
+            {
+                FetchDocumentsPathAsync();
+
+                SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
+
+                // Init cefsharp when app starts to avoid certain problems.
+                {
+                    CefSharp.Cef.EnableHighDPISupport();
+
+                    MySchemeHandler mySchemeHandler = new MySchemeHandler();
+
+                    var settings = new CefSettings();
+                    settings.RegisterScheme(new CefCustomScheme
+                    {
+                        SchemeName = "app",     // Make sure any call to "app://local/blargh.html" trigger MySchemeHandler!
+                        SchemeHandlerFactory = mySchemeHandler,
+                        IsSecure = true     //treated with the same security rules as those applied to "https" URLs
+                    });
+
+                    // Disabling cache since we want the button "Reload script" to actually reload it from disc.
+                    settings.CachePath = null;
+                    settings.CefCommandLineArgs.Add("disable-application-cache", "1");
+
+                    CefSharp.Cef.Initialize(settings);
+                }
+
+                Application.EnableVisualStyles();
+                Application.SetCompatibleTextRenderingDefault(false);
+            }
+            catch(Exception ex)
+            {
+                // Exceptions in this thread is catched here.
+                exceptionMsg = StoreExceptionMessage(ex);
+
+                // App crash, do cleanup.
+                SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
+
+                return exceptionMsg;
+            }
 
             try
             {
@@ -116,13 +143,18 @@ namespace FSS
             catch (Exception ex)
             {
                 // Exceptions in this thread is catched here.
-                StoreExceptionMessage(ex);
+                exceptionMsg = StoreExceptionMessage(ex);
+
+                // When an exception happens normal cleanup does not happen. Shutdown cef here.
+                CefSharp.Cef.Shutdown();
             }
             finally
             {
                 // App finished running, do cleanup.
                 SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
             }
+
+            return exceptionMsg;
         }
 
         private static void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
@@ -132,17 +164,41 @@ namespace FSS
             StoreExceptionMessage(ex);
         }
 
+        // Store all we can about the exception to the file errors.txt. Also return file content as text.
         // We are looking for a file not found exception in release mode, so store all we can about it. 
-        private static void StoreExceptionMessage(Exception ex)
+        private static string StoreExceptionMessage(Exception ex)
         {
             string path = pathToDocs + @"\errors.txt";
 
             System.IO.StreamWriter objWriter = new System.IO.StreamWriter(path, false);
 
-            objWriter.Write("Message: " + ex.Message);
-            objWriter.Write("Source: " + ex.Source);
-            objWriter.Write("StackTrace: " + ex.StackTrace);
+            string txt = ExceptionAsText(ex);
+            objWriter.Write(txt);
             objWriter.Close();
+
+            return txt;
+        }
+
+        private static string ExceptionAsText(Exception ex)
+        {
+            string txt = "Message: " + ex.Message + Environment.NewLine;
+            txt += "Source: " + ex.Source + Environment.NewLine;
+            txt += "StackTrace: " + ex.StackTrace + Environment.NewLine;
+            txt += "Data:" + Environment.NewLine;
+
+            if (ex.Data.Count > 0)
+            {
+                foreach (DictionaryEntry pair in ex.Data)
+                {
+                    txt += pair.Key.ToString() + ": " + pair.Value + Environment.NewLine;
+                }
+            }
+            else
+            {
+                txt += "no data" + Environment.NewLine;
+            }
+
+            return txt;
         }
 
         // In release mode, sets the path to Documents\YourOwnScreenSaver. 

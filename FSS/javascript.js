@@ -1,4 +1,4 @@
-// Strictly check for source code errors in the function.
+// Strictly check for source code errors.
 "use strict";
   
 /**
@@ -45,6 +45,7 @@
   
 // See Resize().
 var CurrentWidth;
+var CurrentHeight;
 var scale;
 var ScreenWidth;
 var ScreenHeight;
@@ -56,6 +57,10 @@ var yCenterOfRotation;
 
 // It starts in paused mode, and gets activated by the focus event.
 var screenSaverPaused = true;
+
+// Set to true if you want to enforce 1920x1080 resolution, even if it means a 
+// green border at the bottom of the screen sometimes.
+var keepHD = false;
 
 // Radianer: Pi = 180 grader.
 var oneDegree = Math.PI / 180;
@@ -81,18 +86,25 @@ var squareSize = 16;    /* Each colored square has this side. Make smaller if yo
 var repeatMapXTimes=3;  /* If you have a small levelWidth/Height you might want to draw the map several times next to itself. */
 var repeatMapYTimes=3;
 
+var doReboot = true;    /* Set to false if you don't want the reboot to happen. */
+var totalMapSize = 0;   
+var totalLiveCount = 0; // Used to 'reboot' when too much of the screen are dead.
+var rebootWhenDedderThan = 0.25; /* Reboot when less than 25% (0.25) of the screen are empty. */
+var lastUpdateLiveCount = 0;
+var inReboot = false;
+
 var doSpreadFood = true;
-var spreadProbability = 0.9; // Värde mellan 0 och 1, där 0.999 är en chans på tusen, medan 0.5 är 1 chans på 2.
+var spreadProbability = 0.99; // Värde mellan 0 och 1, där 0.999 är en chans på tusen, medan 0.5 är 1 chans på 2.
 var turnInToFoodIfThisWeakOnly = 2; // Om de är starkare än så här förvandlas de inte till mat. (ersätts alltså inte med ny färg)
 
 // Så här mycket måste den samla på sig innan den kan sprida sig till en svagare granne.
-var excessLimitBeforeSpread = 16;
+var excessLimitBeforeSpread = 24;
 
 // Den kan inte ta över en annan ruta om inte alla grundfärgerna är lägre än detta värde.
 var mustBeThisWeak = 8;
 
 /* If they cannot find a neighbour to eat it starves. Lower this value if screen saver ends up with an almost empty screen too often. */
-var starveAmount = 1.15;
+var starveAmount = 0.2;
 
 // Ifall excess växer väldigt mycket, och de blir gamla, så får de förmågan att leva på luft. :) 
 // Detta är vad de får ifall de är max-gamla och excess > 200. 
@@ -145,12 +157,7 @@ window.addEventListener('focus', function(){
 function init()
 {
   Resize();
-  
-  // Denna kod tar sig in i canvas id och anger storlek.
-  var canvasSize = document.getElementById('canvas');		
-  canvasSize.height = ScreenHeight;
-  canvasSize.width = ScreenWidth;
-  
+    
   var c=document.getElementById("canvas");
   ctx=c.getContext("2d");
 
@@ -162,6 +169,7 @@ function init()
   CreateLevel();  
   
   jsStartTime = Date.now();
+  totalMapSize = levelWidth * levelHeight;
   
   // Starta!
   GameLoop();
@@ -171,10 +179,23 @@ function Resize()
 {
   // alert("Resizing!");
   CurrentWidth = window.innerWidth;
-  scale = CurrentWidth/1920; // =1 if resolution is 1920.
-  ScreenWidth = 1920 * scale;
-  ScreenHeight = 1080 * scale;
-  
+  CurrentHeight = window.innerHeight;
+
+  if(keepHD)
+  {
+    // This is great if you really need a 1920x1080 screen to fit into any resolution. Means there can be a green border at the bottom of the screen.
+    scale = CurrentWidth/1920; // =1 if resolution is 1920.
+    ScreenWidth = 1920 * scale;
+    ScreenHeight = 1080 * scale;
+  }
+  else
+  {
+    // This is great if you dont need to care about how big or small the screen are. Screensaver will always fill up entire screen.
+    scale = 1;
+    ScreenWidth = CurrentWidth;
+    ScreenHeight = CurrentHeight;
+  }
+    
   // Denna kod tar sig in i canvas id och anger storlek.
   var canvasSize = document.getElementById('canvas');		
   canvasSize.height = ScreenHeight;
@@ -258,6 +279,22 @@ var old = 0;
 function update()
 {
   theRotator += rotationSpeed;
+  totalLiveCount = 0;
+  
+  if(doReboot && lastUpdateLiveCount != 0)
+  {
+    var percentage = lastUpdateLiveCount / totalMapSize;
+    
+    if(percentage <= rebootWhenDedderThan)
+    {
+      // Code further down will assure the map is filled with food!
+      inReboot = true;
+      console.log("Reboot!" + percentage);
+    }
+    
+    if(percentage < 0.4)
+      console.log(percentage);
+  }
   
   // För att undvika att de ständigt sprider sig topleft först, så slumpar vi ordningen i varje loop.
   var arrayOfOrder = new Array();
@@ -298,14 +335,17 @@ function update()
       if(here.r > here.g && here.r > here.b)
       {
         type = 'r';
+        totalLiveCount++;
       }
       else if(here.g > here.b && here.g > here.r)
       {
         type = 'g';
+        totalLiveCount++;
       }
       else if(here.b > here.g && here.b > here.r)
       {
         type = 'b';
+        totalLiveCount++;
       }
       
       var iSluked = false;
@@ -546,7 +586,7 @@ function update()
       }
 
       // Varje ruta har en chans på 1000 att få en ny färg.
-      if(Math.random() > spreadProbability && doSpreadFood)
+      if(Math.random() > spreadProbability && doSpreadFood || inReboot)
       {
         if(here.r < turnInToFoodIfThisWeakOnly && here.g < turnInToFoodIfThisWeakOnly && here.b < turnInToFoodIfThisWeakOnly)
         {
@@ -555,6 +595,9 @@ function update()
       }
     }
   }
+
+  inReboot = false;
+  lastUpdateLiveCount = totalLiveCount;
 }
 
 // Returnerar rutan på position x,y. Wrappar x o y, så om de är utanför banan, så wrappas de rätt.

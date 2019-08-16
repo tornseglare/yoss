@@ -19,6 +19,7 @@ using Windows.ApplicationModel.Activation;
 using CefSharp.Handler;
 using System.Management;
 using System.Reflection;
+using Windows.ApplicationModel.Contacts;
 
 namespace FSS
 {
@@ -117,7 +118,9 @@ namespace FSS
 
         protected ChromiumWebBrowser browser = null;
         protected string urlToLoad = "app://local/index.html";
+        protected bool browserSetupDone = false;
         protected bool screenSaverIsPaused = false;
+
 
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
@@ -141,6 +144,8 @@ namespace FSS
             String date = DateTime.Now.ToString("M/d/yyyy hh:mm:ss tt");
             Console.WriteLine("Type:" + e.Type + ", UserName:" + e.UserName + ", SessionId:" + e.SessionId + ", Date :" + date);
         }*/
+
+        jsYossContacts yc = new jsYossContacts();
 
         /**
          * Constructor.
@@ -187,13 +192,16 @@ namespace FSS
 
             // Add our file loader for the javascript to call. (NOTE: No, it is not used for anything yet, but kept because it works.)
             jsYossGeneral fl = new jsYossGeneral();
+            //jsYossContacts yc = new jsYossContacts();
             // fl.getHomeDirectoryFiles("*.html|*.txt");
             // fl.getFralla("Hej", 12);
             // fl.setFilePath("/");
             // string le = fl.LastError;
             //fl.SaveAsFile("murvlars anamma", "Murvlars.txt");
             // string content = fl.loadUserJavascript();
+
             browser.RegisterJsObject("jsYossGeneral", fl);
+            browser.RegisterJsObject("jsYossContacts", yc);
 
             daPanel.Controls.Add(browser);
 
@@ -202,6 +210,10 @@ namespace FSS
             // NOTE: This eventually triggers the ScreenSaver_Shown(), which minimizes the app.
             // 
             this.Show();
+
+            // This is an attempt to make sure all browser setup have happened in case any event happens early in the middle
+            // of this code running.
+            browserSetupDone = true;
 
             StartupArgs = arg;
             // With or without any arguments, this will transit the screensaver into one of its states.
@@ -219,11 +231,44 @@ namespace FSS
             SetupFileEvents();
 
             // Crash me!
-            // int b = 0;
-            // int a = 3 / b;
+            int b = 0;
+            int a = 3 / b;
+            //NestedRoutine1(true);
 
             VariousTests();
         }
+
+        #region CrashTests
+        // Crash me with a good fat juicy exception!!
+        // https://docs.microsoft.com/en-us/dotnet/api/system.exception.data?view=netframework-4.8
+        /*public static void NestedRoutine1(bool displayDetails)
+        {
+            try
+            {
+                NestedRoutine2(displayDetails);
+            }
+            catch (Exception e)
+            {
+                e.Data["ExtraInfo"] = "Information from NestedRoutine1.";
+                e.Data.Add("MoreExtraInfo", "More information from NestedRoutine1.");
+                throw;
+            }
+        }
+        public static void NestedRoutine2(bool displayDetails)
+        {
+            Exception e = new Exception("This statement is the original exception message.");
+            if (displayDetails)
+            {
+                string s = "Information from NestedRoutine2.";
+                int i = -903;
+                DateTime dt = DateTime.Now;
+                e.Data.Add("stringInfo", s);
+                e.Data["IntInfo"] = i;
+                e.Data["DateTimeInfo"] = dt;
+            }
+            throw e;
+        }*/
+        #endregion
 
         public bool ScreenSaverIsPaused
         {
@@ -296,9 +341,18 @@ namespace FSS
          */
         protected void ReloadPage()
         {
-            if (browser != null)
+            // The IsBrowserInitialized check is to make sure we don't create additional exceptions when an exception happen
+            // and we write it to the errors.txt file, thereby triggering a file changed event. :P
+            // (Also it's just good practice to ask the browser politely)
+            // 
+            if (browserSetupDone && browser != null && browser.IsBrowserInitialized)
             {
-                browser.Load(urlToLoad);
+                // Removed: I believe this might be the case of ThrowExceptionIfBrowserNotInitialized being thrown
+                // on some computers: First I lazily call Load(), then I call Reload() immediately.
+                // I don't need to call Load(), since the url has not changed!
+                // (Also, the urlToLoad currently NEVER changes!)
+                // 
+                //browser.Load(urlToLoad);
 
                 // The browser cache do not reload the javascript, so we must force it.
                 // https://magpcss.org/ceforum/viewtopic.php?f=7&t=293
@@ -572,6 +626,8 @@ namespace FSS
             {
                 this.WindowState = FormWindowState.Normal;
             }
+
+            browser.ShowDevTools();
 #else
             this.WindowState = FormWindowState.Maximized;
 #endif
@@ -724,6 +780,13 @@ namespace FSS
             // info
             // Process process = new Process();
             //process
+        }
+
+        // Some stuff cry when called/tested from the constructor. Try it here instead.
+        protected void TestStuffAtStartupButNotInConstructor()
+        {
+            // No awaiting here! Let it do its work.
+            //yc.bumpContacts();
         }
 
         /**
@@ -975,6 +1038,7 @@ namespace FSS
             //    startWhenWindowsStart = true;
         }
 
+        //bool fuckoff = false;
         private void ATimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             // Never start when computer is locked or user logged out. Or screensaver is paused.
@@ -982,6 +1046,13 @@ namespace FSS
             {
                 uint idleTime = IdleTimeFinder.GetIdleTime();
                 Console.WriteLine("idleTime: " + idleTime);
+
+                /*if (fuckoff == false && yc.hasContacts())
+                {
+                    fuckoff = true;
+                    List<Contact> c = yc.fetchContacts();
+                    Debug.WriteLine(c);
+                }*/
 
                 if (idleTime >= startScreenSaverAfterMilliSeconds)
                 {
@@ -1116,15 +1187,15 @@ namespace FSS
             if (this.State == States.None)
             {
                 // MessageBox.Show("Shown: Just started, so minimizing.");
+                TestStuffAtStartupButNotInConstructor();
 
-                if(showWelcomeScreenAtStartup > 0)
+                if (showWelcomeScreenAtStartup > 0)
                 {
                     // MessageBox.Show(friendlyAppName + " are always minimized into the system tray, the bottom-right area in the windows task-bar. Double-click it's icon to bring up the settings. " + happyStartCount, friendlyAppName);
 
                     welcomeForm = new WelcomeForm(this);
                     welcomeForm.Show();
                     welcomeForm.Activate(); // obs! Focus on the window, make sure it's shown in task bar.
-
                 }
 
                 SetSState(States.Minimized);

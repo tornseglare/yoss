@@ -126,6 +126,9 @@
     <Prefer32Bit>true</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=12.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Management" />
@@ -153,6 +156,12 @@
     <Compile Include="AboutForm.Designer.cs">
       <DependentUpon>AboutForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="CrashForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CrashForm.Designer.cs">
+      <DependentUpon>CrashForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="DonateForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -160,7 +169,8 @@
       <DependentUpon>DonateForm.cs</DependentUpon>
     </Compile>
     <Compile Include="IdleTimeFinder.cs" />
-    <Compile Include="jsFileLoader.cs" />
+    <Compile Include="jsYossContacts.cs" />
+    <Compile Include="jsYossGeneral.cs" />
     <Compile Include="ScreenSaver.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -185,6 +195,9 @@
     <Compile Include="Win32_VideoController.cs" />
     <EmbeddedResource Include="AboutForm.resx">
       <DependentUpon>AboutForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CrashForm.resx">
+      <DependentUpon>CrashForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="DonateForm.resx">
       <DependentUpon>DonateForm.cs</DependentUpon>

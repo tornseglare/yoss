@@ -301,26 +301,77 @@ DONE: länka lite.
 
 {
   Till version 1.4 !! 
-  
-  FIXAT: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
-    <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
-    <-Muu? Händer detta ens? Kolla lite siffror. I så fall vore det najs att dra av pausad tid, tror jag kodat det en gång. 
-      <-Jo, det hände, det var ju därför the ancients blev så gamla på en gång när man haft den minimerad en stund.
-  
-  DONE: Fixat ikonerna i de olika formulären så det är samma ikon överallt.
-    <-...suck. Det ändras korrekt i debug-läge, men installationspaketet visar ändå fel ikon. Måste vara nån vansinnig cache i windows.
-  
+
+  ONGOING: Det krashar clean på Tims dator, och flera andra verkar det som.
+    <-Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar 
+      det tidigt. 
+      DONE: Jag har nu lagt en try-catch kring _allt_ i startupen, och förbättrat output så att den även dumpar Data-arrayn i undantaget.
+      
+    <-OBS: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
+      heller inte till microsofts flumbarer. Därmed får jag inget veta!
+      <-Den borde helt enkelt kasta vidare undantaget..
+        DONE: Meddela användaren och be denna maila mig fel-loggen.
+          <-Det ploppar upp ett fönster vid krash med en textruta varifrån man kan kopiera innehållet enkelt och 
+            en knapp som öppnar kontaktsidan.
+      
+  FIXAT: Kolla krasch-loggen: stackTrace.tsv i Downloads, från partnercenter, Analytics/Health.
+    <-Jag körde först Load(url) och direkt efter Reload(true) så browsern måste känt sig lite trängd.
+    
   TODO: Det här är en klassiker som skärmsläckare:
     DONE: http://slicker.me/javascript/fire/fire.htm <-Uppladdad och urfin. :) 
     http://slicker.me/javascript/scroll.htm
   
   TODO: Få det att fungera på xbox! Se blocket högst upp i filen kring detta.
   Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
+    <-Tja, nej. De verkar eftersträva endast spel, och jag har ju fått rätt på en del annat kring xbox, så du kanske ska ta och regga Tims och mitt spel istället? Och se hur långt det går att komma.
   
-  TODO: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
+  ONGOING: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
     NOTE: I samband med att du släpper addonet kan du erbjuda det gratis till existerande användare! "promotional code"
       https://docs.microsoft.com/en-us/windows/uwp/publish/send-push-notifications-to-your-apps-customers
       Du får en översikt om du klickar på Engage i partner-center. (utanför själva appens sidor, rakt under WINDOWS)
+      
+    Alla sådana här funktioner ligger i ett köpe-addon, 7 kronor. Sen släpper jag ett till med fler funktioner i.
+    Ett köpe-addon fungerar helt enkelt så här: 
+      1. De ligger med i koden från början!
+      2. Vid startup kontrollerar den vilka addons som köpts in, och så sparas det ner i en variabel, true/false.
+      3. När StartScreenSaverAtThisTime(kl) anropas, kollar den ifall addonet är inköpt. 
+        a. Yep. Kör koden. 
+        b. Nope. Flompa upp en dialogruta som säger att man måste köpa addon x, och returnera false. Den fortsätter köra, men kanske kraschar javascriptet. (mina kodexempel defaultar till nåt vettigt ifall man inte köpt addon x)
+     <-Testa en köpplugin:
+          jsYossPlugin.getDir() - Om man inte köpt addonet så dyker en dialogruta upp "You must buy the YossPlugin to use the getDir function!" 
+     <-INNEHÅLL!!
+        Översikt:
+          https://docs.microsoft.com/en-us/uwp/api/
+          
+        acquire info about contacts:
+          https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts
+        access email, appointments, calendars, and so on:
+          https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.userdataaccounts
+          
+        https://docs.microsoft.com/en-us/uwp/api/Windows.Devices.Geolocation.Geolocator
+        https://docs.microsoft.com/en-us/uwp/api/windows.services.maps
+        https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts
+          
+        Whats the difference:
+          https://docs.microsoft.com/en-us/uwp/api/windows.devices.power
+          https://docs.microsoft.com/en-us/uwp/api/windows.system.power
+        kamera och sådant intressant:
+          https://docs.microsoft.com/en-us/uwp/api/windows.devices.perception
+          
+      
+
+  TODO: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
+          hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
+          hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
+          minimizeOnKeyboard(true) - Gör så att hela appen minimeras när man trycker ner en knapp på tangentbordet. Default är false.
+          minimizeOnMouseMove(true) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
+          minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
+    
+    TODO: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. (Man kan välja javascript från vilken katalog som helst, inga problem, men tror inte javascriptet får lov att göra samma sak.)
+    
+  TODO: En skärmsläckare borde kunna spara data i storage eller vad det heter. Cookies.
+      
+  TODO: Gör en video till store, det ser så mycket coolare ut.
   
   DONE: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
   <-DONE: Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.
@@ -335,20 +386,14 @@ DONE: länka lite.
   DONE: Under Select javascript knappen ska det finnas en (ljus)grön knapp "download more screensavers online"
     kanske på två rader med liten, vit text? 
     <-Blev snyggt med 3 bilder, vanlig, hover, mouse down. :) 
-      
-  TODO: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
-          hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
-          hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
-          minimizeOnKeyboard(true) - Gör så att hela appen minimeras när man trycker ner en knapp på tangentbordet. Default är false.
-          minimizeOnMouseMove(true) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
-          minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
-       <-Testa en köpplugin:
-            jsYossPlugin.getDir() - Om man inte köpt addonet så dyker en dialogruta upp "You must buy the YossPlugin to use the getDir function!" 
     
-    TODO: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. 
-      TODO: En skärmsläckare borde kunna spara data i storage eller vad det heter. Cookies.
-      
-  TODO: Gör en video till store, det ser så mycket coolare ut.
+  FIXAT: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
+    <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
+    <-Muu? Händer detta ens? Kolla lite siffror. I så fall vore det najs att dra av pausad tid, tror jag kodat det en gång. 
+      <-Jo, det hände, det var ju därför the ancients blev så gamla på en gång när man haft den minimerad en stund.
+  
+  DONE: Fixat ikonerna i de olika formulären så det är samma ikon överallt.
+    <-...suck. Det ändras korrekt i debug-läge, men installationspaketet visar ändå fel ikon. Måste vara nån vansinnig cache i windows.
 }
 
 {

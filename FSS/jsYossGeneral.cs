@@ -38,6 +38,17 @@ namespace FSS
             return "Fralla";
         }
 
+        /**
+         * Hide the minimize and other buttons along with the silly state-text, after three seconds of 
+         * mouse not moving. As soon as the mouse moves, the buttons show up again.
+         * Call with true to make them show regardless of mouse.
+         * 
+         */
+        public void hideControlBox(bool doHide)
+        {
+            ScreenSaver.GetInstance().HideControlBox(doHide);
+        }
+
         /* Returns a semi-colon separated list of all files in the users Documents\YourOwnScreenSaver directory.
          * 
          * searchPattern can be used to filter specific file format(s).

@@ -301,25 +301,6 @@ DONE: länka lite.
 
 {
   Till version 1.4 !! 
-
-  ONGOING: Det krashar clean på Tims dator, och flera andra verkar det som.
-      FIXAT: yossSchemeHandler::Create() krashar ju med en exception!
-        Den borde så klart ge användaren/kodaren HJÄLP istället för att DÖDA appen. :------|=
-          <-Yep, nu anropar den ScreenSaver.ErrorInJavascript() med felmeddelandet istället, och så fortsätter appen fungera. :-)
-      <-TODO: Låt Tim testa.
-
-    <-NJA: Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar det tidigt. 
-      DONE: Jag har nu lagt en try-catch kring _allt_ i startupen, och förbättrat output så att den även dumpar Data-arrayn i undantaget.
-      
-    <-FIXAT: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
-      heller inte till microsofts flumbarer. Därmed får jag inget veta!
-      <-Den borde helt enkelt kasta vidare undantaget..
-        DONE: Meddela användaren och be denna maila mig fel-loggen.
-          <-Det ploppar upp ett fönster vid krash med en textruta varifrån man kan kopiera innehållet enkelt och 
-            en knapp som öppnar kontaktsidan.
-      
-  FIXAT: Kolla krasch-loggen: stackTrace.tsv i Downloads, från partnercenter, Analytics/Health.
-    <-Jag körde först Load(url) och direkt efter Reload(true) så browsern måste känt sig lite trängd.
     
   TODO: Det här är en klassiker som skärmsläckare:
     DONE: http://slicker.me/javascript/fire/fire.htm <-Uppladdad och urfin. :) 
@@ -329,6 +310,7 @@ DONE: länka lite.
   Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
     <-Tja, nej. De verkar eftersträva endast spel, och jag har ju fått rätt på en del annat kring xbox, så du kanske ska ta och regga Tims och mitt spel istället? Och se hur långt det går att komma.
   
+  TODO: Eftersom du inte ska ha köpe-addon nu, ta bort "Use your contacts" och kommentera bort klassen.
   ONGOING: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
     NOTE: I samband med att du släpper addonet kan du erbjuda det gratis till existerande användare! "promotional code"
       https://docs.microsoft.com/en-us/windows/uwp/publish/send-push-notifications-to-your-apps-customers
@@ -370,12 +352,32 @@ DONE: länka lite.
           minimizeOnKeyboard(true) - Gör så att hela appen minimeras när man trycker ner en knapp på tangentbordet. Default är false.
           minimizeOnMouseMove(true) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
           minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
-    
-    TODO: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. (Man kan välja javascript från vilken katalog som helst, inga problem, men tror inte javascriptet får lov att göra samma sak.)
-    
+        
   TODO: En skärmsläckare borde kunna spara data i storage eller vad det heter. Cookies.
       
   TODO: Gör en video till store, det ser så mycket coolare ut.
+  
+  ONGOING: Det krashar clean på Tims dator, och flera andra verkar det som.
+      FIXAT: yossSchemeHandler::Create() krashar ju med en exception!
+        Den borde så klart ge användaren/kodaren HJÄLP istället för att DÖDA appen. :------|=
+          <-Yep, nu anropar den ScreenSaver.ErrorInJavascript() med felmeddelandet istället, och så fortsätter appen fungera. :-)
+      <-TODO: Låt Tim testa.
+
+    <-NJA: Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar det tidigt. 
+      DONE: Jag har nu lagt en try-catch kring _allt_ i startupen, och förbättrat output så att den även dumpar Data-arrayn i undantaget.
+      
+    <-FIXAT: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
+      heller inte till microsofts flumbarer. Därmed får jag inget veta!
+      <-Den borde helt enkelt kasta vidare undantaget..
+        DONE: Meddela användaren och be denna maila mig fel-loggen.
+          <-Det ploppar upp ett fönster vid krash med en textruta varifrån man kan kopiera innehållet enkelt och 
+            en knapp som öppnar kontaktsidan.
+      
+  DONE: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. (Man kan välja javascript från vilken katalog som helst, inga problem, men tror inte javascriptet får lov att göra samma sak.)
+  <-Jo, det är klart den får! Javascriptet skickar en sträng innehållandes en sökväg som c-sharp sedan använder för att ta dir på. c-sharp får göra allt, eftersom användaren gett sitt samtycke. "Uses all system resources".
+      
+  FIXAT: Kolla krasch-loggen: stackTrace.tsv i Downloads, från partnercenter, Analytics/Health.
+    <-Jag körde först Load(url) och direkt efter Reload(true) så browsern måste känt sig lite trängd.
   
   DONE: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
   <-DONE: Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.

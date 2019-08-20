@@ -35,13 +35,13 @@
             this.menuItemPauseScreensaver = new System.Windows.Forms.ToolStripMenuItem();
             this.menuItemSettings = new System.Windows.Forms.ToolStripMenuItem();
             this.bootScreensaverToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.quitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.daPanel = new System.Windows.Forms.Panel();
             this.btnPause = new System.Windows.Forms.Button();
             this.btnSettings = new System.Windows.Forms.Button();
             this.lblMessage = new System.Windows.Forms.Label();
             this.btnMinimize = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
-            this.quitToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.contextMenuStripNotifyIcon.SuspendLayout();
             this.daPanel.SuspendLayout();
             this.SuspendLayout();
@@ -65,29 +65,36 @@
             this.bootScreensaverToolStripMenuItem,
             this.quitToolStripMenuItem});
             this.contextMenuStripNotifyIcon.Name = "contextMenuStripNotifyIcon";
-            this.contextMenuStripNotifyIcon.Size = new System.Drawing.Size(211, 128);
+            this.contextMenuStripNotifyIcon.Size = new System.Drawing.Size(170, 92);
             // 
             // menuItemPauseScreensaver
             // 
             this.menuItemPauseScreensaver.CheckOnClick = true;
             this.menuItemPauseScreensaver.Name = "menuItemPauseScreensaver";
-            this.menuItemPauseScreensaver.Size = new System.Drawing.Size(210, 24);
+            this.menuItemPauseScreensaver.Size = new System.Drawing.Size(169, 22);
             this.menuItemPauseScreensaver.Text = "Pause screensaver";
             this.menuItemPauseScreensaver.Click += new System.EventHandler(this.MenuItemPauseScreensaver_Click);
             // 
             // menuItemSettings
             // 
             this.menuItemSettings.Name = "menuItemSettings";
-            this.menuItemSettings.Size = new System.Drawing.Size(210, 24);
+            this.menuItemSettings.Size = new System.Drawing.Size(169, 22);
             this.menuItemSettings.Text = "Settings";
             this.menuItemSettings.Click += new System.EventHandler(this.MenuItemSettings_Click);
             // 
             // bootScreensaverToolStripMenuItem
             // 
             this.bootScreensaverToolStripMenuItem.Name = "bootScreensaverToolStripMenuItem";
-            this.bootScreensaverToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
+            this.bootScreensaverToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
             this.bootScreensaverToolStripMenuItem.Text = "Boot screensaver";
             this.bootScreensaverToolStripMenuItem.Click += new System.EventHandler(this.BootScreensaverToolStripMenuItem_Click);
+            // 
+            // quitToolStripMenuItem
+            // 
+            this.quitToolStripMenuItem.Name = "quitToolStripMenuItem";
+            this.quitToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
+            this.quitToolStripMenuItem.Text = "Quit";
+            this.quitToolStripMenuItem.Click += new System.EventHandler(this.QuitToolStripMenuItem_Click);
             // 
             // daPanel
             // 
@@ -135,7 +142,7 @@
             this.lblMessage.Location = new System.Drawing.Point(1057, 519);
             this.lblMessage.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMessage.Name = "lblMessage";
-            this.lblMessage.Size = new System.Drawing.Size(59, 17);
+            this.lblMessage.Size = new System.Drawing.Size(55, 16);
             this.lblMessage.TabIndex = 2;
             this.lblMessage.Text = "no state";
             // 
@@ -162,13 +169,6 @@
             this.btnClose.Text = "X";
             this.btnClose.UseVisualStyleBackColor = true;
             this.btnClose.Click += new System.EventHandler(this.btnClose_Click);
-            // 
-            // quitToolStripMenuItem
-            // 
-            this.quitToolStripMenuItem.Name = "quitToolStripMenuItem";
-            this.quitToolStripMenuItem.Size = new System.Drawing.Size(210, 24);
-            this.quitToolStripMenuItem.Text = "Quit";
-            this.quitToolStripMenuItem.Click += new System.EventHandler(this.QuitToolStripMenuItem_Click);
             // 
             // ScreenSaver
             // 

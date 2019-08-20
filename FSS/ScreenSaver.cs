@@ -90,6 +90,7 @@ namespace FSS
 
         private delegate void SafeCallDelegate();
         private delegate void delegateErrorInJavascript(string s);
+        private delegate void delegateHideControlBox(bool b);
 
         protected States State = States.None;
 
@@ -120,6 +121,10 @@ namespace FSS
         protected string urlToLoad = "app://local/index.html";
         protected bool browserSetupDone = false;
         protected bool screenSaverIsPaused = false;
+
+        protected bool controlBoxShouldHide = false;
+        protected bool controlBoxVisible = true;
+        protected double hideControlBoxAfterMilliSeconds = 1000 * 5;
 
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
@@ -190,6 +195,8 @@ namespace FSS
             // 
             this.TopMost = true;
             this.WindowState = FormWindowState.Minimized;
+
+            this.lblMessage.Visible = false;
 #endif
 
             CefSharpSettings.LegacyJavascriptBindingEnabled = true;
@@ -414,8 +421,7 @@ namespace FSS
             //StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
             //fssFolder.GetFilesAsync(Windows.Storage.Search.CommonFileQuery.)
 
-            StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
-            StorageFolder ourFolder = await docsFolder.CreateFolderAsync(appName, CreationCollisionOption.OpenIfExists);
+            StorageFolder ourFolder = await FetchDocumentsPathAsync();
 
             // Good for debugging a 'released' package. 
             // (I can't debug this piece of code because the call to KnownFolders.DocumentsLibrary crashes with the 
@@ -455,6 +461,20 @@ namespace FSS
                 // Not set, so set to the default javascript filename and location.
                 JavascriptToRun = ourFolder.Path + @"\javascript.js";
             }
+        }
+
+        /**
+         * Returns a StorageFolder with a path to ../Documents/YourOwnScreenSaver/
+         * Create the folder YourOwnScreenSaver if it does not exist.
+         * 
+         * Note: StorageFolder.Path gives the path as a string.
+         */
+        public static async Task<StorageFolder> FetchDocumentsPathAsync()
+        {
+            StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
+            StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+
+            return ourFolder;
         }
 
         /**
@@ -984,6 +1004,41 @@ namespace FSS
         }
 
         /**
+         * Hides the control buttons as long as mouse is not moving.
+         */
+        public void HideControlBox(bool doHide)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateHideControlBox(HideControlBox);
+                Invoke(d, new object[] { doHide });
+            }
+            else
+            {
+                controlBoxShouldHide = doHide;
+                controlBoxVisible = !doHide; // beatiful
+                UpdateControlBoxVisibleState();
+            }
+        }
+
+
+        protected void UpdateControlBoxVisibleState()
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new SafeCallDelegate(UpdateControlBoxVisibleState);
+                Invoke(d, new object[] { });
+            }
+            else
+            {
+                btnClose.Visible = controlBoxVisible;
+                btnMinimize.Visible = controlBoxVisible;
+                btnSettings.Visible = controlBoxVisible;
+                btnPause.Visible = controlBoxVisible;
+            }
+        }
+
+        /**
          * Make sure a registry entry exists for the screen saver.
          * 
          */
@@ -1032,47 +1087,71 @@ namespace FSS
             //    startWhenWindowsStart = true;
         }
 
+        /**
+         * Called every two seconds.
+         */
         //bool fuckoff = false;
         private void ATimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            // Never start when computer is locked or user logged out. Or screensaver is paused.
-            if (State == States.Minimized && computerIsLocked == false && ScreenSaverIsPaused == false)
+            if (State == States.Minimized)
+            {
+                // Never start when computer is locked or user logged out. Or screensaver is paused.
+                if (computerIsLocked == false && ScreenSaverIsPaused == false)
+                {
+                    uint idleTime = IdleTimeFinder.GetIdleTime();
+                    Console.WriteLine("idleTime: " + idleTime);
+
+                    /*if (fuckoff == false && yc.hasContacts())
+                    {
+                        fuckoff = true;
+                        List<Contact> c = yc.fetchContacts();
+                        Debug.WriteLine(c);
+                    }*/
+
+                    if (idleTime >= startScreenSaverAfterMilliSeconds)
+                    {
+                        double processorTime = cpuCounter.NextValue() / 100;
+
+                        // Since the processorTime can peak momentarily we make an average.
+                        processorLoadAverage = processorLoadAverage * 0.9 + processorTime * 0.1;
+
+                        Console.WriteLine("processor time: " + (processorTime * 100) + "%, " + (processorLoadAverage * 100) + " average, wannaStartCount: " + wannaStartCount);
+
+                        if (processorLoadAverage < maxProcessorLoad)
+                        {
+                            if (wannaStartCount > 2)
+                            {
+                                // Let's boot the screen saver.
+                                ShowScreenSaver();
+                            }
+                            else
+                            {
+                                wannaStartCount++;
+                            }
+                        }
+                        else
+                        {
+                            wannaStartCount = 0;
+                        }
+                    }
+                }
+            }
+            else if(State == States.Running)
             {
                 uint idleTime = IdleTimeFinder.GetIdleTime();
                 Console.WriteLine("idleTime: " + idleTime);
 
-                /*if (fuckoff == false && yc.hasContacts())
+                if (controlBoxShouldHide && controlBoxVisible && idleTime >= hideControlBoxAfterMilliSeconds)
                 {
-                    fuckoff = true;
-                    List<Contact> c = yc.fetchContacts();
-                    Debug.WriteLine(c);
-                }*/
-
-                if (idleTime >= startScreenSaverAfterMilliSeconds)
+                    // Mouse idle, hide them.
+                    controlBoxVisible = false;
+                    UpdateControlBoxVisibleState();
+                }
+                else if (!controlBoxVisible && idleTime < hideControlBoxAfterMilliSeconds)
                 {
-                    double processorTime = cpuCounter.NextValue() / 100;
-
-                    // Since the processorTime can peak momentarily we make an average.
-                    processorLoadAverage = processorLoadAverage * 0.9 + processorTime * 0.1;
-
-                    Console.WriteLine("processor time: " + (processorTime * 100) + "%, " + (processorLoadAverage * 100) + " average, wannaStartCount: " + wannaStartCount);
-
-                    if (processorLoadAverage < maxProcessorLoad)
-                    {
-                        if (wannaStartCount > 2)
-                        {
-                            // Let's boot the screen saver.
-                            ShowScreenSaver();
-                        }
-                        else
-                        {
-                            wannaStartCount++;
-                        }
-                    }
-                    else
-                    {
-                        wannaStartCount = 0;
-                    }
+                    // Mouse moving, buttons hidden, show them. 
+                    controlBoxVisible = true;
+                    UpdateControlBoxVisibleState();
                 }
             }
         }
@@ -1361,8 +1440,10 @@ namespace FSS
         // Produce a path to ../Documents/YourOwnScreenSaver/
         private async void FetchDocumentsPathAsync()
         {
-            StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
-            StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+            StorageFolder ourFolder = await ScreenSaver.FetchDocumentsPathAsync();
+
+            //StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
+            //StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
 
             // NOTE: Since this happens async, it might introduce a hard to find bug where the pathToDocs are not yet set
             // in function get_content() .. 

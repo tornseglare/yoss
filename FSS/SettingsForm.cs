@@ -256,8 +256,9 @@ namespace FSS
             // Fixed 18/7; I shipped it with 'jonle' as username... Fantastic.
             //  return @"C:\Users\jonle\Documents\" + ScreenSaver.appName;
 
-            StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
-            StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+            StorageFolder ourFolder = await ScreenSaver.FetchDocumentsPathAsync();
+            //StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
+            //StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
 
             homeFolder = ourFolder.Path;
 

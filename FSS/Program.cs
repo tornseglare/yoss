@@ -213,8 +213,9 @@ namespace FSS
         // In debug mode it simply sets it to C:\\yoss.
         private static async void FetchDocumentsPathAsync()
         {
-            StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
-            StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+            StorageFolder ourFolder = await ScreenSaver.FetchDocumentsPathAsync();
+            //StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
+            //StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
 
             pathToDocs = ourFolder.Path;
         }

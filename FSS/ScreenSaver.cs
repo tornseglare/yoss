@@ -113,6 +113,12 @@ namespace FSS
         public static string javascriptToRun = "";
         public string MessageToShowOnNextMinimize = null; // Instead of the default message, this will be shown, once.
         public int SelectedTabInSettings = 0;   // Remembers last active tab in settings form for convenience.
+        public string installationPath = null;      
+        public string installationFSSPath = null;   // The 'Fancy Screen Saver' sub folder.
+
+        // Path to installation folder, f.ex. C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
+        protected StorageFolder installationFolder = null;
+        protected StorageFolder installationFSSFolder = null; // The 'Fancy Screen Saver' sub folder.
 
         protected int showNotificationCount = 0;        // Increase on each show, and after 3 times it is no longer shown.
         protected bool computerIsLocked = false;        // Set to true when it is locked, so we dont boot up the screen saver in lock mode.
@@ -124,7 +130,11 @@ namespace FSS
 
         protected bool controlBoxShouldHide = false;
         protected bool controlBoxVisible = true;
-        protected double hideControlBoxAfterMilliSeconds = 1000 * 5;
+        protected double hideControlBoxAfterMilliSeconds = 1000 * 3;
+
+        protected bool mouseShouldHide = false;
+        protected bool mouseVisible = true;
+        protected double hideMouseAfterMilliSeconds = 1000 * 3;
 
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
@@ -169,6 +179,8 @@ namespace FSS
         private ScreenSaver()
         {
             InitializeComponent();
+
+            FetchInstallationFolder();
 
             // SensEvents.LogonEvent += OnSensLogonEvent;
 
@@ -296,14 +308,16 @@ namespace FSS
 
                 menuItemPauseScreensaver.Checked = screenSaverIsPaused;
 
+                string path = installationFSSFolder.Path;
+
                 if (screenSaverIsPaused)
                 {
-                    notifyIcon1.Icon = new Icon("icon_paused.ico");
+                    notifyIcon1.Icon = new Icon(path + "\\icon_paused.ico");
                     notifyIcon1.Text = friendlyAppName + " is paused";
                 }
                 else
                 {
-                    notifyIcon1.Icon = new Icon("icon2.ico");
+                    notifyIcon1.Icon = new Icon(path + "\\icon2.ico");
                     notifyIcon1.Text = friendlyAppName;
                 }
             }
@@ -410,17 +424,6 @@ namespace FSS
             // 2. Copy every *.js file from the application folder, if it does not already exist.
             // 3. Copy every img*.jpg in the same way.
 
-            StorageFolder installedLocation = Package.Current.InstalledLocation;
-            //StorageFolder appFolder = Windows.Storage.ApplicationData.Current.LocalFolder;
-
-            // NOTE: Since the project name is "Fancy Screen Saver" its sub-folder gets that name too.
-            // The installation path can be something like this: 
-            //    C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
-            // 
-            StorageFolder fssFolder = await installedLocation.GetFolderAsync("Fancy Screen Saver");
-            //StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
-            //fssFolder.GetFilesAsync(Windows.Storage.Search.CommonFileQuery.)
-
             StorageFolder ourFolder = await FetchDocumentsPathAsync();
 
             // Good for debugging a 'released' package. 
@@ -435,13 +438,13 @@ namespace FSS
 
             foreach (string pattern in patterns)
             {
-                foreach (string path in Directory.EnumerateFiles(fssFolder.Path, pattern))
+                foreach (string path in Directory.EnumerateFiles(installationFSSFolder.Path, pattern))
                 {
                     string name = Path.GetFileName(path);
 
                     //objWriter.Write("Fil: " + name + Environment.NewLine);
 
-                    StorageFile daFile = await fssFolder.GetFileAsync(name);
+                    StorageFile daFile = await installationFSSFolder.GetFileAsync(name);
 
                     try
                     {
@@ -461,6 +464,20 @@ namespace FSS
                 // Not set, so set to the default javascript filename and location.
                 JavascriptToRun = ourFolder.Path + @"\javascript.js";
             }
+        }
+
+        protected async void FetchInstallationFolder()
+        {
+            installationFolder = Package.Current.InstalledLocation;
+            //StorageFolder appFolder = Windows.Storage.ApplicationData.Current.LocalFolder;
+
+            // NOTE: Since the project name is "Fancy Screen Saver" its sub-folder gets that name too.
+            // The installation path can be something like this: 
+            //    C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
+            // 
+            installationFSSFolder = await installationFolder.GetFolderAsync("Fancy Screen Saver");
+            //StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
+            //fssFolder.GetFilesAsync(Windows.Storage.Search.CommonFileQuery.)
         }
 
         /**
@@ -1021,6 +1038,69 @@ namespace FSS
             }
         }
 
+        /**
+         * Hides the mouse pointer as long as mouse is not moving.
+         */
+        public void HideMouse(bool doHide)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateHideControlBox(HideMouse);
+                Invoke(d, new object[] { doHide });
+            }
+            else
+            {
+                mouseShouldHide = doHide;
+            }
+        }
+
+        public bool MouseVisible
+        {
+            get
+            {
+                return mouseVisible;
+            }
+            set
+            {
+                if (State == States.Running)
+                {
+                    // Since Cursor.Show() and Cursor.Hide() does NOT show or hide the cursor, but increase and
+                    // decrease a counter.. 
+                    // Two calls to Show() and one call to Hide() does not show the cursor. 
+                    // But the second call to Hide() will hide it.
+                    //
+                    // So we ignore any 'extra' calls with the same value, so the internal counter is always 'one'.
+                    // 
+                    if (mouseVisible != value)
+                    {
+                        mouseVisible = value;
+
+                        _cursor();
+                    }
+                }
+            }
+        }
+
+        // fuck the name for this shit. (4+ hours for hiding the fucking mouse pointer.)
+        private void _cursor()
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new SafeCallDelegate(_cursor);
+                Invoke(d, new object[] { });
+            }
+            else
+            {
+                if (mouseVisible)
+                {
+                    Cursor.Show();
+                }
+                else
+                {
+                    Cursor.Hide();
+                }
+            }
+        }
 
         protected void UpdateControlBoxVisibleState()
         {
@@ -1152,6 +1232,17 @@ namespace FSS
                     // Mouse moving, buttons hidden, show them. 
                     controlBoxVisible = true;
                     UpdateControlBoxVisibleState();
+                }
+
+                if (mouseShouldHide && MouseVisible && idleTime >= hideMouseAfterMilliSeconds)
+                {
+                    // Mouse idle, hide it.
+                    MouseVisible = false;
+                }
+                else if (!MouseVisible && idleTime < hideMouseAfterMilliSeconds)
+                {
+                    // Mouse moving, pointer hidden, show it.
+                    MouseVisible = true;
                 }
             }
         }

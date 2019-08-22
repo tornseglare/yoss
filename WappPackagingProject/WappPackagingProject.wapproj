@@ -46,6 +46,8 @@
     <AppInstallerCheckForUpdateFrequency>OnApplicationRun</AppInstallerCheckForUpdateFrequency>
     <PackageCertificateThumbprint>491264BB3F9B6503DB82AE82950CC84E6E143C6B</PackageCertificateThumbprint>
     <EntryPointProjectUniqueName>..\FSS\Fancy Screen Saver.csproj</EntryPointProjectUniqueName>
+    <GenerateTestArtifacts>True</GenerateTestArtifacts>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <AppxBundle>Always</AppxBundle>

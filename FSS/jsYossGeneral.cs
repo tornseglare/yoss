@@ -41,12 +41,22 @@ namespace FSS
         /**
          * Hide the minimize and other buttons along with the silly state-text, after three seconds of 
          * mouse not moving. As soon as the mouse moves, the buttons show up again.
-         * Call with true to make them show regardless of mouse.
+         * Call with false to make them show regardless of mouse.
          * 
          */
         public void hideControlBox(bool doHide)
         {
             ScreenSaver.GetInstance().HideControlBox(doHide);
+        }
+
+        /**
+         * Hide the mouse pointer after three seconds of mouse not moving. As soon as the mouse moves it is shown again.
+         * Call with false to always show mouse pointer again.
+         * 
+         */
+        public void hideMouse(bool doHide)
+        {
+            ScreenSaver.GetInstance().HideMouse(doHide);
         }
 
         /* Returns a semi-colon separated list of all files in the users Documents\YourOwnScreenSaver directory.

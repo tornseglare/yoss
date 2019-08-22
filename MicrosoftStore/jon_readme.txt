@@ -301,10 +301,12 @@ DONE: länka lite.
 
 {
   Till version 1.4 !! 
-    
+        
   TODO: Det här är en klassiker som skärmsläckare:
     DONE: http://slicker.me/javascript/fire/fire.htm <-Uppladdad och urfin. :) 
     http://slicker.me/javascript/scroll.htm
+  
+  TODO: Kasta vidare undantag så att det ändå hamnar i windows store statistiken. 
   
   TODO: Få det att fungera på xbox! Se blocket högst upp i filen kring detta.
   Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
@@ -346,9 +348,10 @@ DONE: länka lite.
           
       
 
-  TODO: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
-          hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
-          hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
+  ONGOING: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
+          DONE: hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
+          <-hideControlBox();
+          DONE: hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
           minimizeOnKeyboard(true) - Gör så att hela appen minimeras när man trycker ner en knapp på tangentbordet. Default är false.
           minimizeOnMouseMove(true) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
           minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
@@ -372,6 +375,12 @@ DONE: länka lite.
         DONE: Meddela användaren och be denna maila mig fel-loggen.
           <-Det ploppar upp ett fönster vid krash med en textruta varifrån man kan kopiera innehållet enkelt och 
             en knapp som öppnar kontaktsidan.
+      
+  FIXED BUG: Could not find file 'C:\WINDOWS\SysWOW64\icon_paused.ico'.
+    <-Den letar efter filjävelen där!! Varför?! Den finns ju i den lokala katalogen. Och den hittar ju de övriga filerna, som INTE HELLER finns i Sysvoff!! 
+      <-Nej, den hittar inte de heller! Det är helt enkelt så att new Icon("slorf.ico") inte gör samma sak som 
+        när ikonen är förvald..
+        <-Fixen var att ange full sökväg.
       
   DONE: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. (Man kan välja javascript från vilken katalog som helst, inga problem, men tror inte javascriptet får lov att göra samma sak.)
   <-Jo, det är klart den får! Javascriptet skickar en sträng innehållandes en sökväg som c-sharp sedan använder för att ta dir på. c-sharp får göra allt, eftersom användaren gett sitt samtycke. "Uses all system resources".
@@ -809,6 +818,7 @@ You can use CEF in a Desktop Bridge app: (Det är ju det jag gjort, den här lä
 För att komma åt katalogen C:\Program Files\WindowsApps måste man ändra vem som äger den, jag ställde in "Authenticated Users" som ägare. 
   https://www.thewindowsclub.com/windows-8-metro-apps-folder-location
   <-Jag stängde av det igen för att verifiera att man inte får spara filer i den katalogen.
+  <-OBS: Det var 'TrustedInstaller' som var ägare.
   
 OBS: .appxbundle är som sagt en zipfil, och innehåller EXAKT samma filer som den slutgiltiga installationen i 
   C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.0.4.0_x86__syyyn8ad5a8mw

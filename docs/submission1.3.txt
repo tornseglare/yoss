@@ -1,0 +1,14 @@
+{
+  Till version 1.3 !! (Som är en panik-version för att det krashade på xbox)
+    Detta är Submission nr 4.
+  
+  DONE: Ta bort xbox som plattform igen, tills allt är på plats kring det.
+    
+  DONE: Det funkar att ladda en eller flera bilder, som man vet filnamnet på.
+    DONE: Men du måste ha en getHomeDirectoryFiles() för att kunna få bilder. I jsFileLoader, men döp om den till jsYossGeneral.
+    DONE: Gör isåfall en skärmsläckare som laddar bilder i en klassisk filmvisare.
+      
+  DONE: Release-text med buggfixarna: 
+    Now you can load images, yeah, actually any filetype into your javascript! The demo yoss_picture.js show you how. 
+    Now it is possible to get directory content of your Documents/YourOwnScreenSaver folder! The demo yoss_slideshow.js show you how to do it!
+}

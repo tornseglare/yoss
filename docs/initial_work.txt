@@ -1,0 +1,315 @@
+Den här länken hade jag viljat hitta från början, då den beskriver hur man lägger till 'Windows' namespacet:
+  (har ett exempel på location api, kunde vara kul att ha det i betaladdonet)
+  https://blogs.windows.com/windowsdeveloper/2017/01/25/calling-windows-10-apis-desktop-application/
+  
+DONE: Ikoneri för appen, och en microsoft badge att ha på hemsidan:
+  https://developer.microsoft.com/en-us/store/badges
+  https://docs.microsoft.com/en-us/windows/uwp/design/style/app-icons-and-logos
+
+DONE: Dessa tre har jag lagt in i submission:
+  https://app.madskullcreations.com/yoss
+  https://app.madskullcreations.com/contact
+  https://app.madskullcreations.com/yoss_privacy_policy
+  
+    Privacy Policy
+    The application "Your Own Screen Saver" does not save any personal data in any way.
+    
+    If you decide to upload your work (javascript) to the server, any code and text in the file will become public. You acknowledge sharing your work with all people for the greater good. 
+    
+  <-yoss_layout.ctp, ha en default bakgrundsbild som består av ett rutnät från skärmsläckaren som tilar fint. 
+    Stäng av videon på små enheter, se om du inte kan stänga av laddningen till o med!
+
+OBS: Jag ger upp. Det går inte. Att ens försöka göra en appxmanifestfitthål fil rätt och lägga den i rätt projekt, och förstå vad som är rätt att lägga på rätt ställe är RÄTT SVÅRT. 
+
+Efter tre (!) dagars mailkonversation (forum) med microsofts folk, fyra eller fem tjatiga trådar skapade där jag försökt förklara problemet på sjuttioen olika sätt, så har jag fått in Windows namespace i mitt projekt. Här är stegen för hur man gör det:
+  1. Installera Windows Kits 10. (C:\Users\jonle\Downloads\Windows Kits\10\WindowsSDK)
+      Filen heter winsdksetup.exe.
+      https://developer.microsoft.com/en-us/windows/downloads/windows-10-sdk
+  2. Den lägger i all hemlighet upp filerna här: C:\Program Files (x86)\Windows Kits
+      Framförallt sa den inget om det, det fick jag ju fråga i två dagar om.
+      (Jo det står vid installationen om man läser jättenoggrant)
+  3. Sen ska man helt logiskt länka till dessa filer: 
+        C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETCore\v4.5\System.Runtime.WindowsRuntime.dll
+        C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.18362.0\Windows.winmd
+        <-Tänk på detta: FRÅGA INTE VARFÖR. Fråga framförallt inte var jag skulle läst mig till detta. Det tog 3 dars frågande att få reda på. Jag har ändå läst sjuttioelva olika how-to från microsoft, nånstans borde jag trillat över det.
+  4. Tjo Tjim Hallonfitta! Nu går det att skriva Windows.ApplicationModel.tjolafräs i koden, och namespacet finns. 
+  5. Slutsats: Microsoft VILL INTE att man ska göra det här.
+ https://social.msdn.microsoft.com/Forums/windowsapps/en-US/8ef5070f-66ef-4ff1-960d-d75cf1c2015f/packageappxmanifest-not-working-with-proposed-change?forum=windowsstore
+
+Här är sjuttioelva exempel som kan vara bra att titta på:
+  https://github.com/microsoft/Windows-universal-samples/tree/win10-1507
+  C:\Users\jonle\Downloads\Windows-universal-samples-win10-1507\Windows-universal-samples-win10-1507
+
+LÄS IGENOM 100.000 GÅNGER:
+  https://docs.microsoft.com/sv-se/windows/uwp/porting/desktop-to-uwp-prepare
+
+OBS: Jag skickade iväg appen, submission. Får se vilka felmeddelanden jag får. 
+  (sitter ju fast med att få in skiten i registret..)
+
+Vanliga Windows forms applikationer ska man visst använda "Desktop Bridge" för:
+  https://developer.microsoft.com/en-us/windows/bridges/desktop
+  <-Vilket leder direkt till "Windows Application Packaging Project" som jag ju använt.
+
+För att köra det som en service i windows..:
+  https://www.howtogeek.com/50786/using-srvstart-to-run-any-application-as-a-windows-service/
+
+Man KAN fortfarande lägga en genväg här:
+  C:\Users\jonle\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup
+
+regedit, här hamnar tydligen också grejer:
+  Computer\HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run
+  HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\Currentversion\Explorer\StartupApproved
+  HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\Currentversion\Explorer\StartupApproved
+  https://www.tenforums.com/tutorials/2944-add-delete-enable-disable-startup-items-windows-10-a.html
+  https://superuser.com/questions/985724/how-can-i-delete-items-from-startup-list/1218948#1218948
+  <-Du får söka efter FancyScreenSaver. 
+  
+  
+  I en fil app.manifest, så anger man följande:
+    <requestedExecutionLevel  level="requireAdministrator" uiAccess="false" />
+    Då får appen den nivån, och windows frågar när den ska starta appen.
+  
+Analys:
+  1. Ställ in värden i settings. Stäng av skärmsläckaren.
+  2. Starta igen. Värdena har sparats någonstans och syns. 
+  3. Avinstallera.
+  4. Installera igen. 
+  5. Värdena borta! De avinstallerades de också! Korrekt.
+  6. Var i helvete sparas värdena? 
+      <-Testa läsa in värdet från Run, nu har du en dublettvärde.
+
+Analys 2: Nu använder jag HKEY_LOCAL_MACHINE istället.
+  1. Starta appen. Den krashar och i banan/tomten.txt får jag en Access to the registry key 'blabla' is denied.
+  2. Starta appen i adminläge. Windows frågar. Svara ja. 
+  3. Nu ställer den in värdena fint. 
+  4. Starta om appen, i normalt läge, nu kan den läsa in värdena fint. (men krashar direkt för den försöker skriva samtidigt)
+    <-Så det fungerar med adminläge, OM jag använder HKEY_LOCAL_MACHINE. 
+      HKEY_CURRENT_USER funkar fortfarande inte, för den lagrar skiten nån annanstans!!
+  5. Detta löser inget alls, eftersom den fortfarande inte lagrar korrekt i
+        Computer\HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run
+        <-Det hjälper alltså inte ens med en elevated process! 
+  
+  Mycket intressant, men jag kan inte återskapa denna!: 
+  Computer\HKEY_USERS\S-1-5-21-1271106563-3527758937-3053653637-1001\Software\MadskullCreations\FancyScreenSaver
+    <-Buääh? 
+      HÄR HAMNAR maxProcessorLoad och de andra värdena!!
+        <-Well, det verkar vara från när jag kör den via visual studio..
+          Yep, för efter en ny installation så finns inte värdena längre.
+          Det verkar försvinna spårlöst.
+          <-MEN VÄRDENA FINNS KVAR EFTER OMSTART AV APPEN.
+            Så de 'hämtas' från registret på något jävla sätt som pyttemjuk vägrar tala om!!
+      OBS: Nu avinstallerat, och denna borttagen.
+            Det verkar som att även startup-slorfen är borta nu!
+        Efter ominstallation så finns den _inte_ i startup, trots att den säger att den la in den utan problem.
+      
+
+Your Own Screen Saver.config
+  https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/index
+  <-Detta fungerar också direkt ifrån visual studio, men INTE efter installation. 
+  <-original, min är lite annorlunda och full med varningar. (denna med)
+    <Package
+    xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+    IgnorableNamespaces="desktop">
+      <Applications>
+        <Application>
+          <Extensions>
+            <desktop:Extension
+              Category="windows.startupTask"
+              Executable="bin\MyStartupTask.exe"
+              EntryPoint="Windows.FullTrustApplication">
+              <desktop:StartupTask
+                TaskId="MyStartupTask"
+                Enabled="true"
+                DisplayName="My App Service" />
+            </desktop:Extension>
+          </Extensions>
+        </Application>
+      </Applications>
+    </Package>  
+  
+För att publicera en "vanlig" app så kolla in videon här:
+  https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-packaging-dot-net
+
+  NU: OBS: Nu har jag ju en fungerande procedur. Så läs här: 
+  {
+    https://stackoverflow.com/questions/23812471/installing-appx-without-trusted-certificate
+    
+    För att kunna installera din app, måste du först instalera certifikatet:
+      1. Högerklicka på .appxbundle filen och välje egenskaper.
+      2. Välj Digital certificates fliken, markera, klicka på details.
+      3. Klicka på View certicate.
+      4. Klicka på Install certicate.
+      5. Välj Local machine !!!
+      6. Välj Place all certifactes in the following store !!! Browse
+      7. Välj Trusted People !!! Spara.
+      
+    Nu ska det gå att installera appen!
+    
+    FIXAT: Den hamnar i startmenyn, men krashar när man försöker starta den!
+      <-Se loggarna i microsoft Event Viewer. (Control Panel\System and Security\Administrative Tools)
+          Exception Info: System.IO.FileNotFoundException
+             at FSS.ScreenSaver..ctor(System.String)
+             at FSS.Program.Main(System.String[])
+      <-FIXEN: Jag la in en try-catch i Program.cs, och loggade allt i C://banan/tomten.txt,
+          och tjo tjim kunde jag se vilka filer som saknades. Det var samtliga dller för cefsharp!
+          Det i sin tur beror på en bugg i deras nuget, se nedan:
+        
+    För att cefsharps dll-filer och andra filer ska hamna i SAMMA katalog som skärmsläckarens exe-fil:
+      I filen Fancy Screen Saver.csproj:
+        <CefSharpTargetDir` Condition=" '$(CefSharpTargetDir)' == '' ">.</CefSharpTargetDir>
+          <-Detta är en bugg i nuget-paketet för cefsharp. (kanske fixat i en senare version?)
+            https://github.com/cefsharp/CefSharp/issues/2642
+    
+    FIXAT: Det funkar inte att få appen att starta med windows!
+      Se högst opp i denna textfil.
+      Här är en artikel om PRECIS DETTA:
+        https://flashcast.dev/using-the-registry-from-a-universal-windows-platform-application/
+        https://github.com/PaulaScholz/RegistryUWP/
+      
+  }
+  
+  {
+    Capabilites i filen Package.appxmanifest:
+      
+    För att komma åt katalogen Documents:
+      1. Skriv in denna raden i Package.appxmanifest:
+        <uap:Capability Name="documentsLibrary"/>
+      2. Ange minst en "File Type Associations" declaration i snygg-vyn för Package.appxmanifest.
+          (i mitt fall .js)
+      
+    
+  }
+  
+You can use CEF in a Desktop Bridge app: (Det är ju det jag gjort, den här länken är viktig)
+  https://magpcss.org/ceforum/viewtopic.php?f=6&t=16135
+
+--------
+
+För att komma åt katalogen C:\Program Files\WindowsApps måste man ändra vem som äger den, jag ställde in "Authenticated Users" som ägare. 
+  https://www.thewindowsclub.com/windows-8-metro-apps-folder-location
+  <-Jag stängde av det igen för att verifiera att man inte får spara filer i den katalogen.
+  <-OBS: Det var 'TrustedInstaller' som var ägare.
+  
+OBS: .appxbundle är som sagt en zipfil, och innehåller EXAKT samma filer som den slutgiltiga installationen i 
+  C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.0.4.0_x86__syyyn8ad5a8mw
+  !! 
+  Med andra ord, mycket skitsnack och lite verkstad från pyttemjuk. Installern kopierar över katalogen och så är installationen färdig.
+  
+--------
+
+Eftersom cefsharp har dller som uppför sig konstigt, mest för att de startar en annan exe-fil, så klagar WappPackagingProject.  
+
+MSIX Packaging Tool ska tydligen ersätta "Desktop App Converter" som är gammal:
+  https://docs.microsoft.com/sv-se/windows/msix/mpt-overview
+
+Ett alternativ som verkar fungera är alltså att "porta" en desktop app: 
+  https://docs.microsoft.com/sv-se/windows/uwp/porting/desktop-to-uwp-root
+  
+Dessa pratar om en helt annan lösning: (använda ie...)
+https://stackoverflow.com/questions/24156023/is-it-possible-to-use-chromium-embedded-framework-cef-inside-windows-store-app  
+
+Mer att läsa här:
+  https://docs.microsoft.com/sv-se/windows/uwp/porting/desktop-to-uwp-run-desktop-app-converter#optional-parameters
+
+1. Starta DesktopAppConverter
+      
+2. Kör kommandot:
+  OBS: Det finns ingen installer! Då anger man path via Installer, samt AppExecutable. 
+    Se https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-run-desktop-app-converter#no-installer-conversion
+    
+  DesktopAppConverter -Installer E:\Use\Programming\CSharp\ScreenSaverX\FSS\bin\x64\Release\ -AppExecutable FSS.exe -Destination E:\Use\Programming\CSharp\ScreenSaverX\FSS\slorf -PackageName Hamster -Publisher "CN=Madskull Creations" -Version 1.0.0.0 -Makeappx -Verbose -Sign
+
+  Med min nyckel:
+  DesktopAppConverter -Installer E:\Use\Programming\CSharp\ScreenSaverX\FSS\bin\x64\Release\ -AppExecutable FSS.exe -Destination E:\Use\Programming\CSharp\ScreenSaverX\FSS\slorf -PackageName "YourOwnScreenSaver" -Publisher "CN=E2A96497-0043-4688-BDC5-F9D656F015E6" -PackagePublisherDisplayName "Madskull Creations" -Version 1.0.0.0 -Makeappx -Verbose -Sign -Verify
+  
+  DesktopAppConverter -Installer E:\Use\Programming\CSharp\ScreenSaverX\FSS\bin\x86\Release\ -AppExecutable FSS.exe -Destination E:\Use\Programming\CSharp\ScreenSaverX\FSS\slorf -PackageName "YourOwnScreenSaver" -AppId "YourOwnScreenSaver" -AppDisplayName "Your Own Screen Saver" -Publisher "CN=E2A96497-0043-4688-BDC5-F9D656F015E6" -PackagePublisherDisplayName "Madskull Creations" -Version 1.0.0.0 -Makeappx -Verbose -Sign -Verify
+
+HappyTestApp:
+  DesktopAppConverter -Installer C:\Users\jonle\source\repos\HappyTestApp\HappyTestApp\bin\x86\Release\ -AppExecutable HappyTestApp.exe -Destination C:\Users\jonle\source\repos\HappyTestApp\slorf -PackageName "HappyTestApp" -Publisher "CN=E2A96497-0043-4688-BDC5-F9D656F015E6" -PackagePublisherDisplayName "Madskull Creations" -Version 1.0.0.0 -Makeappx -Verbose -Sign -Verify
+  
+  DesktopAppConverter -Installer C:\Users\jonle\source\repos\HappyTestApp\HappyTestApp\bin\x86\Release\ -AppExecutable HappyTestApp.exe -Destination C:\Users\jonle\source\repos\HappyTestApp\slorf -PackageName "HappyTestApp" -Publisher "CN=E2A96497-0043-4688-BDC5-F9D656F015E6" -PackagePublisherDisplayName "Madskull Creations" -Version 1.0.0.0 -Makeappx -Verbose -Sign -Verify
+  
+  
+  <-Funkar inte. Ingenting fungerar. Se min fråga på deras forum här:
+    https://social.msdn.microsoft.com/Forums/en-US/284c0155-525c-4012-a2d1-7af7687beeed/how-to-make-desktopappconverter-create-a-correct-identity-name?forum=windowsstore
+  
+  <-Viktigt med sökvägarna och exefilen, samt att destination ligger utanför bin-katalogen vad det verkar.
+    Makeappx är ett test, men verkar skapa bilderna som makeappx gillar att ha, samt varningarna kring dem.
+  <-Den sista parametern, Verify, är ju viktig! Då får du en valideringsrapport gjord, och du slipper tanka upp den på microsofts partnersida.
+  <-Alla parametrar förklaras här:
+      https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-run-desktop-app-converter#command-reference
+    
+3. Det skapas nu en Hamster.appx fil i E:\Use\Programming\CSharp\ScreenSaverX\FSS\slorf\Hamster som är en installationsfil. 
+
+Att fixa: 
+  1. det går inte att installera för signeringen är kass. (den borde ju använda windows store nyckeln jag fått, hur ställer man in det?)
+    <-DONE: Nu använder den windows store nyckeln, och det fungerar på partner-sidans valideringssida!
+      TODO: Det finns ett otal märkliga fel där fortfarande.
+        Klicka på Submissions->Submission 1->Packages, så får du upp fel-listan. 
+        (om inte, skicka upp YourOwnScreenSaver.appx igen.)
+  2. Namnet på installern. :) 
+  3. Ikonen är S:et, det ska vara rätt bild, du får trixa i projektet.
+      OBS: Den använder alltså inte WappPackagingProject. 
+      
+OBS: Gör det x86, eftersom x64 på nåt konstigt vis är reserverat för speciella typer av appar..
+  https://docs.microsoft.com/en-us/windows/uwp/packaging/device-architecture
+      
+OBS: Jag blev rekommenderad att göra det hela manuellt: (vilket absolut inte fungerade)
+{
+  https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-manual-conversion
+  
+  cd C:\Users\jonle\source\repos\HappyTestApp\HappyTestApp
+  makepri createconfig /cf priconfig.xml /dq en-US
+  makepri new /pr C:\Users\jonle\source\repos\HappyTestApp\\HappyTestApp /cf C:\Users\jonle\source\repos\HappyTestApp\HappyTestApp\priconfig.xml
+     <-Dessa två skapar priconfig.xml respektive resources.pri.
+     
+  Kör: 
+  "C:\Program Files (x86)\Windows Kits\10\bin\10.0.17763.0\x64\makeappx.exe" pack /d C:\Users\jonle\source\repos\HappyTestApp\HappyTestApp /p C:\Users\jonle\source\repos\HappyTestApp\HappyTestApp\blargh\kiss
+     <-Nu hittar den AppxManifest.xml som du skapat "manuellt" (kopierat den DesktopAppConverter skapade)
+  
+  Sedan fungerar det inte så klart..
+}
+     
+OBS: En .appx är en vanlig zip-fil...
+48472MadskullCreations.HappyTestApp
+12345my_company_name.HappyTestApp
+------------
+
+Slänga upp på microsoft store: 
+  https://partner.microsoft.com/en-us/dashboard/windows/overview
+    <-Översikt över dina reserverade produktnamn.
+      Här kan du skicka iväg .appx filen för att se vilka skumliga fel de ger dig.
+
+------------
+
+Signering: (OBS: hur signerar jag med microsoft stores nycklar?)
+
+  Höha!! Klicka fram Account Settings på partner-sidan, så får du fram "Windows Publisher ID"
+    https://partner.microsoft.com/en-us/dashboard/account/management
+    Seller ID                   27440240
+    Windows publisher ID        CN=E2A96497-0043-4688-BDC5-F9D656F015E6
+    Windows Phone publisher ID  c047556b-7885-4dff-9aa8-a356bbd3b5f8
+    Publisher display name      Madskull Creations
+    
+
+Den här artikeln beskriver tekniken, idén, användningen etc. och avslutar artikeln med "The publisher can now begin signing and distributing software on the Internet."
+  <-Vilket får mig att tänka att Microsoft Store är en PUBLISHER, så de kan signera och distribuera min mjukvara!
+    Det är i princip det jag tror de gör också, så jag ska inte behöva köpa en signatur själv.
+https://docs.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/platform-apis/ms537361(v=vs.85)
+
+------onödigt------
+
+Så här skapar man en self-signed certificate: (det du redan gjort, men på ett nytt sätt)
+  https://docs.microsoft.com/sv-se/windows/uwp/packaging/create-certificate-package-signing
+  http://woshub.com/how-to-create-self-signed-certificate-with-powershell/
+  
+1. Starta Windows Powershell genom att skriva det i söken som inte har ett namn men ligger bredvid windows startmeny. Som admin.
+2. Skriv 
+    New-SelfSignedCertificate -Type Custom -Subject "CN=Hamster, O=Hamsternose, C=US" -KeyUsage DigitalSignature -FriendlyName "Fancy Fancy fancy" -CertStoreLocation "Cert:\LocalMachine\My" -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
+
+Nu skapas certifikatet.
+
+3. Skriv certlm och tryck retur.
+4. Nu ska Hamster-certifikatet finnas under Personal/Certificates.
+
+Men det är fortfarande inte trusted...

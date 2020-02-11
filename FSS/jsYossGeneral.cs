@@ -59,6 +59,11 @@ namespace FSS
             ScreenSaver.GetInstance().HideMouse(doHide);
         }
 
+        public void minimizeOnKeyboard(bool pleaseDo)
+        {
+            ScreenSaver.GetInstance().MinimizeOnKeyboard(pleaseDo);
+        }
+
         /* Returns a semi-colon separated list of all files in the users Documents\YourOwnScreenSaver directory.
          * 
          * searchPattern can be used to filter specific file format(s).
@@ -71,7 +76,7 @@ namespace FSS
         {
             string[] patterns = searchPattern.Split('|');
 
-            string dir = Program.pathToDocs;
+            string dir = ExceptionHandler.pathToDocs;
             string files = "";
 
             foreach (string pattern in patterns)

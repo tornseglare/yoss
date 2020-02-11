@@ -1,0 +1,68 @@
+{
+  Till version 1.2 !!  
+  
+  DONE: Versionshantera i bitbucket för helsicke!
+    <-https://bitbucket.org/Snorvarg/yoss/src/master/
+    
+  DONE: Starta inte skärmsläckaren (alltså dra inte igång fullskärm och skärmsläckaren, gå ej till States.Running) om användaren loggat ut eller låst datorn.
+    <-Ligger i Program.cs, SystemEvents_SessionSwitch().
+    <-Jag har frågat i forumet eftersom det ska vara så jävla svårt att ta reda på såna här grejer själv..
+      https://social.msdn.microsoft.com/Forums/en-US/4944b061-5b3d-40c0-b259-e11581b7a46b/how-to-detect-when-user-login-or-logout?forum=wpdevelop
+  
+  DONE: Uppdatera versionsnumret i aboutrutan! Pallar inte: Se om du kan hämta numret från wapp.
+    La till en yoss online! knapp också samt uppdaterade texten.
+  
+  DONE: Nya bilder i store. 
+  
+  DONE: Testa att publicera det till xbox, funkar det så funkar det!
+    <-Det måste vara x64! Jag kompilerade ut en x86 och en x64 version, dvs. inte "Any CPU" som cefsharp ju inte klarar. 
+      Antar att rätt version installeras på rätt enhet helt enkelt!
+    <-NOTE: Om jag packar upp appxbundle filen så ser man att det finns två installationspaket: WappPackagingProject_1.2.7.0_x86.appx och WappPackagingProject_1.2.7.0_x64.appx, samt de olika skalorna som varsitt litet paket. 
+      Man kan också se att installationspaketet blir precis dubbelt så stort. ;-) 
+
+  DONE: Förbättrat ett flertal bilder för lägre upplösning, texten utgör en större andel av bilden. (JonsEgnaDyraImages)
+  
+  DONE: ScreenSaver.SetupUserFolder() ska kopiera samtliga .js filer och inte bara javascript.js, så att alla fina scripten kommer in i katalogen.
+  
+  LATER: Den listar de 5 första/senaste använda javascripten så man kan snabbvälja bland dem. Under listan ska knappen ... finnas där man väljer ett annat javascript. Om man väljer ett som redan finns i listan så är det samma sak som att snabbvälja det.
+    <-JUST NU: Så har jag gjort en dropdown där man kan välja bland samtliga som finns i katalogen. 
+        Den ska istället ta de fem första eller senaste använda och visa där. 
+          <-Dessa fem får sparas ner i en kommaseparerad sträng i registret. Om listan är tom tar den de fem första bara.
+            Den lägger senaste tillagda först i listan. Så åker den sista ut när det blir mer än fem.
+        Knappen "Select javascript" ska då istället heta "Add..", vara lika hög (liten) som dropdownen och ligga höger om.
+        LATER: En checkbox "Randomize screensaver" som slumpar mellan de fem. 
+  <-Why: Jag kan inte riktigt se nyttan med det..! Det lät snyggt som bara den, men med krånglet att ha max fem så suger det. Och att ha samtliga filer i en dropdown blir fult så fort det är mer än typ 10 filer. Så jag gömmer skiten. 
+  
+  DONE: Minimize, THEN exit. När man stänger av skärmsläckaren tar det alltid lite tid att döda browsern. Snyggare att minimera och sedan döda den, då ser det ut som att den försvinner direkt.
+  
+  DONE: En file change event för aktivt javascript så man slipper ladda om det. 
+    <-DONE: latest reload timer i smått text under namnet eller så.
+    <-DONE: Den hänger med file rename också.
+    <-DONE: Om man tar bort aktuellt javascript så defaultar den nu till standard javascript.
+    
+  ONGOING: Man kan titta på GPU-användningen. Om den är hög betyder det att video eller ett spel är igång.
+    <-Se klass Win32_VideoController, som helt onödigt spottar ur sig massa data kring mina två grafikkort. Men inget om processoranvändning eller temperaturer..
+      Möjligen är denna läsvärd:
+        https://docs.microsoft.com/sv-se/windows/win32/cimwin32prov/win32-voltageprobe
+  
+  AVVAKTA: Donate-knapp som leder till paypal. Se kommentarer i sektionen för hemsida.
+  
+  DONE: Statistiken i windows store visar att 27 krascher pga denna exception har hänt de senaste 30 dagarna (1 juli nu)
+    clr_exception_system.io.filenotfoundexception_clrsetup_missingassembly_cefsharp.core.dll_8007007e_your_own_screen_saver.exe!unknown
+    <-Filtrerar man på "Package version" ser man att 1.1.6 inte har en enda krash. Det är 1.0.73 som krashat 93 gånger.
+    https://partner.microsoft.com/en-us/dashboard/analytics/reports/apphealth/details?productId=9P9WSPB7JZQR&failureHash=d0364c43-bcff-95e7-7534-918f53dd32b8&viewSelected=l72h
+    
+    <-Detta verkar ha slutat hända de senaste 3 dagarna, den 8/7 idag. 
+    <-Det finns en "Stack trace" som inte fungerade just när jag provade.
+
+  DONE: Release-text med buggfixarna: 
+    You get a total of 7 different screensavers to enjoy and tweak!
+    The screensaver no longer starts in the background when computer is locked, or when the user has logged out.
+    When you are editing the javascript file it automatically reloads the file as soon as you save your changes, so you no longer need to click the "Reload" button. 
+    Support for Xbox, the installation package now contains both an x86 and an x64 version. 
+    The settings dialogue got a better overview with a tabbed interface.
+    Some minor fixes and tweaks.
+
+  En tänkbar release-text, men inte till denna release:
+      Thank's for the overwhelming support! This new release fixes a few disturbances in the force, and makes it easier to download new screen savers. We also introduce the possibility to buy the addon "Coder's feature box" which let you access loads of interesting things in your computer, some examples; your contact list, events in your agenda (kalendern), and more. See full feature-list in the addon, available from inside the app.
+}

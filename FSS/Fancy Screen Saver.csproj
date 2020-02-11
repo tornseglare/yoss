@@ -229,6 +229,7 @@
     </EmbeddedResource>
     <EmbeddedResource Include="WelcomeForm.resx">
       <DependentUpon>WelcomeForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
     <None Include="app.manifest">
       <SubType>Designer</SubType>
@@ -293,13 +294,16 @@
     <None Include="moreOnline_hilite.png" />
     <None Include="moreOnline_pressed.png" />
     <Content Include="yoss_colorstorm.js" />
+    <Content Include="yoss_color_fire.js" />
     <Content Include="yoss_controlling_framerate.js" />
     <Content Include="yoss_exploding_suns.js" />
     <Content Include="yoss_fibrous.js" />
     <Content Include="yoss_javascript_clean.js" />
     <Content Include="yoss_lawnmower.js" />
+    <Content Include="yoss_life_framerated.js" />
     <Content Include="yoss_picture.js" />
     <Content Include="yoss_slideshow.js" />
+    <Content Include="yoss_sunrays.js" />
     <Content Include="yoss_winterstorm.js" />
     <None Include="yoss.png" />
     <None Include="bin\x86\Release\CefSharp.BrowserSubprocess.Core.dll" />

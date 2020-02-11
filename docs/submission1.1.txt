@@ -1,0 +1,74 @@
+{
+  Till version 1.1 !!
+  
+  Whats new in this version:
+    The edit javascript button sometimes tried to execute the javascript, now your favorite text editor always open the file!
+    The settings-window now scale correctly in different resolutions.
+    If the screen saver is already running, starting it again from the start menu does no longer start a second instance.
+    A friendly first time use window pops up when you start the screen saver the first time, explaining some good to knows.   
+  
+  DONE: Alla fönsters startposition är CenterScreen. (SettingsForm och WelcomeForm that is)
+  
+  FIXAT: SKALAN FÖR HELVETE! 
+    Björn kör i 125% och knappjävlarna syns inte!!
+    MEN den kör fel i 100% också på hans dator.
+    Upplösning: 1920x1080 ... inget konstigt alltså..
+    https://social.msdn.microsoft.com/Forums/en-US/430211b1-56fe-4119-a9aa-f6174b3c3bf0/odd-results-with-winform-scaling-and-varying-system-dpi-settings?forum=winforms
+      
+    <-Öppna filen SettingsForm.Designer.cs, InitializeComponent(), scrolla ner till // SettingsForm (rad 304 just nu)
+      kolla:
+      this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+      this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+      <-Det ska vara (6F, 13F) enligt flera källor på nätet, motsvarar tydligen 96DPI.. 
+    <-LÖSNINGEN: Kapitulerar. Flera fixar i SettingsForm:
+        1. Fönstret går att resiza nu.
+        2. Alla knappars och elements Anchor är Top,Left.
+        3. AutoScaleMode är (återigen) ändrad till Font, på samtliga Forms i projektet.
+        4. AutoScroll är true, så det skapas räliga scrollbars ifall element är dolda.
+        5. AutoScrollMargin är 0;20, så det skapas lite plats längst ner ifall det finns en scrollbar.
+        6. AutoSize är false! Den ska inte försöka anpassa sig till sitt content, det kan den ändå inte.
+      
+  DONE: Sökordet "yoss" måste finna skärmsläckaren på windows store!
+  DONE: En already-started-check, för det går att starta den igen och igen från startmenyn, vilket är lite dumt.
+  DONE: Det verkar kunna fungera till W10S rätt enkelt:
+    Please be sure to test your app for Windows 10 S: https://docs.microsoft.com/windows/uwp/porting/desktop-to-uwp-test-windows-s
+
+    We could not test your app on Windows 10 S because primary or secondary functionality did not work.
+              [upload your coolest creations or download other great screen saver codes]
+    Steps to reproduce: 
+    1. Launch the app, 
+    2. Click "settings", 
+    3. Click "Edit javascript", 
+    4. Notice that an error message is displayed which states "Unhandled exception has occurred in your application. If you click Continue, the application will ignore this error and attempt to continue. If you click Quit, the application will close immediately."
+
+    Tested Devices: (Win 10 S) Microsoft Surface Laptop, High Performance Desktop  
+   
+    DONE: Installera virtual machine:
+      https://docs.microsoft.com/sv-se/windows/msix/desktop/desktop-to-uwp-test-windows-s
+      https://www.onmsft.com/how-to/how-to-install-a-virtual-machine-on-windows-10-using-hyper-v-now-even-easier-with-quick-create
+      Starta Hyper-V Manager, starta sen windows 10 därifrån. (det tar upp hela c-hårddisken..)
+      DONE: Ställa in att den ska köra windows 10 s.
+        <-lennryd1 som lösenord för kontot.
+        C:\Users\jonle\Downloads\Windows10STestPolicies
+        <-Se Readme där.
+        <-Tyvärr får jag inte samma fel som de säger att de får. Min app startar inte ens.. 
+          1. DONE: Installera vs2019 där med..
+          2. DONE: Kopiera över screen savern 
+          3. ...och debugga.
+            <-FIXAT: Den krashar för den verkar sakna cefsharp. Minns inte om jag manuellt flyttade över de satans filerna... 
+            
+          Q. FIXAT: Det verkar ha varit att en vanilla installation av windows 10 försöker KÖRA js filer, och när man trycker Edit javascript så kör den Process.Start() med filnamnet och lät windows välja vad den skulle göra. Fixen var helt enkelt att säga "EDIT" i körparametrarna, och så visste windows att man ville redigera filen!
+              
+  DONE: En donate-knapp inne i appen:
+    https://docs.microsoft.com/en-us/windows/uwp/monetize/in-app-purchases-and-trials
+    DONE: Donate-knappen ska öppna upp ett nytt fönster med addon-beskrivningen, pris etc. samt en knapp "Sounds nice - Donate".
+    
+  DONE: Jag har skapat en Durable add-on i partner.microsoft.com med följande Product ID:
+    9P9WSPB7JZQR_DONATE
+    Den är certifierad och färdig.
+    Store ID är 9MZ8C7S1CRC4 vilket också är det id man använder med RequestPurchaseAsync().
+    
+  DONE: En badge eller så måste fixas till hemsidan och store:
+    https://developer.microsoft.com/en-us/store/badges
+    https://docs.microsoft.com/en-us/windows/uwp/design/style/app-icons-and-logos#microsoft-store-listing-image
+}

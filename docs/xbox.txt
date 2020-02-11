@@ -1,0 +1,63 @@
+{
+  OBS: Här är några projekt som fungerar på xbox: 
+    E:\Use\Programming\CSharp\XboxTestApp
+    E:\Use\Programming\CSharp\GambolChickXbox\gambolchickxbox
+    
+  Xbox!
+    https://docs.microsoft.com/sv-se/windows/uwp/xbox-apps/
+    https://docs.microsoft.com/sv-se/windows/uwp/xbox-apps/getting-started
+      <-Här! Go on!! :) Det är ljusår enklare än nintendo. :) 
+      <-Videon här är guld värd.
+    
+  Registrerade ett ID@Xbox developer konto här:
+    https://www.xbox.com/en-US/developers/id/apply  
+    Med jonlennryd@madskullcreations.com adressen.
+    
+  https://account.microsoft.com/
+    Med jonlennryd@yahoo.se adressen.
+    Detta är det vanliga kontot som jag också loggar in med på partner-centret och forumen.
+    
+  SVAR PÅ FRÅGAN HUR MAN SKAPAR ETT xbox test account: https://social.msdn.microsoft.com/Forums/en-US/86bcc99e-9dcf-452b-a31d-f1e1132ed8b0/create-an-xbox-test-account-not-working?forum=partnercenterapi
+  HOWTO: https://docs.microsoft.com/en-us/gaming/xbox-live/xbox-live-sandboxes
+  VAR: https://partner.microsoft.com/en-us/xboxconfig/enablecreators?appid=9P9WSPB7JZQR
+    <-Man ska klicka på Services->Xbox Live i partner-center under your own screen saver projektet.
+      Sedan klickar man på Enable. 
+      Så här!! Products->Your Own Screen Saver->Services->Xbox Live
+  DONE: 
+    Blir inte klok på det, men antar att det är pilligt bara..:
+    <-Jag loggade slutligen in med mitt existerande xbox konto...
+      https://partner.microsoft.com/en-us/xboxconfig/configurecreators?appid=9P9WSPB7JZQR&scid=00000000-0000-0000-0000-00007ddd0547&sandbox=ZZPWFK.58
+      
+  NOTE: Det funkar att köra och debugga en UWP app! Skapar man ett sånt projekt i visual studio så är det bara att välja "Remote Machine" vid den gröna kör-pilen, välja xboxen och sedan köra. Mycket najs.
+    <-TODO: Få samma sak att fungera med Desktop Bridge.
+      
+  NU: Har installerat developer mode på xboxen, men det verkar som jag måste vänta på att de godkänt min ansökan, det är flera grejer som bara inte fungerar. Ska väl få ett mail så småningom.. (det är ju faktiskt söndag idag)
+    <-Det har med ID@Xbox att göra. Jag har fått ett välkomstmail där de specar stegen, så vänta in fler mail.
+    <-Jag har signerat kontraktet den 24/7 !! Nu ska väl material trilla in.
+  
+  NU: Installera XBox Dev Mode Companion på pcn, via microsoft store.
+    <-Men det går inte att ansluta.
+      <-Jo, nu några dar senare så går det plötsligt. Men den krashade.
+    
+    Detta funkar däremot via browsern:
+      https://xboxone:11443
+      admen
+      Snorlax
+      <-OBS: Man kan ladda upp appxbundles härigenom, då installeras det fint! 
+        <-Nästa steg är visual studio:
+          1. Debug->Other debug targets->Debug installed app package
+          2. Välj remote machine! Hitta din xboxone.
+          3. Nu tar det en stund tills den fyllt listan med appar. (Installed App Packages)
+          4. Välj din skärmsläckare.
+          5. Start.
+          <-Här får jag ett felmeddelande:
+              "Unable to activate Windows Store app '48472MadskullCreations.YourOwnScreenSaver_syyyn8ad5a8mw!App'. The activation request failed with error 'This app does not support the contract specified or is not installed'."
+        <-DONE: Kompilera endast x64, och se till att ccefsharp är x64 med! (Nu har jag kopierat x86 manuellt eller nåt sånt)
+        <-NOPE: Försökte göra ett debug-appxpackage, men man får endast göra release där. Vilket får mig att undra om det ens _går_ att debugga ett installerat package enligt ovan..
+    
+      Gick inte att skapa xbox live test account här heller:
+        jonlennryd@xboxtest.com
+        samma som mac
+      
+      Frågade om det: https://social.msdn.microsoft.com/Forums/en-US/86bcc99e-9dcf-452b-a31d-f1e1132ed8b0/create-an-xbox-test-account-not-working?forum=partnercenterapi
+}

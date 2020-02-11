@@ -4,69 +4,10 @@ Den här länken är jättehemlig: (mina submissions är här)
   
 Microsofts forum:
   https://social.msdn.microsoft.com/Forums/en-US/home
- 
-NU: Fråga: "Jag har fyllt i rutan men det syns inte" Svar: "Fyll i rutan så syns det." FFS!! https://social.msdn.microsoft.com/Forums/en-US/e1f42109-6ba9-4278-995e-fca8b79e36c6/publishing-update-to-app-whats-new-is-not-shown?forum=partnercenterapi 
-Jag ställde om frågan här, omformulerad:
-https://social.msdn.microsoft.com/Forums/en-US/72323b6a-7deb-4366-9de0-02eb9570ed77/this-calling-device-type-is-not-allowed-to-perform-the-operation?forum=partnercenterapi
-
+  
 {
   Xbox!
-    https://docs.microsoft.com/sv-se/windows/uwp/xbox-apps/
-    https://docs.microsoft.com/sv-se/windows/uwp/xbox-apps/getting-started
-      <-Här! Go on!! :) Det är ljusår enklare än nintendo. :) 
-      <-Videon här är guld värd.
-    
-  Registrerade ett ID@Xbox developer konto här:
-    https://www.xbox.com/en-US/developers/id/apply  
-    Med jonlennryd@madskullcreations.com adressen.
-    
-  https://account.microsoft.com/
-    Med jonlennryd@yahoo.se adressen.
-    Detta är det vanliga kontot som jag också loggar in med på partner-centret och forumen.
-    
-  SVAR PÅ FRÅGAN HUR MAN SKAPAR ETT xbox test account: https://social.msdn.microsoft.com/Forums/en-US/86bcc99e-9dcf-452b-a31d-f1e1132ed8b0/create-an-xbox-test-account-not-working?forum=partnercenterapi
-  HOWTO: https://docs.microsoft.com/en-us/gaming/xbox-live/xbox-live-sandboxes
-  VAR: https://partner.microsoft.com/en-us/xboxconfig/enablecreators?appid=9P9WSPB7JZQR
-    <-Man ska klicka på Services->Xbox Live i partner-center under your own screen saver projektet.
-      Sedan klickar man på Enable. 
-      Så här!! Products->Your Own Screen Saver->Services->Xbox Live
-  DONE: 
-    Blir inte klok på det, men antar att det är pilligt bara..:
-    <-Jag loggade slutligen in med mitt existerande xbox konto...
-      https://partner.microsoft.com/en-us/xboxconfig/configurecreators?appid=9P9WSPB7JZQR&scid=00000000-0000-0000-0000-00007ddd0547&sandbox=ZZPWFK.58
-      
-  NOTE: Det funkar att köra och debugga en UWP app! Skapar man ett sånt projekt i visual studio så är det bara att välja "Remote Machine" vid den gröna kör-pilen, välja xboxen och sedan köra. Mycket najs.
-    <-TODO: Få samma sak att fungera med Desktop Bridge.
-      
-  NU: Har installerat developer mode på xboxen, men det verkar som jag måste vänta på att de godkänt min ansökan, det är flera grejer som bara inte fungerar. Ska väl få ett mail så småningom.. (det är ju faktiskt söndag idag)
-    <-Det har med ID@Xbox att göra. Jag har fått ett välkomstmail där de specar stegen, så vänta in fler mail.
-    <-Jag har signerat kontraktet den 24/7 !! Nu ska väl material trilla in.
-  
-  NU: Installera XBox Dev Mode Companion på pcn, via microsoft store.
-    <-Men det går inte att ansluta.
-      <-Jo, nu några dar senare så går det plötsligt. Men den krashade.
-    
-    Detta funkar däremot via browsern:
-      https://xboxone:11443
-      admen
-      Snorlax
-      <-OBS: Man kan ladda upp appxbundles härigenom, då installeras det fint! 
-        <-Nästa steg är visual studio:
-          1. Debug->Other debug targets->Debug installed app package
-          2. Välj remote machine! Hitta din xboxone.
-          3. Nu tar det en stund tills den fyllt listan med appar. (Installed App Packages)
-          4. Välj din skärmsläckare.
-          5. Start.
-          <-Här får jag ett felmeddelande:
-              "Unable to activate Windows Store app '48472MadskullCreations.YourOwnScreenSaver_syyyn8ad5a8mw!App'. The activation request failed with error 'This app does not support the contract specified or is not installed'."
-        <-DONE: Kompilera endast x64, och se till att ccefsharp är x64 med! (Nu har jag kopierat x86 manuellt eller nåt sånt)
-        <-NOPE: Försökte göra ett debug-appxpackage, men man får endast göra release där. Vilket får mig att undra om det ens _går_ att debugga ett installerat package enligt ovan..
-    
-      Gick inte att skapa xbox live test account här heller:
-        jonlennryd@xboxtest.com
-        samma som mac
-      
-      Frågade om det: https://social.msdn.microsoft.com/Forums/en-US/86bcc99e-9dcf-452b-a31d-f1e1132ed8b0/create-an-xbox-test-account-not-working?forum=partnercenterapi
+    Se katalogen E:\Use\SpelProjekt\GambolChick\xbox    
 }
  
 Verkar vara en bra länk:
@@ -76,31 +17,6 @@ Mer om hur man gör addons, informera användaren om att uppdateringar finns och
   https://docs.microsoft.com/en-us/windows/uwp/packaging/self-install-package-updates#download-and-install-package-updates-with-the-users-permission
 
 {
-  Lite analys av partner.microsoft.com's Analytics section: (https://docs.microsoft.com/en-us/windows/uwp/publish/acquisitions-report)
-    Acquisition funnel
-      345 personer har tittat på/laddat sidan för min app på microsoft store.
-      13%, eller 45 personer har laddat ner den (fått en licens) till sin dator.
-      62%, eller 28 av dessa har sedan installerat den. (Vilket bara betyder att många inte godkänner att pyttemjuk spionerar på vad de gör på sin dator. Säkert är detta nära 100% på riktigt)
-      71%, eller 20 av dessa har sedan 'använt' appen. 
-      <-För acquisitions-funnel ska man tolka siffrorna som hur många som 'överlever' processen att se appen i store till att använda den, och de har delat upp processen i de logiska steg som finns. (se den, ladda ner, installera, använda)
-      Helt rätt ser det ut, det svåraste är att få folk att ladda ner en app. När de väl gjort det brukar man både installera och prova den. OBS: Jag vill veta mer om vad de menar med "använda" en app. OBSARE: Det ser man mer än väl under "Usage".
-      100% verkar ha hittat den via microsoft store. 
-        <-OBS: De kan se ifall användaren kommit till store via en extern länk och sedan laddat ner. Detta betyder faktiskt att 0% laddade ner appen via min hemsida, och indirekt via facebook. Så reklam-kampanjen på fejjan genererade 0 användare!!!
-        (Detta backas upp av att de håller reda på en användare i 24 timmar, dvs. jag klickar på en extern länk, kollar in appen, och laddar sen ner den inom 24 timmar.)
-      Ca. 20% har valt att varken ange kön eller ålder.
-      Ca. 35% har valt att inte ange ålder, men anger kön.
-      Så  45% har angett både ålder och kön.
-      Men: 58% av användarna är 35 eller äldre. Helt klart en generations-app. 
-    Usage (de senate 30 dagarna, idag är det 29/7)
-      370 användare, varav 40 är nya under denna perioden.
-      Men roughly 5 users är aktiva användare, så i princip är detta antalet personer som gillat appen hittills!!
-      Cohort active usage:
-        Antalet nya användare per vecka ligger kring 10. 
-        Det är endast 1 eller 2 av dem som faktiskt behåller appen över tid.
-        Så min överslagsberäkning på fem användare stämmer: kohortanalysen spänner över 9 veckor, och om man tittar på de mittersta 5 veckorna så är det 1 eller 2 'retainers' per vecka, så 7 användare har behållt appen.
-      20 enheter/användare använder version 1.3.3.0, senaste. Det betyder två saker: 1. Auto update drar ner den till existerande användare, 2. nya användare. 
-      Om jag filtrerar på 'Tablet' i device type ser jag att 1 person under 30 dagar använt appen. Resten är PC. Så skit i tablet, ingen vill ändå ha en skärmsläckare på en tablet. (jo! som bildvisare)
-      
   Jag publicerade reklamkampanjen på facebook den 3/7, den ska godkännas först. Jag har en 10 euro kredit, så jag ska inte betala en krona för det:
   Use your €10 credit
   Your €10 credit will be applied to your ad account when you boost a post on this Page. Offer expires 4 Jul 2019, 23:40.
@@ -191,10 +107,6 @@ I arbetskostnaden ingår:
     DONE: Fixa så skärmsläckaren klarar alla upplösningar (min skärm) och lägg upp. 
       <-DONE: Lägg upp en renskalad exempelkod också, som bara har en studsande boll. :) (Dr. Madskull gör det)
 
-Ny submission (nr 4) version 1.3 ivägskickad 23/7 där jag snabbt tagit bort stöd för xbox igen, samt fått in stöd för att visa bilder i javascriptet.
-  <-V 1.3.4.0 som appxpackage.
-  <-Jag publicerade appen den 26/7 (natten till) samt återpublicerade så att folk kan ladda ner och hitta den igen.
-
 Ny submission version 1.2 ivägskickad 18/7 med viktiga buggfixar, stöd för xbox, 7 olika skärmsläckare och förbättrat interface.
   <-Version 1.2.7.0 i appxpackages.
   <-Publicerades i store 22/7. Nu ska den vara för xbox med!
@@ -214,8 +126,8 @@ Jag skickade iväg en ny submission den 29/5! 95% av grejerna fungerar som de sk
     Du får nog ha det där lilla minimize-meddelandet även när appen startar. Men den kan visas lite kortare tid, 
     och med ett lite annorlunda meddelande.
 
-Pågående: Jag tänkte att om jag postar länkar till mina kodexempel lite här och var så gör jag indirekt reklam för skärmsläckaren. Här är sidor jag lagt upp länkar på:
-  https://www.reddit.com/r/atwoodslaw/
+BUGG: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
+  <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
 
 {
   DONE: Slå på kontaktformuläret på forumet igen. 
@@ -223,15 +135,9 @@ Pågående: Jag tänkte att om jag postar länkar till mina kodexempel lite här
   DONE: OBS! Du måste använda reklampengarna på facebook! Tisdag. Det är antalet användare som är viktigt att få upp nu. Steget därefter är att skriva ett betal-plugin med värdefulla funktioner.
   
   ONGOING: Skriva och ladda upp nya skärmsläckare! Om du skriver ihop flera en dag, nöj dig med att ladda upp en om dagen, så det är ett bra flöde på sajten.
-  
-  ONGOING: hashtags. Det finns inte i phpbb, vilket ju suger hästsko. En "workaround" är så klart vanliga sökningen, detta fungerar:
-    [url=https://app.madskullcreations.com/forum/search.php?keywords=version1point3]#version1point3[/url]
-    <-Kan den klara sig utan full jävla sökväg?!
-    <-Det går inte med punkt, minus, underscore eller |, så det blev 'point'. Helt jävla värdelöst.
-    <-Här har någon svarat med ett fint exempel där han använder jQuery (!) för att söka upp hashtags på sidan och länka dem till den vanliga sökfunktionen:
-      https://www.phpbb.com/community/viewtopic.php?f=496&t=2338921
-  
-  TODO: Beskriv funktionsbiblioteket jsYossGeneral som låter dem ta index på hemkatalogen, skapa ett nytt forum Docs.
+    DONE: Ladda upp yoss_winterstorm. :) 
+    DONE: Snöstorm! Från amigan, den tar föregående frame och zoomar in den, och ritar ut några nya pixlar i mitten.
+
   
   Forum och hemsida:
   app.madskullcreations.com/yoss är hemsidan
@@ -286,9 +192,6 @@ Pågående: Jag tänkte att om jag postar länkar till mina kodexempel lite här
   LATER: Reklam! Det finns ett plugin i phpbb, men jag skulle gärna ha reklam från google.
   DONE: Forumet ska ha en kategori till, "Uploads" och där ska folk lägga upp sina grejer.
   
-  DONE: Nu kan man sätta ett betyg på ett inlägg i forumet Uploads, femstjärnigt system. Plugin:
-    /home/madskull/app.madskullcreations.com/forum/ext/thetopfew/ratekit/
-  
   AVVAKTA: Paypal donate knapp och länkar ska innehålla användarens session id, och vid fullföljd betalning återkommer de till yoss_thankyou, som ska kunna få det i retur från paypal. 
   Sedan ska man kunna petta paypals api med detta och få ut användarens email.
     <-Appen kan också skicka med unikt id för användaren, på så vis kopplas allt rätt direkt. 
@@ -300,130 +203,35 @@ DONE: länka lite.
   Latest, most gruesome app ever released. Take a look: 
 
 {
-  Till version 1.4 !! 
-        
-  TODO: Det här är en klassiker som skärmsläckare:
-    DONE: http://slicker.me/javascript/fire/fire.htm <-Uppladdad och urfin. :) 
-    http://slicker.me/javascript/scroll.htm
+  Till version 1.3 !!
   
-  TODO: Kasta vidare undantag så att det ändå hamnar i windows store statistiken. 
+  TODO: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
+  <-Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.
+    <-Denna ska också finnas som ett "P" i fullskärm, så man snabbt kan pausa ihjäl skärmsläckaren. 
+    <-Samt i settings, en enkel kryssbox "Pause screensaver". 
   
-  TODO: Få det att fungera på xbox! Se blocket högst upp i filen kring detta.
-  Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
-    <-Tja, nej. De verkar eftersträva endast spel, och jag har ju fått rätt på en del annat kring xbox, så du kanske ska ta och regga Tims och mitt spel istället? Och se hur långt det går att komma.
-  
-  TODO: Eftersom du inte ska ha köpe-addon nu, ta bort "Use your contacts" och kommentera bort klassen.
-  ONGOING: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
-    NOTE: I samband med att du släpper addonet kan du erbjuda det gratis till existerande användare! "promotional code"
-      https://docs.microsoft.com/en-us/windows/uwp/publish/send-push-notifications-to-your-apps-customers
-      Du får en översikt om du klickar på Engage i partner-center. (utanför själva appens sidor, rakt under WINDOWS)
-      
-    Alla sådana här funktioner ligger i ett köpe-addon, 7 kronor. Sen släpper jag ett till med fler funktioner i.
-    Ett köpe-addon fungerar helt enkelt så här: 
-      1. De ligger med i koden från början!
-      2. Vid startup kontrollerar den vilka addons som köpts in, och så sparas det ner i en variabel, true/false.
-      3. När StartScreenSaverAtThisTime(kl) anropas, kollar den ifall addonet är inköpt. 
-        a. Yep. Kör koden. 
-        b. Nope. Flompa upp en dialogruta som säger att man måste köpa addon x, och returnera false. Den fortsätter köra, men kanske kraschar javascriptet. (mina kodexempel defaultar till nåt vettigt ifall man inte köpt addon x)
-     <-Testa en köpplugin:
-          jsYossPlugin.getDir() - Om man inte köpt addonet så dyker en dialogruta upp "You must buy the YossPlugin to use the getDir function!" 
-     <-INNEHÅLL!!
-        Översikt:
-          https://docs.microsoft.com/en-us/uwp/api/
-          
-        acquire info about contacts:
-          https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts
-        access email, appointments, calendars, and so on:
-          https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.userdataaccounts
-          
-        https://docs.microsoft.com/en-us/uwp/api/Windows.Devices.Geolocation.Geolocator
-        https://docs.microsoft.com/en-us/uwp/api/windows.services.maps
-        https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts
-          
-        Whats the difference:
-          https://docs.microsoft.com/en-us/uwp/api/windows.devices.power
-          https://docs.microsoft.com/en-us/uwp/api/windows.system.power
-        kamera och sådant intressant:
-          https://docs.microsoft.com/en-us/uwp/api/windows.devices.perception
-          
-      
-
-  ONGOING: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
-          DONE: hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
-          <-hideControlBox();
-          DONE: hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
+  TODO: Det funkar att ladda en eller flera bilder, som man vet filnamnet på.
+    Men du måste ha en getdir för att kunna få bilder. I jsFileLoader, men döp om den till jsYossGeneral.
+      <-Några fler funktioner som kan vara bra:
+          hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
+          hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
           minimizeOnKeyboard(true) - Gör så att hela appen minimeras när man trycker ner en knapp på tangentbordet. Default är false.
           minimizeOnMouseMove(true) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
           minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
-        
-  TODO: En skärmsläckare borde kunna spara data i storage eller vad det heter. Cookies.
-      
-  TODO: Gör en video till store, det ser så mycket coolare ut.
+       <-Testa en köpplugin:
+            jsYossPlugin.getDir() - Om man inte köpt addonet så dyker en dialogruta upp "You must buy the YossPlugin to use the getDir function!" 
+    Gör isåfall en skärmsläckare som laddar bilder i en klassisk filmvisare.
+      <-Testa att be den ladda bilder från slumpmässig katalog på datorn med!
   
-  ONGOING: Det krashar clean på Tims dator, och flera andra verkar det som.
-      FIXAT: yossSchemeHandler::Create() krashar ju med en exception!
-        Den borde så klart ge användaren/kodaren HJÄLP istället för att DÖDA appen. :------|=
-          <-Yep, nu anropar den ScreenSaver.ErrorInJavascript() med felmeddelandet istället, och så fortsätter appen fungera. :-)
-      <-TODO: Låt Tim testa.
-
-    <-NJA: Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar det tidigt. 
-      DONE: Jag har nu lagt en try-catch kring _allt_ i startupen, och förbättrat output så att den även dumpar Data-arrayn i undantaget.
-      
-    <-FIXAT: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
-      heller inte till microsofts flumbarer. Därmed får jag inget veta!
-      <-Den borde helt enkelt kasta vidare undantaget..
-        DONE: Meddela användaren och be denna maila mig fel-loggen.
-          <-Det ploppar upp ett fönster vid krash med en textruta varifrån man kan kopiera innehållet enkelt och 
-            en knapp som öppnar kontaktsidan.
-      
-  FIXED BUG: Could not find file 'C:\WINDOWS\SysWOW64\icon_paused.ico'.
-    <-Den letar efter filjävelen där!! Varför?! Den finns ju i den lokala katalogen. Och den hittar ju de övriga filerna, som INTE HELLER finns i Sysvoff!! 
-      <-Nej, den hittar inte de heller! Det är helt enkelt så att new Icon("slorf.ico") inte gör samma sak som 
-        när ikonen är förvald..
-        <-Fixen var att ange full sökväg.
-      
-  DONE: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. (Man kan välja javascript från vilken katalog som helst, inga problem, men tror inte javascriptet får lov att göra samma sak.)
-  <-Jo, det är klart den får! Javascriptet skickar en sträng innehållandes en sökväg som c-sharp sedan använder för att ta dir på. c-sharp får göra allt, eftersom användaren gett sitt samtycke. "Uses all system resources".
-      
-  FIXAT: Kolla krasch-loggen: stackTrace.tsv i Downloads, från partnercenter, Analytics/Health.
-    <-Jag körde först Load(url) och direkt efter Reload(true) så browsern måste känt sig lite trängd.
+  TODO: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
   
-  DONE: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
-  <-DONE: Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.
-    <-DONE: Denna ska också finnas som ett "P" i fullskärm, så man snabbt kan pausa ihjäl skärmsläckaren. 
-    <-DONE: Samt i settings, en enkel kryssbox "Pause screensaver".   
-    <-DONE: Ikonen i aktivitetsfältet ska ha en liten pausad-ikon också.
+  Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
 
-  DONE: Got minimized meddelandet visas bara tre gånger, sen slutar den tjata.
-
-  DONE: Settings-fönstret minns vilken flik som senast var aktiv mellan stängningarna.
-
-  DONE: Under Select javascript knappen ska det finnas en (ljus)grön knapp "download more screensavers online"
-    kanske på två rader med liten, vit text? 
-    <-Blev snyggt med 3 bilder, vanlig, hover, mouse down. :) 
-    
-  FIXAT: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
-    <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
-    <-Muu? Händer detta ens? Kolla lite siffror. I så fall vore det najs att dra av pausad tid, tror jag kodat det en gång. 
-      <-Jo, det hände, det var ju därför the ancients blev så gamla på en gång när man haft den minimerad en stund.
-  
-  DONE: Fixat ikonerna i de olika formulären så det är samma ikon överallt.
-    <-...suck. Det ändras korrekt i debug-läge, men installationspaketet visar ändå fel ikon. Måste vara nån vansinnig cache i windows.
-}
-
-{
-  Till version 1.3 !! (Som är en panik-version för att det krashade på xbox)
-    Detta är Submission nr 4.
-  
-  DONE: Ta bort xbox som plattform igen, tills allt är på plats kring det.
-    
-  DONE: Det funkar att ladda en eller flera bilder, som man vet filnamnet på.
-    DONE: Men du måste ha en getHomeDirectoryFiles() för att kunna få bilder. I jsFileLoader, men döp om den till jsYossGeneral.
-    DONE: Gör isåfall en skärmsläckare som laddar bilder i en klassisk filmvisare.
-      
-  DONE: Release-text med buggfixarna: 
+  TODO: Release-text med buggfixarna: 
     Now you can load images, yeah, actually any filetype into your javascript! The demo yoss_picture.js show you how. 
     Now it is possible to get directory content of your Documents/YourOwnScreenSaver folder! The demo yoss_slideshow.js show you how to do it!
+    
+  TODO: 
 }
 
 {
@@ -785,10 +593,9 @@ För att publicera en "vanlig" app så kolla in videon här:
           Det i sin tur beror på en bugg i deras nuget, se nedan:
         
     För att cefsharps dll-filer och andra filer ska hamna i SAMMA katalog som skärmsläckarens exe-fil:
-      I filen Fancy Screen Saver.csproj:
-        <CefSharpTargetDir` Condition=" '$(CefSharpTargetDir)' == '' ">.</CefSharpTargetDir>
-          <-Detta är en bugg i nuget-paketet för cefsharp. (kanske fixat i en senare version?)
-            https://github.com/cefsharp/CefSharp/issues/2642
+      <CefSharpTargetDir` Condition=" '$(CefSharpTargetDir)' == '' ">.</CefSharpTargetDir>
+        <-Detta är en bugg i nuget-paketet för cefsharp. (kanske fixat i en senare version?)
+          https://github.com/cefsharp/CefSharp/issues/2642
     
     FIXAT: Det funkar inte att få appen att starta med windows!
       Se högst opp i denna textfil.
@@ -818,7 +625,6 @@ You can use CEF in a Desktop Bridge app: (Det är ju det jag gjort, den här lä
 För att komma åt katalogen C:\Program Files\WindowsApps måste man ändra vem som äger den, jag ställde in "Authenticated Users" som ägare. 
   https://www.thewindowsclub.com/windows-8-metro-apps-folder-location
   <-Jag stängde av det igen för att verifiera att man inte får spara filer i den katalogen.
-  <-OBS: Det var 'TrustedInstaller' som var ägare.
   
 OBS: .appxbundle är som sagt en zipfil, och innehåller EXAKT samma filer som den slutgiltiga installationen i 
   C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.0.4.0_x86__syyyn8ad5a8mw

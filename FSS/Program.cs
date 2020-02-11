@@ -17,9 +17,6 @@ namespace FSS
 {
     static class Program
     {
-        // Cannot be readonly since it is assigned in FetchDocumentsPathAsync().
-        public static string pathToDocs = null;
-
         private static ScreenSaver screenSaver = null;
 
         /// <summary>
@@ -57,12 +54,18 @@ namespace FSS
                         arg = args[0].ToLower().Trim().Substring(0, 2);
                     }*/
 
+                    // CHANGE 2020-02-11: The crash form is no longer shown, instead it crashes. 
+                    // Reason: I just got one email with an incomplete copy of the exception. It is better to collect the statistics from windows store.
+                    RunApplication();
+                    
+                    /*
                     string exceptionMsg = RunApplication();
 
                     if(exceptionMsg != null)
                     {
                         ShowCrashForm(exceptionMsg);
                     }
+                    */
                 }
                 else
                 {
@@ -90,7 +93,7 @@ namespace FSS
 
             try
             {
-                FetchDocumentsPathAsync();
+                ExceptionHandler.FetchDocumentsPathAsync();
 
                 SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
 
@@ -99,6 +102,8 @@ namespace FSS
                     CefSharp.Cef.EnableHighDPISupport();
 
                     yossSchemeHandler mySchemeHandler = new yossSchemeHandler();
+
+                    // yossKeyboardHandler daKeyboardHandler = new yossKeyboardHandler();
 
                     var settings = new CefSettings();
                     settings.RegisterScheme(new CefCustomScheme
@@ -112,6 +117,22 @@ namespace FSS
                     settings.CachePath = null;
                     settings.CefCommandLineArgs.Add("disable-application-cache", "1");
 
+                    // Here you can set javascript flags.
+                    // http://cefsharp.github.io/api/55.0.0/html/P_CefSharp_CefSettings_JavascriptFlags.htm
+                    // https://peter.sh/experiments/chromium-command-line-switches/#allow-running-insecure-content
+                    // https://electronjs.org/docs/api/chrome-command-line-switches
+                    settings.JavascriptFlags = "";
+
+                    // We are experimentally telling cefsharp to run when there is time for it.
+                    // settings.MultiThreadedMessageLoop = false;
+
+                    // Some talk about security, how to disable remote debugging. (to tap on the browsers console etc.)
+                    // https://magpcss.org/ceforum/viewtopic.php?f=10&t=15801
+
+                    // Example: Disable GPU Acceleration
+                    // Läsvärt: https://github.com/cefsharp/CefSharp/wiki/General-Usage#cefsettings-and-browsersettings
+                    // settings.CefCommandLineArgs.Add("disable-gpu", "1");
+
                     CefSharp.Cef.Initialize(settings);
                 }
 
@@ -121,31 +142,46 @@ namespace FSS
             catch(Exception ex)
             {
                 // Exceptions in this thread is catched here.
-                exceptionMsg = StoreExceptionMessage(ex);
+                exceptionMsg = ExceptionHandler.StoreExceptionMessage(ex);
 
                 // App crash, do cleanup.
                 SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
 
-                return exceptionMsg;
+                throw ex;
+
+                // return exceptionMsg;
             }
 
             try
             {
+                // We are experimentally telling cefsharp to run when there is time for it.
+                // The side effect is that the cef message loop with the main application, which means
+                // key events first go through the winform. So we can intercept them.
+                // 
+                // https://stackoverflow.com/questions/36635808/cefsharp-and-previewkeydown-event-not-working
+                // https://github.com/cefsharp/CefSharp/blob/cefsharp/49/CefSharp.WinForms.Example/Program.cs#L63
+                // 
+                // Application.Idle += (s, e) => Cef.DoMessageLoopWork();
+
                 screenSaver = ScreenSaver.GetInstance();
                 Application.Run(screenSaver);
             }
             catch (Exception ex)
             {
                 // Exceptions in this thread is catched here.
-                exceptionMsg = StoreExceptionMessage(ex);
+                exceptionMsg = ExceptionHandler.StoreExceptionMessage(ex);
 
                 // When an exception happens normal cleanup does not happen. Shutdown cef here.
                 CefSharp.Cef.Shutdown();
+
+                throw ex;
             }
             finally
             {
                 // App finished running, do cleanup.
+                // Application.Idle -= (s, e) => Cef.DoMessageLoopWork();
                 SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
+                AppDomain.CurrentDomain.UnhandledException -= CurrentDomain_UnhandledException;
             }
 
             return exceptionMsg;
@@ -155,10 +191,13 @@ namespace FSS
         {
             Exception ex = (Exception)e.ExceptionObject;
 
-            string exceptionMsg = StoreExceptionMessage(ex);
+            string exceptionMsg = ExceptionHandler.StoreExceptionMessage(ex);
 
-            if(exceptionMsg != null)
-                ShowCrashForm(exceptionMsg);
+            // CHANGE 2020-02-11: Throwing instead of showing exceptions.
+            throw ex;
+
+            // if(exceptionMsg != null)
+            //    ShowCrashForm(exceptionMsg);
         }
 
         private static void ShowCrashForm(string exceptionMsg)
@@ -172,13 +211,56 @@ namespace FSS
             cf.ShowDialog();
         }
 
+        /**
+         * Lock, login, unlock, logout. We want to keep track of these events so the screen saver does not start while user have
+         * the lock screen or has not even logged in yet.
+         * 
+         * Still not working when user _start_ the computer, as we must assume user is starting the app from the start menu, 
+         * i.e we must assume we are logged in when starting. Which is not the case when the computer starts.
+         */
+        private static void SystemEvents_SessionSwitch(object sender, SessionSwitchEventArgs e)
+        {
+            if (screenSaver == null)
+                return;
+
+            if (e.Reason == SessionSwitchReason.SessionUnlock ||
+                e.Reason == SessionSwitchReason.SessionLogon)
+            {
+                // Console.WriteLine("Unlocking computer!" + e.Reason.ToString());
+                screenSaver.ComputerIsLocked = false;
+            }
+            else if (e.Reason == SessionSwitchReason.SessionLock ||
+                e.Reason == SessionSwitchReason.SessionLogoff)
+            {
+                // Console.WriteLine("Locking computer!" + e.Reason.ToString());
+                screenSaver.ComputerIsLocked = true;
+            }
+        }
+    }
+
+    static class ExceptionHandler
+    {
+        // Cannot be readonly since it is assigned in FetchDocumentsPathAsync().
+        public static string pathToDocs = null;
+
+        // In release mode, sets the path to Documents\YourOwnScreenSaver. 
+        // In debug mode it simply sets it to C:\\yoss.
+        public static async void FetchDocumentsPathAsync()
+        {
+            StorageFolder ourFolder = await ScreenSaver.FetchDocumentsPathAsync();
+            //StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
+            //StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+
+            pathToDocs = ourFolder.Path;
+        }
+
         // Store all we can about the exception to the file errors.txt. Also return file content as text.
         // We are looking for a file not found exception in release mode, so store all we can about it. 
-        private static string StoreExceptionMessage(Exception ex)
+        public static string StoreExceptionMessage(Exception ex)
         {
             string path = pathToDocs + @"\errors.txt";
 
-            System.IO.StreamWriter objWriter = new System.IO.StreamWriter(path, false);
+            System.IO.StreamWriter objWriter = new System.IO.StreamWriter(path, true);
 
             string txt = ExceptionAsText(ex);
             objWriter.Write(txt);
@@ -207,43 +289,6 @@ namespace FSS
             }
 
             return txt;
-        }
-
-        // In release mode, sets the path to Documents\YourOwnScreenSaver. 
-        // In debug mode it simply sets it to C:\\yoss.
-        private static async void FetchDocumentsPathAsync()
-        {
-            StorageFolder ourFolder = await ScreenSaver.FetchDocumentsPathAsync();
-            //StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
-            //StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
-
-            pathToDocs = ourFolder.Path;
-        }
-
-        /**
-         * Lock, login, unlock, logout. We want to keep track of these events so the screen saver does not start while user have
-         * the lock screen or has not even logged in yet.
-         * 
-         * Still not working when user _start_ the computer, as we must assume user is starting the app from the start menu, 
-         * i.e we must assume we are logged in when starting. Which is not the case when the computer starts.
-         */
-        private static void SystemEvents_SessionSwitch(object sender, SessionSwitchEventArgs e)
-        {
-            if (screenSaver == null)
-                return;
-
-            if (e.Reason == SessionSwitchReason.SessionUnlock ||
-                e.Reason == SessionSwitchReason.SessionLogon)
-            {
-                // Console.WriteLine("Unlocking computer!" + e.Reason.ToString());
-                screenSaver.ComputerIsLocked = false;
-            }
-            else if (e.Reason == SessionSwitchReason.SessionLock ||
-                e.Reason == SessionSwitchReason.SessionLogoff)
-            {
-                // Console.WriteLine("Locking computer!" + e.Reason.ToString());
-                screenSaver.ComputerIsLocked = true;
-            }
         }
     }
 }

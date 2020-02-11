@@ -1,0 +1,75 @@
+
+Forum och hemsida:
+  app.madskullcreations.com/yoss är hemsidan
+  app.madskullcreations.com/forum är forumet.
+
+Forumets användare:
+  E:\Use\Hemsidor\app.madskullcreations.com\phpBB3_forum.txt
+
+  TODO: facebook-ikon för forumet. När jag länkar till forumet får jag ingen ikon.
+  DONE: icon, bild och donate på toppen av forumet!
+    OBS: Cachen måste du tömma när du bygger i htmleriet: forum/cache/production, bara töm katalogen.
+    forum/styles/purplexicon/template innehåller all html.
+    forum/styles/purplexicon/theme all css.
+    TODO: Bilden yoss forum måste vara bredare för fullskärmsbredd. 
+    TODO: Ta ut oroterade kvadratisar från skärmsläckaren som du kan ha som bakgrund på vissa delar av hemsidan.
+      <-Texten ska då ha en svart mjuk bakgrund, en css-soft svart.
+  
+  TODO: Texten som förklarar att ett inlägg behöver granskas måste också förklara att koden måste granskas och att det kan ta lite tid. Det bästa vore ifall alla inlägg med tillagda filer kan sättas åt sidan och alltid granskas, medan vanliga inlägg inte behöver granskas så fort användaren gjort sisådär 10 inlägg.
+  
+  TODO: Filmen skulle kunna blura ihop med början igen, i slutet alltså, så det ser ok ut när den loopar. Alternativt svartna och sen fada upp igen. (innebär förstås att den fadar upp i början.)
+  
+  TODO: Beskriv funktionsbiblioteket jsYossGeneral som låter dem ta index på hemkatalogen, skapa ett nytt forum Docs.
+  
+  ONGOING: Google adsense är aktiverat, script inlagt på madskullcreations.com och app.madskullcreations.com.
+    Det ska visst "aktiveras" först, så kolla imorgon. Den säger att den lägger in reklam själv, ska bli intressant att se hur den gör det.
+      <-TODO: Den gnällde över att sidan inte har nåt innehåll.. :D De har lite rätt i det. Jag håller på att försöka få rätsida på det... 
+          Nope, de ville inte igen. Du får kontakta dem och påpeka att det gäller min subdomän app.madskullcreations.com, de vägrar ju godkänna en subdomän...
+    OBS: Den ville inte acceptera subdomäner, ska bli intressant att se hur jag ska stoppa in reklam endast på
+    app.madskullcreations.com...
+    https://www.google.com/adsense/new/u/0/pub-8939899613488061/home
+    Att lägga till en subdomän:
+      https://support.google.com/adsense/answer/9130110?hl=en
+    Att göra en xml sitemap:
+      https://www.seo-guide.se/xml-sitemap
+    Den här sätter poäng på en sajt:
+      https://domainstats.com/madskullcreations.com
+
+  DONE: Slå på kontaktformuläret på forumet igen. 
+  
+  DONE: OBS! Du måste använda reklampengarna på facebook! Tisdag. Det är antalet användare som är viktigt att få upp nu. Steget därefter är att skriva ett betal-plugin med värdefulla funktioner.
+  ONGOING: hashtags. Det finns inte i phpbb, vilket ju suger hästsko. En "workaround" är så klart vanliga sökningen, detta fungerar:
+    [url=https://app.madskullcreations.com/forum/search.php?keywords=version1point3]#version1point3[/url]
+    <-Kan den klara sig utan full jävla sökväg?!
+    <-Det går inte med punkt, minus, underscore eller |, så det blev 'point'. Helt jävla värdelöst.
+    <-Här har någon svarat med ett fint exempel där han använder jQuery (!) för att söka upp hashtags på sidan och länka dem till den vanliga sökfunktionen:
+      https://www.phpbb.com/community/viewtopic.php?f=496&t=2338921
+    
+  DONE: ett minimalistiskt javascript som ritar ut bollar, full med dokumentation som förklarar lite av varje.
+  DONE: Inlägg som förklarar hur man kopierar och redigerar javascriptet.
+  DONE: Ett sticky inlägg som förklarar hur ett javascript ska laddas upp. 
+  DONE: paypal donate button på yoss hemsida.
+  
+  NODO: alla js-filer hamnar i ... ouch. forum/files, men filen får ett randomiserat filnamn!
+    Däremot är den inte packad eller så. Antar att jag kan fråga forumet efter samtliga filer och få en lista. 
+    <-Tanken är att det ska vara lätt att ladda ner ett javascript ifrån en lista. 
+      ..Samtidigt måste det gå att komma in i forumet till det inlägget som gjorts, annars blir inte forumet särskilt levande. 
+        [SKÄRMDUMP] | [LINK TO FILE] | [LINK TILL INLÄGG] | [DATUM FÖR INLÄGG]
+        <-Hur fan ska de kunna lägga upp en skärmdump..? Det är inte lätt det här. 
+          Jag kan göra det manuellt men hur kul är det.
+          YEP: DET FÅR DUGA MED FORUMET SÅ LÄNGE. 
+          DONE: Sidan uppsnyggad och leder till forumet.
+  DONE: Och så en stilig länk till microsoft store.
+  FIXAT: Forumet hamnar inte i google stats!
+    Via detta praktiska plugin:
+    https://www.phpbb.com/customise/db/extension/googleanalytics/
+  LATER: Reklam! Det finns ett plugin i phpbb, men jag skulle gärna ha reklam från google.
+  DONE: Forumet ska ha en kategori till, "Uploads" och där ska folk lägga upp sina grejer.
+  
+  DONE: Nu kan man sätta ett betyg på ett inlägg i forumet Uploads, femstjärnigt system. Plugin:
+    /home/madskull/app.madskullcreations.com/forum/ext/thetopfew/ratekit/
+  
+  AVVAKTA: Paypal donate knapp och länkar ska innehålla användarens session id, och vid fullföljd betalning återkommer de till yoss_thankyou, som ska kunna få det i retur från paypal. 
+  Sedan ska man kunna petta paypals api med detta och få ut användarens email.
+    <-Appen kan också skicka med unikt id för användaren, på så vis kopplas allt rätt direkt. 
+    <-Avvakta för de kan faktiskt klicka på donate på hemsidan lika gärna, och detta arbetet är rätt jädra stort!

@@ -1,0 +1,65 @@
+{
+  Till version 1.4 !! 
+        
+  DONE: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
+          DONE: hideControlBox(true) - Gömmer minimize och state-boxen så länge musen inte rör sig. Försvinner igen efter tre sekunders orörlighet. Om false visas den alltid, som vanligt. False är standard.
+          <-hideControlBox();
+          DONE: hideMouse(true) - Gömmer muspekaren när man inte rör den. Så fort man rör den så visas den igen, och försvinner efter tre sekunder.
+          
+  DONE: Det krashar clean på Tims dator, och flera andra verkar det som.
+      FIXAT: yossSchemeHandler::Create() krashar ju med en exception!
+        Den borde så klart ge användaren/kodaren HJÄLP istället för att DÖDA appen. :------|=
+          <-Yep, nu anropar den ScreenSaver.ErrorInJavascript() med felmeddelandet istället, och så fortsätter appen fungera. :-)
+
+    <-NJA: Jag har en teori om att Program.FetchDocumentsPathAsync() helt enkelt inte har rättigheterna, och då krashar det tidigt. 
+      DONE: Jag har nu lagt en try-catch kring _allt_ i startupen, och förbättrat output så att den även dumpar Data-arrayn i undantaget.
+      
+    <-FIXAT: Jag kom på en sak.. Iomed att jag fångar alla exceptions och sparar i en textfil, så rapporteras dessa 
+      heller inte till microsofts flumbarer. Därmed får jag inget veta!
+      <-Den borde helt enkelt kasta vidare undantaget..
+        DONE: Meddela användaren och be denna maila mig fel-loggen.
+          <-Det ploppar upp ett fönster vid krash med en textruta varifrån man kan kopiera innehållet enkelt och 
+            en knapp som öppnar kontaktsidan.
+      
+  FIXED BUG: Could not find file 'C:\WINDOWS\SysWOW64\icon_paused.ico'.
+    <-Den letar efter filjävelen där!! Varför?! Den finns ju i den lokala katalogen. Och den hittar ju de övriga filerna, som INTE HELLER finns i Sysvoff!! 
+      <-Nej, den hittar inte de heller! Det är helt enkelt så att new Icon("slorf.ico") inte gör samma sak som 
+        när ikonen är förvald..
+        <-Fixen var att ange full sökväg.
+      
+  DONE: Testa att be getHomeDirectoryFiles() ladda bilder från slumpmässig katalog på datorn med, som användaren väljer. (Man kan välja javascript från vilken katalog som helst, inga problem, men tror inte javascriptet får lov att göra samma sak.)
+  <-Jo, det är klart den får! Javascriptet skickar en sträng innehållandes en sökväg som c-sharp sedan använder för att ta dir på. c-sharp får göra allt, eftersom användaren gett sitt samtycke. "Uses all system resources".
+      
+  FIXAT: Kolla krasch-loggen: stackTrace.tsv i Downloads, från partnercenter, Analytics/Health.
+    <-Jag körde först Load(url) och direkt efter Reload(true) så browsern måste känt sig lite trängd.
+  
+  DONE: Högerklicksmeny på ikonen nere i aktivitetsfältet. Då visas några val: Pause screensaver, Settings, Boot up screensaver, Quit. Vänsterklickar man kommer settings upp. 
+  <-DONE: Pause screensaver är en 'sluta för helvete störa mig mitt i filmen!' inställning, som ersätter alla hemska försök att begripa hur man får ut data om hur mycket datorn används.
+    <-DONE: Denna ska också finnas som ett "P" i fullskärm, så man snabbt kan pausa ihjäl skärmsläckaren. 
+    <-DONE: Samt i settings, en enkel kryssbox "Pause screensaver".   
+    <-DONE: Ikonen i aktivitetsfältet ska ha en liten pausad-ikon också.
+
+  DONE: Got minimized meddelandet visas bara tre gånger, sen slutar den tjata.
+
+  DONE: Settings-fönstret minns vilken flik som senast var aktiv mellan stängningarna.
+
+  DONE: Under Select javascript knappen ska det finnas en (ljus)grön knapp "download more screensavers online"
+    kanske på två rader med liten, vit text? 
+    <-Blev snyggt med 3 bilder, vanlig, hover, mouse down. :) 
+    
+  FIXAT: Bugg i javascriptet; det pausar och så nu ju, men tiden har ändå gått sedan den minimerades. Då är plötsligt samtliga prickar uråldriga och överlever fint på sig själva! 
+    <-Det vore verkligen synd att skeppa iväg detta! Fixen är så klart att spela in tiden scriptet varit pausat, det har vi redan löst en gång i tiden.
+    <-Muu? Händer detta ens? Kolla lite siffror. I så fall vore det najs att dra av pausad tid, tror jag kodat det en gång. 
+      <-Jo, det hände, det var ju därför the ancients blev så gamla på en gång när man haft den minimerad en stund.
+  
+  DONE: Fixat ikonerna i de olika formulären så det är samma ikon överallt.
+    <-...suck. Det ändras korrekt i debug-läge, men installationspaketet visar ändå fel ikon. Måste vara nån vansinnig cache i windows.
+    
+  Release-text med buggfixarna: 
+    * Fixed a crash that could happen when there is an error in the javascript. Now it pops up an error message if there is a missing image for example. 
+    * Fixed another crash which sometimes could happen when reloading the javascript. 
+    * Now you can temporarily pause the screensaver! Long-awaited since it sometimes popped up when watching a video. Just click the P button to pause it, or pause it from the right-click menu.
+    * Right-click menu in windows notification area where you can control the screensaver quickly.
+    * The settings window remembers which tab was active since last time.
+    * Fixes and tweaks.
+}

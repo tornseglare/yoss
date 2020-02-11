@@ -121,12 +121,14 @@ namespace FSS
         protected StorageFolder installationFSSFolder = null; // The 'Fancy Screen Saver' sub folder.
 
         protected int showNotificationCount = 0;        // Increase on each show, and after 3 times it is no longer shown.
-        protected bool computerIsLocked = false;        // Set to true when it is locked, so we dont boot up the screen saver in lock mode.
+        protected bool computerIsLocked = true;        // Set to true when it is locked, so we dont boot up the screen saver in lock mode.
 
         protected ChromiumWebBrowser browser = null;
         protected string urlToLoad = "app://local/index.html";
         protected bool browserSetupDone = false;
+
         protected bool screenSaverIsPaused = false;
+        protected DateTime dtGotPaused = DateTime.MinValue; // It un-pauses after 12 hours.
 
         protected bool controlBoxShouldHide = false;
         protected bool controlBoxVisible = true;
@@ -135,6 +137,7 @@ namespace FSS
         protected bool mouseShouldHide = false;
         protected bool mouseVisible = true;
         protected double hideMouseAfterMilliSeconds = 1000 * 3;
+        protected bool minimizeOnKeyboard = true;
 
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
@@ -219,6 +222,9 @@ namespace FSS
 
             // browser = new ChromiumWebBrowser("www.google.com");
             browser = new ChromiumWebBrowser(urlToLoad);
+
+            // aint working..
+            // browser.KeyDown += Browser_KeyDown;
 
             // Add our file loader for the javascript to call. (NOTE: No, it is not used for anything yet, but kept because it works.)
             jsYossGeneral fl = new jsYossGeneral();
@@ -312,6 +318,8 @@ namespace FSS
 
                 if (screenSaverIsPaused)
                 {
+                    dtGotPaused = DateTime.Now;
+
                     notifyIcon1.Icon = new Icon(path + "\\icon_paused.ico");
                     notifyIcon1.Text = friendlyAppName + " is paused";
                 }
@@ -468,16 +476,23 @@ namespace FSS
 
         protected async void FetchInstallationFolder()
         {
-            installationFolder = Package.Current.InstalledLocation;
-            //StorageFolder appFolder = Windows.Storage.ApplicationData.Current.LocalFolder;
+            try
+            {
+                installationFolder = Package.Current.InstalledLocation;
+                //StorageFolder appFolder = Windows.Storage.ApplicationData.Current.LocalFolder;
 
-            // NOTE: Since the project name is "Fancy Screen Saver" its sub-folder gets that name too.
-            // The installation path can be something like this: 
-            //    C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
-            // 
-            installationFSSFolder = await installationFolder.GetFolderAsync("Fancy Screen Saver");
-            //StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
-            //fssFolder.GetFilesAsync(Windows.Storage.Search.CommonFileQuery.)
+                // NOTE: Since the project name is "Fancy Screen Saver" its sub-folder gets that name too.
+                // The installation path can be something like this: 
+                //    C:\Program Files\WindowsApps\48472MadskullCreations.YourOwnScreenSaver_1.1.6.0_x86__syyyn8ad5a8mw
+                // 
+                installationFSSFolder = await installationFolder.GetFolderAsync("Fancy Screen Saver");
+                //StorageFile jsFile = await fssFolder.GetFileAsync("javascript.js");
+                //fssFolder.GetFilesAsync(Windows.Storage.Search.CommonFileQuery.)
+            }
+            catch(Exception ex)
+            {
+                throw ex;
+            }
         }
 
         /**
@@ -492,6 +507,35 @@ namespace FSS
             StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
 
             return ourFolder;
+        }
+
+        /// <summary>
+        /// Show balloon tip at the notification area. (bottom-left corner of screen)
+        /// </summary>
+        public void ShowNotificationBalloonTip(bool showNotification, string tipTitle = "", string tipText = "")
+        {
+            // Always show specific messages, but the standard minimize-message is only shown three times.
+            if(MessageToShowOnNextMinimize != null)
+            {
+                tipTitle = MessageToShowOnNextMinimize;
+                MessageToShowOnNextMinimize = null;
+            }
+            else if (showNotification && showNotificationCount < 3)
+            {
+                tipTitle = friendlyAppName + " got minimized";
+            }
+
+            if(tipTitle != "")
+            {
+                notifyIcon1.BalloonTipTitle = tipTitle;
+
+                // Otherwise an exception ...cannot be empty.
+                if(tipText != "")
+                    notifyIcon1.BalloonTipText = tipText;
+
+                notifyIcon1.ShowBalloonTip(1000);
+                showNotificationCount++;
+            }
         }
 
         /**
@@ -581,32 +625,14 @@ namespace FSS
 
             notifyIcon1.Visible = true;
 
-            // Always show specific messages, but the standard minimize-message is only shown three times.
-            if (showNotification && showNotificationCount < 3 || MessageToShowOnNextMinimize != null)
-            {
-                string tipTitle = "";
-                if(MessageToShowOnNextMinimize != null)
-                {
-                    tipTitle = MessageToShowOnNextMinimize;
-                    MessageToShowOnNextMinimize = null;
-                }
-                else
-                {
-                    tipTitle = friendlyAppName + " got minimized";
-                }
-
-                // notifyIcon1.ContextMenu = 
-
-                notifyIcon1.BalloonTipTitle = tipTitle;
-                notifyIcon1.ShowBalloonTip(1000);
-                showNotificationCount++;
-            }
+            ShowNotificationBalloonTip(showNotification);
 
             //this.ShowInTaskbar = false;
 
             State = States.Minimized;
             return true;
         }
+
         protected bool TransitIntoRunning()
         {
             // Reload page to start/restart the screensaver code.
@@ -1020,6 +1046,7 @@ namespace FSS
             }
         }
 
+        #region jsYossGeneral callbacks
         /**
          * Hides the control buttons as long as mouse is not moving.
          */
@@ -1053,6 +1080,20 @@ namespace FSS
                 mouseShouldHide = doHide;
             }
         }
+
+        public void MinimizeOnKeyboard(bool pleaseDo)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateHideControlBox(MinimizeOnKeyboard);
+                Invoke(d, new object[] { pleaseDo });
+            }
+            else
+            {
+                minimizeOnKeyboard = pleaseDo;
+            }
+        }
+        #endregion
 
         public bool MouseVisible
         {
@@ -1170,11 +1211,16 @@ namespace FSS
         /**
          * Called every two seconds.
          */
-        //bool fuckoff = false;
         private void ATimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
             if (State == States.Minimized)
             {
+                if(dtGotPaused.AddHours(12) < DateTime.Now)
+                {
+                    // Screen saver has been paused for more than 12 hours, unpause the poor thing.
+                    ScreenSaverIsPaused = false;
+                }
+
                 // Never start when computer is locked or user logged out. Or screensaver is paused.
                 if (computerIsLocked == false && ScreenSaverIsPaused == false)
                 {
@@ -1366,6 +1412,38 @@ namespace FSS
             }
         }
 
+// TODO: Försöker åstadkomma att den återaktiverar skärmsläckaren när den förlorar fokus. 
+//  Jag tror ScreenSaver_Deactivate() kan fungera, prova lite till. 
+
+        private void ScreenSaver_Enter(object sender, EventArgs e)
+        {
+            // Never happens.
+            Debug.WriteLine("Entering blargh!");
+        }
+        private void daPanel_Enter(object sender, EventArgs e)
+        {
+            // Happens, once, ever.
+            Debug.WriteLine("Entering slork!");
+        }
+        private void daPanel_Leave(object sender, EventArgs e)
+        {
+            // Never happens.
+            Debug.WriteLine("Exiting slork!");
+        }
+        private void ScreenSaver_Deactivate(object sender, EventArgs e)
+        {
+            Debug.WriteLine("Slorked deactivation!");
+
+            if(State == States.Running)
+            {
+                Debug.WriteLine("Running hard.");
+
+                this.Activate();
+            }
+        }
+
+
+
         private void ScreenSaver_FormClosed(object sender, FormClosedEventArgs e)
         {
             // By setting CefSharpSettings.ShutdownOnExit to false in the constructor, we can manually dispose browser object.
@@ -1409,6 +1487,33 @@ namespace FSS
             mi.Invoke(notifyIcon1, null);
 
             //notifyIcon1.ContextMenuStrip.Show(Control.MousePosition);
+        }
+
+        /// <summary>
+        /// A key got pressed. Minimize if set to do that, otherwise do nothing.
+        /// </summary>
+        private void ScreenSaver_KeyDown(object sender, KeyEventArgs e)
+        {
+            if(minimizeOnKeyboard && State == States.Running)
+            {
+                SetSState(States.Minimized);
+            }
+        }
+
+        private void ScreenSaver_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (minimizeOnKeyboard && State == States.Running)
+            {
+                SetSState(States.Minimized);
+            }
+        }
+
+        private void Browser_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (minimizeOnKeyboard && State == States.Running)
+            {
+                SetSState(States.Minimized);
+            }
         }
 
         // Does not exist in Forms..
@@ -1568,6 +1673,19 @@ namespace FSS
                 // Returning null makes the javascript fail and the console says "Failed to load resource: net::ERR_FAILED".
                 return null;
             }
+        }
+    }
+
+    public class yossKeyboardHandler : IKeyboardHandler
+    {
+        public bool OnKeyEvent(IWebBrowser chromiumWebBrowser, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool OnPreKeyEvent(IWebBrowser chromiumWebBrowser, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut)
+        {
+            throw new NotImplementedException();
         }
     }
 

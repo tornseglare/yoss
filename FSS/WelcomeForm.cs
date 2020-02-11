@@ -27,6 +27,7 @@ namespace FSS
 
         private void BtnClose_Click(object sender, EventArgs e)
         {
+            screenSaverForm.ShowNotificationBalloonTip(true, ScreenSaver.friendlyAppName + @" is minimized into the system tray!", @"Please right-click it's icon to show the menu.");
             this.Close();
         }
 

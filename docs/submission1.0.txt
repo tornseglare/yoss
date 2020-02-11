@@ -1,0 +1,49 @@
+{
+  LATER: Om man dödar med alt+F4 så ligger cefsharp och allt kvar ändå. Startar man om appen så är det två processer igång, sen tre..
+    <-Skit samma! Den SKA trigga FormClosed eventet, men gör det inte. Så jag är lite out of luck här. 
+  LATER: En alert() i en loop samt skärmsläckarens ontopofall gör att man nästan måste döda windows för att stänga ner!
+    <-Jag var tvungen att få fram startmenyn och AVINSTALLERA appen för att döda den, ctrlaltdel-fönstret låg under skärmsläckarens!! 
+      Kryssrutan i appen har inte heller fokus.. 
+      <-Se denna:
+        https://stackoverflow.com/questions/41748935/issue-avoiding-js-alert-in-cefsharp-browser
+  
+  FIXAT: Knappen Reload laddar inte om filen, startar bara om med samma fil som ligger i minnet!
+  DONE: Skalningen måste testas och fixas.
+    <-Microsoft multiplicerar allt i mina fönster med skalan, och därmed ser allt bra ut. 
+      (ingen jävla aning varför det såg så fel ut för några versioner sedan..)
+    <-Jag ändrade AutoSize till true! I settings-formuläret. AutoScaleMode är satt till DPI
+      Screensaverns fönster har AutoScaleMode satt till Font.. 
+      <-AutoSize ser ut att fixa biffen.
+      <-YEP: Kanske bäst att inte blanda?! Jag ändrade så att båda fönstren använder AutoScaleMode satt till Font,
+          och det verkar fungera bättre.
+      <-Jag bytte AutoScaleMode till DPI överallt, och nu verkar det klara av alla skärmar och alla procenter!
+        <-MEN INTE EN OMSTART!
+          <-FIXAT: 
+            AutoScaleMode: DPI
+            AutoSize: False
+            AutoSizeMode: GrowOnly
+            <-Dessa tre inställningar, i varje fall de två första ser till att det fungerar. Även efter en omstart.
+  DONE: Dubbelkolla att javascriptets minimize och de eventen fungerar! Skriv ut det i en div, alerts är så farliga.
+  FIXAT: cefsharp fortsätter ta 15% när appen startar upp minimized. Kanhända har inte scriptet fått rätt event..
+    <-Satte scriptet till att starta i pausat läge, så att focus-eventet kan aktivera det. Mkt bättre!
+  DONE: Den måste starta minimized när den startar med windows!
+    <-YEP: Den startar nu alltid minimized, användaren får stå ut med det ifall hen startar manuellt från startmenyn..
+    <-Nästa blir att få den att begripa att den är minizmied, så js unte kugger ich tuggar. :) (bra vietnamesisk film på tv)
+
+  FIXED BUG: Checkboxen bryr sig inte om det faktiska värdet, den är alltid icheckad. 
+    (dialogrutorna visar däremot rätt värden)
+    <-FIXAT. Såvitt jag kan se har det fungerat nu de senaste gångerna.
+
+    1. FIXAT: Det går knappast att redigera och spara javascript-filen där den nu ligger. 
+        Man borde kunna välja sin egen fil via en filväljare. 
+        <-FIXAT: JAG KAN, men det beror garanterat på att jag ändrat rättigheterna för den katalogen!
+          Ta bort mig själv igen.
+    2. FIXAD BUGG: När man klickar på Boot the matrix så frågar den helt felaktigt ifall man vill döda skärmsläckaren,
+       men går sedan korrekt in i fullskärmsläge. Klickar man då på settings så öppnas ännu ett settings-fönster,
+       dvs. 2 öppna.
+    3. TODO: Ha en skärmsläckar-variant till för nerladdning, men detta kan du fixa efter ny submission. (så du får nerladdningen på plats.)
+      -Här borde en länk från settings-fönstret finnas till download! 
+      -upload likaså, den borde i princip posta javascript-filen den har 'at hand', dvs. inladdad.
+       ..jag måste givetvis kontrollera js-filen manuellt först. 
+       Det måste också finnas en rapportera-knapp.
+}

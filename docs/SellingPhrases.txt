@@ -11,7 +11,7 @@ let your computer force you to take a break
     StartScreenSaverWhenOccupiedFor(amountoftime) // när datorn använts i x minuter startar skärmsläckaren.
       <-Alla de här anropas ju från javascriptet. Så det är per javascript. Och tiden är hårdkodad i filen, men det går ju bra.
 create a garden where your most important news grow
-just create that perfect phycics engine, in javascript
+just create that perfect physics engine, in javascript
 "it's full of stars"   <-italic
 just fix that piece of code too
 

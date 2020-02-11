@@ -110,6 +110,8 @@
             this.daPanel.Name = "daPanel";
             this.daPanel.Size = new System.Drawing.Size(1139, 545);
             this.daPanel.TabIndex = 0;
+            this.daPanel.Enter += new System.EventHandler(this.daPanel_Enter);
+            this.daPanel.Leave += new System.EventHandler(this.daPanel_Leave);
             // 
             // btnPause
             // 
@@ -186,9 +188,13 @@
             this.Text = "yoss";
             this.WindowState = System.Windows.Forms.FormWindowState.Minimized;
             this.Activated += new System.EventHandler(this.ScreenSaver_Activated);
+            this.Deactivate += new System.EventHandler(this.ScreenSaver_Deactivate);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ScreenSaver_FormClosing);
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.ScreenSaver_FormClosed);
             this.Shown += new System.EventHandler(this.ScreenSaver_Shown);
+            this.Enter += new System.EventHandler(this.ScreenSaver_Enter);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ScreenSaver_KeyDown);
+            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ScreenSaver_KeyPress);
             this.Resize += new System.EventHandler(this.ScreenSaver_Resize);
             this.contextMenuStripNotifyIcon.ResumeLayout(false);
             this.daPanel.ResumeLayout(false);

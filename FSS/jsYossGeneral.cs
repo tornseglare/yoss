@@ -59,6 +59,23 @@ namespace FSS
             ScreenSaver.GetInstance().HideMouse(doHide);
         }
 
+
+        /**
+         * Minimize screen saver if mouse is moved more than minimumMove pixels in the x or y axis.
+         * Set to -1 to disable minimize.
+         * 
+         * Default: Disabled.
+         */
+        public void minimizeOnMouseMove(int minimumMove)
+        {
+            ScreenSaver.GetInstance().MinimizeOnMouseMove(minimumMove);
+        }
+
+        /**
+         * Set to true to minimize screen saver if any keyboard button is pressed.
+         * 
+         * Default: Disabled.
+         */
         public void minimizeOnKeyboard(bool pleaseDo)
         {
             ScreenSaver.GetInstance().MinimizeOnKeyboard(pleaseDo);

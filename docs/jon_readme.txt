@@ -1,10 +1,12 @@
 
 Dokument-struktur:
-  Den här filen innehåller pågående version/release/submission. 
-    Varje submission får ett litet block nedan. 
-    ..samt lite översiktlig information, 'pågående' inlägg i forum, etc.
-  submissionx.y.txt är releaser som gjorts. 
+  Varje submission hamnar i en egen fil submissionx.y.txt.
+    Den senaste/högsta versionen är pågående version!
+  Den här filen innehåller lite översiktlig information, 'pågående' inlägg i forum, etc.
+    Innehåller även submissions till microsoft store, datum etc.
   initial_work.txt - Hur jag fick iväg första releasen!
+
+OBS: Alla nuvarande kommentarer om vad som pågår finns i submission1.5.txt ! 
 
 Forumets användare:
   E:\Use\Hemsidor\app.madskullcreations.com\phpBB3_forum.txt
@@ -92,93 +94,6 @@ Du kan väl göra ett 3D-demo i skärmsläckaren?
   Skärmsläckaren hade startat när jag loggade in efter en omstart, så det är något i logiken där som inte fungerar.
     <-Ne, det är 'rätt', för den måste anta att den startas från startmenyn. Det blir rätt så fort man loggar in, för sedan upptäcker den korrekt att man låser datorn. (Tvärtom hade vart värre, då hade den inte startat ifall man startade från startmenyn.)
 
-}
-
-{
-  Till version 1.5 !! 
-
-  NU: De flesta krashar som händer är denna: "clr_exception_system.io.filenotfoundexception_clrsetup_missingassembly_cefsharp.core.dll"
-    https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#Runtime_dependencies
-    DONE: Jmfr listan med filer som måste vara med: https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution)
-    
-    Enligt docs:
-    Cefsharp 65.0.0 and above	-> VC++ v2015, .NET	v4.5.2
-      <-TODO: Så i princip ska du ta med de redistributable packages som microsoft har, läs här:
-        https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=vs-2019
-        TODO: Testa installationen på en ren windows emulering sen.
-          <-Windows Sandbox är ren och enkel, men tyvärr fungerar inte Windows Store där. 
-  
-  ONGOING: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
-    NOTE: I samband med att du släpper addonet kan du erbjuda det gratis till existerande användare! "promotional code"
-      https://docs.microsoft.com/en-us/windows/uwp/publish/send-push-notifications-to-your-apps-customers
-      Du får en översikt om du klickar på Engage i partner-center. (utanför själva appens sidor, rakt under WINDOWS)
-      
-    Alla sådana här funktioner ligger i ett köpe-addon, 7 kronor. Sen släpper jag ett till med fler funktioner i.
-    Ett köpe-addon fungerar helt enkelt så här: 
-      1. De ligger med i koden från början!
-      2. Vid startup kontrollerar den vilka addons som köpts in, och så sparas det ner i en variabel, true/false.
-      3. När StartScreenSaverAtThisTime(kl) anropas, kollar den ifall addonet är inköpt. 
-        a. Yep. Kör koden. 
-        b. Nope. Flompa upp en dialogruta som säger att man måste köpa addon x, och returnera false. Den fortsätter köra, men kanske kraschar javascriptet. (mina kodexempel defaultar till nåt vettigt ifall man inte köpt addon x)
-     <-Testa en köpplugin:
-          jsYossPlugin.getDir() - Om man inte köpt addonet så dyker en dialogruta upp "You must buy the YossPlugin to use the getDir function!" 
-     <-INNEHÅLL!!
-        Översikt:
-          https://docs.microsoft.com/en-us/uwp/api/
-          
-        acquire info about contacts:
-          https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts
-        access email, appointments, calendars, and so on:
-          https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.userdataaccounts
-          
-        https://docs.microsoft.com/en-us/uwp/api/Windows.Devices.Geolocation.Geolocator
-        https://docs.microsoft.com/en-us/uwp/api/windows.services.maps
-        https://docs.microsoft.com/en-us/uwp/api/windows.applicationmodel.contacts
-          
-        Whats the difference:
-          https://docs.microsoft.com/en-us/uwp/api/windows.devices.power
-          https://docs.microsoft.com/en-us/uwp/api/windows.system.power
-        kamera och sådant intressant:
-          https://docs.microsoft.com/en-us/uwp/api/windows.devices.perception
-
-  ONGOING: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
-        minimizeOnKeyboard(true) - Gör så att hela appen minimeras när man trycker ner en knapp på tangentbordet. Default är false.
-          <-Den här har en global keyboard hook som jag tänker att jag borde ta, för att få full kontroll över vad fan som skrivs även om appen e minimerad. >:) 
-            https://stackoverflow.com/questions/35749505/how-to-implement-keyboard-handler-cefsharp-for-shortcut-keys
-        minimizeOnMouseMove(true) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
-        minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
- 
-  TODO: En skärmsläckare borde kunna spara data i storage eller vad det heter. Cookies.
-      
-  ONGOING: Gör en video till store, det ser så mycket coolare ut.
-    <-FIXAT: Den måste vara 1920x1080 !! 
-      https://www.onlineconverter.com
-        <-Skalar upp fint!
-    NU: Frågade på forumet varför det inte går att ladda upp en video:
-      https://social.msdn.microsoft.com/Forums/en-US/dbae2a99-08e4-4070-880c-7a9e53af971c/cannot-upload-trailer-for-my-app-submission?forum=partnercenterapi
-        
-    docs:
-      https://docs.microsoft.com/sv-se/windows/uwp/publish/app-screenshots-and-images#trailers 
-
-  DONE: Dokumentation av jsYossGeneral:
-    http://app.madskullcreations.com/forum/viewtopic.php?f=4&t=24&sid=822da603bc8f391a8ded08e20cb0ff0c
-     
-  DONE: Pause av skärmsläckaren ska stänga av sig efter 12 timmar.
-
-  FIXAT: ExceptionHandler.StoreExceptionMessage() skrev ständigt över filen, den appendade inte! Nu gör den.
-  
-  DONE: Välkomstskärmen har en Close knapp, som stänger skärmen, och minimerar skärmsläckaren. Ny användare undrar nog var fan den tar vägen. Så det där windows-meddelandet i nedre högra hörnet ska dyka opp då.
-
-  DONE: Kasta vidare undantag så att det ändå hamnar i windows store statistiken. 
-    <-Ja, gör det, för jag tror att jag inte får all statistik längre. 
-  
-  NOFIX: Den uppdaterar inte standardjavascripten ifall de redan finns, och det gör de ju, när någon uppdaterar. Lite trist, användaren blir tvungen att ladda ner dem själv, eller inse att det räcker med att radera filen för att den ska återskapas. :) 
-    <-Det finns inte riktigt nåt att göra åt det, för det blir svårt/omöjligt att kolla att användaren inte modifierat filen. Då skulle jag behöva samtliga versioner av filen och jämföra med användarens version..
-    
-  NOPE: Få det att fungera på xbox! Se blocket högst upp i filen kring detta.
-  Hur ser det ut på xbox?! Där finns det inget aktivitetsfält. Inga fönster heller.. Settings borde isåfall dyka upp ovanpå skärmsläckarens fullskärmsfönster. Eftersom appen antingen är på, dvs. fullskärm, eller av.
-    <-Tja, nej. De verkar eftersträva endast spel, och jag har ju fått rätt på en del annat kring xbox, så du kanske ska ta och regga Tims och mitt spel istället? Och se hur långt det går att komma.
-    <-OBS: Jag reggade gambolchick som ett spel! Fortsätt och testa spelet på xboxen!! Se eget projekt under gambolchick.      
 }
 
 

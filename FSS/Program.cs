@@ -56,7 +56,7 @@ namespace FSS
 
                     // CHANGE 2020-02-11: The crash form is no longer shown, instead it crashes. 
                     // Reason: I just got one email with an incomplete copy of the exception. It is better to collect the statistics from windows store.
-                    RunApplication();
+                    _ = RunApplication();
                     
                     /*
                     string exceptionMsg = RunApplication();
@@ -95,6 +95,10 @@ namespace FSS
             {
                 ExceptionHandler.FetchDocumentsPathAsync();
 
+                // This is just an attempt to make sure ExceptionHandler.pathToDocs has time to get initialized. 
+                // (It happened once during debug, that the pathToDocs was null.)
+                Thread.Sleep(100);
+
                 SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
 
                 // Init cefsharp when app starts to avoid certain problems.
@@ -102,8 +106,6 @@ namespace FSS
                     CefSharp.Cef.EnableHighDPISupport();
 
                     yossSchemeHandler mySchemeHandler = new yossSchemeHandler();
-
-                    // yossKeyboardHandler daKeyboardHandler = new yossKeyboardHandler();
 
                     var settings = new CefSettings();
                     settings.RegisterScheme(new CefCustomScheme
@@ -116,6 +118,9 @@ namespace FSS
                     // Disabling cache since we want the button "Reload script" to actually reload it from disc.
                     settings.CachePath = null;
                     settings.CefCommandLineArgs.Add("disable-application-cache", "1");
+
+                    // It might be useful to be able to fins the cache-folder, fex. Documents\YourOwnScreenSaver\cache\Local Storage\.
+                    settings.CachePath = ExceptionHandler.pathToDocs + @"\cache";
 
                     // Here you can set javascript flags.
                     // http://cefsharp.github.io/api/55.0.0/html/P_CefSharp_CefSettings_JavascriptFlags.htm
@@ -243,8 +248,12 @@ namespace FSS
         // Cannot be readonly since it is assigned in FetchDocumentsPathAsync().
         public static string pathToDocs = null;
 
-        // In release mode, sets the path to Documents\YourOwnScreenSaver. 
-        // In debug mode it simply sets it to C:\\yoss.
+        /**
+         * NOTE: Is not async, as making the app wait for this during startup make it never return. 
+         * 
+         * In release mode, sets the path to Documents\YourOwnScreenSaver. 
+         * In debug mode it simply sets it to C:\\yoss.
+         */
         public static async void FetchDocumentsPathAsync()
         {
             StorageFolder ourFolder = await ScreenSaver.FetchDocumentsPathAsync();

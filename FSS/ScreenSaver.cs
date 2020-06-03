@@ -87,10 +87,12 @@ namespace FSS
         // protected SensEvents SensEvents = new SensEvents();
 
         protected System.Timers.Timer aTimer;
+        protected System.Timers.Timer bTimer;
 
         private delegate void SafeCallDelegate();
         private delegate void delegateErrorInJavascript(string s);
         private delegate void delegateHideControlBox(bool b);
+        private delegate void delegateMinimizeOnMouseMove(int i);
 
         protected States State = States.None;
 
@@ -137,7 +139,11 @@ namespace FSS
         protected bool mouseShouldHide = false;
         protected bool mouseVisible = true;
         protected double hideMouseAfterMilliSeconds = 1000 * 3;
-        protected bool minimizeOnKeyboard = true;
+        protected bool minimizeOnKeyboard = false;
+        protected int minimumMouseMoveToMinimize = 32;   // -1 means don't minimize on mouse move.
+
+        protected Point lastMousePosition = new Point(0, 0);
+        protected DateTime lastStateChange = DateTime.MinValue; // Good to know when screensaver got into fullscreen or minimized. 
 
         // List of most performance counters:
         //  https://docs.microsoft.com/en-us/dotnet/framework/debug-trace-profile/performance-counters?view=netframework-4.8
@@ -214,7 +220,10 @@ namespace FSS
             this.lblMessage.Visible = false;
 #endif
 
+            // Upgrading cefsharp:
+            // https://github.com/cefsharp/CefSharp/issues/2990
             CefSharpSettings.LegacyJavascriptBindingEnabled = true;
+            CefSharpSettings.WcfEnabled = true;
 
             // Let me handle the shutdown, the automatics does not work anyway.
             // https://github.com/cefsharp/CefSharp/issues/820
@@ -223,8 +232,10 @@ namespace FSS
             // browser = new ChromiumWebBrowser("www.google.com");
             browser = new ChromiumWebBrowser(urlToLoad);
 
-            // aint working..
-            // browser.KeyDown += Browser_KeyDown;
+            // We want to see what keys are pressed, and the browser steal focus and all smart ways to get it,
+            // so use the keyboard handler to get it. (So we can minimize on key down)
+            yossKeyboardHandler daKeyboardHandler = new yossKeyboardHandler(this);
+            browser.KeyboardHandler = daKeyboardHandler;
 
             // Add our file loader for the javascript to call. (NOTE: No, it is not used for anything yet, but kept because it works.)
             jsYossGeneral fl = new jsYossGeneral();
@@ -236,8 +247,17 @@ namespace FSS
             //fl.SaveAsFile("murvlars anamma", "Murvlars.txt");
             // string content = fl.loadUserJavascript();
 
-            browser.RegisterJsObject("jsYossGeneral", fl);
-            browser.RegisterJsObject("jsYossContacts", yc);
+            browser.JavascriptObjectRepository.Register(
+                "jsYossGeneral", 
+                fl, 
+                isAsync: false, 
+                options: BindingOptions.DefaultBinder);
+
+            browser.JavascriptObjectRepository.Register(
+                "jsYossContacts",
+                yc,
+                isAsync: false,
+                options: BindingOptions.DefaultBinder);
 
             daPanel.Controls.Add(browser);
 
@@ -251,11 +271,17 @@ namespace FSS
             // of this code running.
             browserSetupDone = true;
 
-            // The timer checks every two seconds. 
+            // The timer checks every second. 
             aTimer = new System.Timers.Timer();
             aTimer.Elapsed += ATimer_Elapsed;
-            aTimer.Interval = 2000;
+            aTimer.Interval = 1000;
             aTimer.Enabled = true;
+
+            // The timer checks five times a second. 
+            bTimer = new System.Timers.Timer();
+            bTimer.Elapsed += BTimer_Elapsed;
+            bTimer.Interval = 200;
+            bTimer.Enabled = true;
 
             // First value are always 0.0, so get rid of it.
             cpuCounter.NextValue();
@@ -500,11 +526,15 @@ namespace FSS
          * Create the folder YourOwnScreenSaver if it does not exist.
          * 
          * Note: StorageFolder.Path gives the path as a string.
+         * Note: Also create the cache folder if it does not exists.
          */
         public static async Task<StorageFolder> FetchDocumentsPathAsync()
         {
             StorageFolder docsFolder = KnownFolders.DocumentsLibrary;
             StorageFolder ourFolder = await docsFolder.CreateFolderAsync(ScreenSaver.appName, CreationCollisionOption.OpenIfExists);
+
+            // Make sure the cache folder exists as well. (Do not await its construction though)
+            _ = ourFolder.CreateFolderAsync("cache", CreationCollisionOption.OpenIfExists);
 
             return ourFolder;
         }
@@ -613,6 +643,11 @@ namespace FSS
             }
 
             SetMessage(State.ToString());
+
+            if(result)
+            {
+                lastStateChange = DateTime.Now;
+            }
 
             return result;
         }
@@ -1081,6 +1116,19 @@ namespace FSS
             }
         }
 
+        public void MinimizeOnMouseMove(int minimumMove)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateMinimizeOnMouseMove(MinimizeOnMouseMove);
+                Invoke(d, new object[] { minimumMove });
+            }
+            else
+            {
+                minimumMouseMoveToMinimize = minimumMove;
+            }
+        }
+
         public void MinimizeOnKeyboard(bool pleaseDo)
         {
             if (this.InvokeRequired)
@@ -1094,6 +1142,25 @@ namespace FSS
             }
         }
         #endregion
+
+        /// <summary>
+        /// Minimize screen saver if minimizeOnKeyboard is set and running.
+        /// </summary>
+        public void KeyDownDoMinimize()
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new SafeCallDelegate(KeyDownDoMinimize);
+                Invoke(d, new object[] { });
+            }
+            else
+            {
+                if (minimizeOnKeyboard && State == States.Running)
+                {
+                    SetSState(States.Minimized);
+                }
+            }
+        }
 
         public bool MouseVisible
         {
@@ -1209,7 +1276,7 @@ namespace FSS
         }
 
         /**
-         * Called every two seconds.
+         * Called every second.
          */
         private void ATimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
@@ -1290,6 +1357,43 @@ namespace FSS
                     // Mouse moving, pointer hidden, show it.
                     MouseVisible = true;
                 }
+            }
+        }
+
+        private void BTimer_Elapsed(object sender, System.Timers.ElapsedEventArgs e)
+        {
+            if (State == States.Running)
+            {
+                if (minimumMouseMoveToMinimize > 0 && lastStateChange.AddSeconds(3) < DateTime.Now)
+                {
+                    // User want to minimize on mouse move, and it is at least three seconds ago screen saver started.
+
+                    // Whyy is it so hard to find docs about simple functionality like this? 
+                    int x = Math.Abs(lastMousePosition.X - Control.MousePosition.X);
+                    int y = Math.Abs(lastMousePosition.Y - Control.MousePosition.Y);
+
+                    if(x >= minimumMouseMoveToMinimize || y >= minimumMouseMoveToMinimize)
+                    {
+                        MinimizeScreenSaver();
+                    }
+                }
+
+                // Keep updated.
+                lastMousePosition = Control.MousePosition;
+            }
+        }
+
+        // Invoking since we call this from a timer, which is another thread.
+        protected void MinimizeScreenSaver()
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new SafeCallDelegate(MinimizeScreenSaver);
+                Invoke(d, new object[] { });
+            }
+            else
+            {
+                SetSState(States.Minimized);
             }
         }
 
@@ -1489,33 +1593,6 @@ namespace FSS
             //notifyIcon1.ContextMenuStrip.Show(Control.MousePosition);
         }
 
-        /// <summary>
-        /// A key got pressed. Minimize if set to do that, otherwise do nothing.
-        /// </summary>
-        private void ScreenSaver_KeyDown(object sender, KeyEventArgs e)
-        {
-            if(minimizeOnKeyboard && State == States.Running)
-            {
-                SetSState(States.Minimized);
-            }
-        }
-
-        private void ScreenSaver_KeyPress(object sender, KeyPressEventArgs e)
-        {
-            if (minimizeOnKeyboard && State == States.Running)
-            {
-                SetSState(States.Minimized);
-            }
-        }
-
-        private void Browser_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (minimizeOnKeyboard && State == States.Running)
-            {
-                SetSState(States.Minimized);
-            }
-        }
-
         // Does not exist in Forms..
         // https://social.msdn.microsoft.com/Forums/windowsapps/en-US/96f3dc34-cb5c-485c-a70e-b43e78a61aa0/how-can-i-detect-how-my-app-was-started-via-start-menu-or-when-windows-start?forum=wpdevelop
         //protected override void OnActivated(IActivatedEventArgs args)
@@ -1678,14 +1755,22 @@ namespace FSS
 
     public class yossKeyboardHandler : IKeyboardHandler
     {
+        protected ScreenSaver screenSaver;
+        public yossKeyboardHandler(ScreenSaver screenSaver)
+        {
+            this.screenSaver = screenSaver;
+        }
+
         public bool OnKeyEvent(IWebBrowser chromiumWebBrowser, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey)
         {
-            throw new NotImplementedException();
+            return false;
         }
 
         public bool OnPreKeyEvent(IWebBrowser chromiumWebBrowser, IBrowser browser, KeyType type, int windowsKeyCode, int nativeKeyCode, CefEventFlags modifiers, bool isSystemKey, ref bool isKeyboardShortcut)
         {
-            throw new NotImplementedException();
+            screenSaver.KeyDownDoMinimize();
+
+            return false;
         }
     }
 

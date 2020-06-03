@@ -193,8 +193,6 @@
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.ScreenSaver_FormClosed);
             this.Shown += new System.EventHandler(this.ScreenSaver_Shown);
             this.Enter += new System.EventHandler(this.ScreenSaver_Enter);
-            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.ScreenSaver_KeyDown);
-            this.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.ScreenSaver_KeyPress);
             this.Resize += new System.EventHandler(this.ScreenSaver_Resize);
             this.contextMenuStripNotifyIcon.ResumeLayout(false);
             this.daPanel.ResumeLayout(false);

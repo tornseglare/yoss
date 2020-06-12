@@ -140,7 +140,8 @@ namespace FSS
         protected bool mouseVisible = true;
         protected double hideMouseAfterMilliSeconds = 1000 * 3;
         protected bool minimizeOnKeyboard = false;
-        protected int minimumMouseMoveToMinimize = 32;   // -1 means don't minimize on mouse move.
+        protected int minimumMouseMoveToMinimize = -1;   // -1 means don't minimize on mouse move.
+        protected bool minimizeOnMouseClick = false;
 
         protected Point lastMousePosition = new Point(0, 0);
         protected DateTime lastStateChange = DateTime.MinValue; // Good to know when screensaver got into fullscreen or minimized. 
@@ -258,6 +259,9 @@ namespace FSS
                 yc,
                 isAsync: false,
                 options: BindingOptions.DefaultBinder);
+
+            // We want to be in control of the right click menu, i.e disable it.
+            browser.MenuHandler = new yossContextMenuHandler();
 
             daPanel.Controls.Add(browser);
 
@@ -1116,6 +1120,28 @@ namespace FSS
             }
         }
 
+        /**
+         * Minimize the screen saver.
+         */
+        public void HideScreenSaver(string messageToShow)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateErrorInJavascript(HideScreenSaver);
+                Invoke(d, new object[] { messageToShow });
+            }
+            else
+            {
+                if (State == States.Running)
+                {
+                    if(messageToShow != "")
+                        MessageToShowOnNextMinimize = messageToShow;
+
+                    SetSState(States.Minimized);
+                }
+            }
+        }
+
         public void MinimizeOnMouseMove(int minimumMove)
         {
             if (this.InvokeRequired)
@@ -1126,6 +1152,19 @@ namespace FSS
             else
             {
                 minimumMouseMoveToMinimize = minimumMove;
+            }
+        }
+
+        public void MinimizeOnMouseClick(bool doIt)
+        {
+            if (this.InvokeRequired)
+            {
+                var d = new delegateHideControlBox(MinimizeOnMouseClick);
+                Invoke(d, new object[] { doIt });
+            }
+            else
+            {
+                minimizeOnMouseClick = doIt;
             }
         }
 
@@ -1546,8 +1585,6 @@ namespace FSS
             }
         }
 
-
-
         private void ScreenSaver_FormClosed(object sender, FormClosedEventArgs e)
         {
             // By setting CefSharpSettings.ShutdownOnExit to false in the constructor, we can manually dispose browser object.
@@ -1598,6 +1635,36 @@ namespace FSS
         //protected override void OnActivated(IActivatedEventArgs args)
         //{
         //}
+    }
+
+    /// <summary>
+    /// Disable the right click menu.
+    /// 
+    /// Here's how to modify it's content:
+    /// https://ourcodeworld.com/articles/read/449/how-to-add-new-items-to-the-native-context-menu-on-a-cefsharp-control-in-winforms
+    /// </summary>
+    public class yossContextMenuHandler : IContextMenuHandler
+    {
+        public void OnBeforeContextMenu(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IContextMenuParams parameters, IMenuModel model)
+        {
+            // do nothing.
+        }
+
+        public bool OnContextMenuCommand(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IContextMenuParams parameters, CefMenuCommand commandId, CefEventFlags eventFlags)
+        {
+            return false;
+        }
+
+        public void OnContextMenuDismissed(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame)
+        {
+            // do nothing.
+        }
+
+        public bool RunContextMenu(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IContextMenuParams parameters, IMenuModel model, IRunContextMenuCallback callback)
+        {
+            // For some reason, it should return true to disable the menu. "For custom display return true.." seem to tell it to bugger off an leave it to me.
+            return true;
+        }
     }
 
     /**

@@ -85,6 +85,8 @@ Du kan väl göra ett 3D-demo i skärmsläckaren?
   BUGG: om nåt blir 'färdigt' bakom skärmsläckaren, så förlorar den fokus, men förblir högst upp på skärmen. 
     <-Då pausar javascriptet. Synd.
     <-Alt+F4 stänger programmet som ligger i bakgrunden, ifall det försökt få fokus. (skärmsläckaren har tappat fokus)
+    <-OBS: Se eventet ScreenSaver_Deactivate() där du kör this.Activate(); för att återfå fokus. Fungerar inte det? 
+      <-Vilken app var det som blev 'färdig' ?? Svårt att testa nu ju..
     
   BUGG: chromium ligger gärna kvar och skräpar.. om det är skärmsläckaren eller wikipediaätaren vet jag inte. De går inte heller att avsluta..
     <-Kolla så det inte är wikiätarn, det är äldre kod så den kan vara den skyldige. 
@@ -93,7 +95,6 @@ Du kan väl göra ett 3D-demo i skärmsläckaren?
 
   Skärmsläckaren hade startat när jag loggade in efter en omstart, så det är något i logiken där som inte fungerar.
     <-Ne, det är 'rätt', för den måste anta att den startas från startmenyn. Det blir rätt så fort man loggar in, för sedan upptäcker den korrekt att man låser datorn. (Tvärtom hade vart värre, då hade den inte startat ifall man startade från startmenyn.)
-
 }
 
 

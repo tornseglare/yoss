@@ -1,38 +1,5 @@
 {
-  Till version 1.5 !! 
-  
-  The new folder \Documents\YourOwnScreenSaver\cache now contains the browsers cache-structure. It can be deleted at any time, but I guess it might be useful when you are debugging if you are using cookies and localstorage in your javascript.
-  For example, calling 
-    localStorage.setItem("fancyName", "Some fancy value to store");
-  ends up in \Documents\YourOwnScreenSaver\cache\Local Storage\leveldb\000003.log. 
-  Just make sure "fancyName" is unique to your screensaver as different screensavers will share the same local storage.
-  
-  In i dokumentationen online:
-    minimizeOnMouseMove
-    CODE: 
-    jsYossGeneral.minimizeOnMouseMove(32);
-    Minimize the screen saver when mouse pointer is moved 32 pixels or more in any direction. Disabled for the first three seconds after screen saver is activated.
-    
-    Call with -1 to disable minimize on mouse move. Default is disabled.
-  
-  TODO: Lägg till yoss_general.js när den är färdig.
-    <-Kolla in localStorage-biten nu när du kan kolla vad som hamnar i 000003.log filen. 
-  TODO: Testa att göra en ren installation i ditt test-windows!
-
-  ONGOING: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
-        DONE: minimizeOnMouseMove(minimumMove) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
-        minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
-
-  NU: De flesta krashar som händer är denna: "clr_exception_system.io.filenotfoundexception_clrsetup_missingassembly_cefsharp.core.dll"
-    https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#Runtime_dependencies
-    DONE: Jmfr listan med filer som måste vara med: https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution)
-    
-    Enligt docs:
-    Cefsharp 65.0.0 and above	-> VC++ v2015, .NET	v4.5.2
-      <-TODO: Så i princip ska du ta med de redistributable packages som microsoft har, läs här:
-        https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=vs-2019
-        TODO: Testa installationen på en ren windows emulering sen.
-          <-Windows Sandbox är ren och enkel, men tyvärr fungerar inte Windows Store där. 
+  Till nästa version! Jag klippte ut det här till nästa version för det bara växer.
   
   ONGOING: Titta igen på ett addon, ett köpe. Det ska ju innehålla nåt vettigt också!
     NOTE: I samband med att du släpper addonet kan du erbjuda det gratis till existerande användare! "promotional code"
@@ -66,7 +33,58 @@
           https://docs.microsoft.com/en-us/uwp/api/windows.system.power
         kamera och sådant intressant:
           https://docs.microsoft.com/en-us/uwp/api/windows.devices.perception
-       
+}
+
+{
+  Till version 1.5 !! 
+    
+  In i dokumentationen online:
+  {
+    minimizeOnMouseMove
+    CODE: 
+    jsYossGeneral.minimizeOnMouseMove(32);
+    Minimize the screen saver when mouse pointer is moved 32 pixels or more in any direction. Disabled for the first three seconds after screen saver is activated.
+    
+    Call with -1 to disable minimize on mouse move. Default is disabled.
+
+    hideScreenSaver
+    CODE: 
+    jsYossGeneral.hideScreenSaver("It's full of stars!");
+    Minimize the screen saver, popping up the given message in the windows ballon tip title. Please note that when the screen saver gets minimized the javascript also gets paused.
+    
+    CODE: 
+    jsYossGeneral.hideScreenSaver("");
+    No message will be shown when screen saver is minimized.
+    
+    localStorage
+    You can now store and retrieve data from the ordinary localStorage. See the new screen saver yoss_local_storage.js for an example.
+    
+    The new folder \Documents\YourOwnScreenSaver\cache now contains the browsers cache-structure. It can be deleted at any time, but I guess it might be useful when you are debugging if you are using cookies and localstorage in your javascript.
+    For example, calling 
+      localStorage.setItem("fancyName", "Some fancy value to store");
+    ends up in \Documents\YourOwnScreenSaver\cache\Local Storage\leveldb\000003.log. 
+    
+    Just make sure "fancyName" is unique to your screensaver as different screensavers will share the same local storage.
+
+  }
+  
+  TODO: Skapa och lägg till yoss_local_storage.js, ska innehålla ett jätteenkelt exempel för att spara och ladda data.
+  
+  TODO: Lägg till yoss_general.js när den är färdig.
+    <-Kolla in localStorage-biten nu när du kan kolla vad som hamnar i 000003.log filen. 
+
+  TODO: Testa att göra en ren installation i ditt test-windows!
+    NU: De flesta krashar som händer är denna: "clr_exception_system.io.filenotfoundexception_clrsetup_missingassembly_cefsharp.core.dll"
+      https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#Runtime_dependencies
+      DONE: Jmfr listan med filer som måste vara med: https://github.com/cefsharp/CefSharp/wiki/Output-files-description-table-(Redistribution)
+      
+      Enligt docs:
+      Cefsharp 65.0.0 and above	-> VC++ v2015, .NET	v4.5.2
+        <-TODO: Så i princip ska du ta med de redistributable packages som microsoft har, läs här:
+          https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=vs-2019
+          TODO: Testa installationen på en ren windows emulering sen.
+            <-Windows Sandbox är ren och enkel, men tyvärr fungerar inte Windows Store där. 
+         
   ONGOING: Gör en video till store, det ser så mycket coolare ut.
     <-FIXAT: Den måste vara 1920x1080 !! 
       https://www.onlineconverter.com
@@ -77,8 +95,18 @@
     docs:
       https://docs.microsoft.com/sv-se/windows/uwp/publish/app-screenshots-and-images#trailers 
 
+  FIXAT: Det verkar som om man kan högerklicka och få upp en meny nu för tiden. Se hur du kan disabla den, eller om det bara är i debugläge?
+    <-Nope, alltid! Måste disablas.
+    <-Se yossContextMenuHandler.
+
+  DONE: Några fler funktioner som kan vara bra att ha i jsYossGeneral:
+        DONE: minimizeOnMouseMove(minimumMove) - Samma, så fort musen rör sig mer än x pixels minimeras skärmisen. Default är false.
+        NOPE: minimizeOnMouseClick(true) - Samma, höger/vänsterklick minimerar. Default false.
+          <-Helt jävla omöjligt med cefsharp vad det verkar..
+        DONE: hideScreenSaver() - Minimerar skärmsläckaren.
+
   DONE: En skärmsläckare borde kunna spara data i Storage.
-    <-Se test i yoss_general.js !!
+    <-Se test i yoss_general.js !! Det fungerar att spara och sedan ladda, även om man startar om själva appen.
     <-Se Program.cs rad 118:
       settings.CachePath = ExceptionHandler.pathToDocs + @"\cache";
       <-Detta fungerar, den skapar en hög med cache-filer i den här katalogen. 

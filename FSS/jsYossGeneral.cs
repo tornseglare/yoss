@@ -59,6 +59,14 @@ namespace FSS
             ScreenSaver.GetInstance().HideMouse(doHide);
         }
 
+        /**
+         * Minimize the screen saver.
+         * 
+         */
+        public void hideScreenSaver(string messageToShow)
+        {
+            ScreenSaver.GetInstance().HideScreenSaver(messageToShow);
+        }
 
         /**
          * Minimize screen saver if mouse is moved more than minimumMove pixels in the x or y axis.
@@ -69,6 +77,11 @@ namespace FSS
         public void minimizeOnMouseMove(int minimumMove)
         {
             ScreenSaver.GetInstance().MinimizeOnMouseMove(minimumMove);
+        }
+
+        public void minimizeOnMouseClick(bool doIt)
+        {
+            ScreenSaver.GetInstance().MinimizeOnMouseClick(doIt);
         }
 
         /**

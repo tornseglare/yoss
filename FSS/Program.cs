@@ -115,6 +115,7 @@ namespace FSS
                         IsSecure = true     //treated with the same security rules as those applied to "https" URLs
                     });
 
+
                     // Disabling cache since we want the button "Reload script" to actually reload it from disc.
                     settings.CachePath = null;
                     settings.CefCommandLineArgs.Add("disable-application-cache", "1");

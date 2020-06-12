@@ -65,34 +65,34 @@
             this.bootScreensaverToolStripMenuItem,
             this.quitToolStripMenuItem});
             this.contextMenuStripNotifyIcon.Name = "contextMenuStripNotifyIcon";
-            this.contextMenuStripNotifyIcon.Size = new System.Drawing.Size(196, 100);
+            this.contextMenuStripNotifyIcon.Size = new System.Drawing.Size(170, 92);
             // 
             // menuItemPauseScreensaver
             // 
             this.menuItemPauseScreensaver.CheckOnClick = true;
             this.menuItemPauseScreensaver.Name = "menuItemPauseScreensaver";
-            this.menuItemPauseScreensaver.Size = new System.Drawing.Size(195, 24);
+            this.menuItemPauseScreensaver.Size = new System.Drawing.Size(169, 22);
             this.menuItemPauseScreensaver.Text = "Pause screensaver";
             this.menuItemPauseScreensaver.Click += new System.EventHandler(this.MenuItemPauseScreensaver_Click);
             // 
             // menuItemSettings
             // 
             this.menuItemSettings.Name = "menuItemSettings";
-            this.menuItemSettings.Size = new System.Drawing.Size(195, 24);
+            this.menuItemSettings.Size = new System.Drawing.Size(169, 22);
             this.menuItemSettings.Text = "Settings";
             this.menuItemSettings.Click += new System.EventHandler(this.MenuItemSettings_Click);
             // 
             // bootScreensaverToolStripMenuItem
             // 
             this.bootScreensaverToolStripMenuItem.Name = "bootScreensaverToolStripMenuItem";
-            this.bootScreensaverToolStripMenuItem.Size = new System.Drawing.Size(195, 24);
+            this.bootScreensaverToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
             this.bootScreensaverToolStripMenuItem.Text = "Boot screensaver";
             this.bootScreensaverToolStripMenuItem.Click += new System.EventHandler(this.BootScreensaverToolStripMenuItem_Click);
             // 
             // quitToolStripMenuItem
             // 
             this.quitToolStripMenuItem.Name = "quitToolStripMenuItem";
-            this.quitToolStripMenuItem.Size = new System.Drawing.Size(195, 24);
+            this.quitToolStripMenuItem.Size = new System.Drawing.Size(169, 22);
             this.quitToolStripMenuItem.Text = "Quit";
             this.quitToolStripMenuItem.Click += new System.EventHandler(this.QuitToolStripMenuItem_Click);
             // 
@@ -104,11 +104,9 @@
             this.daPanel.Controls.Add(this.lblMessage);
             this.daPanel.Controls.Add(this.btnMinimize);
             this.daPanel.Controls.Add(this.btnClose);
-            this.daPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.daPanel.Location = new System.Drawing.Point(0, 0);
-            this.daPanel.Margin = new System.Windows.Forms.Padding(4);
             this.daPanel.Name = "daPanel";
-            this.daPanel.Size = new System.Drawing.Size(1139, 545);
+            this.daPanel.Size = new System.Drawing.Size(672, 443);
             this.daPanel.TabIndex = 0;
             this.daPanel.Enter += new System.EventHandler(this.daPanel_Enter);
             this.daPanel.Leave += new System.EventHandler(this.daPanel_Leave);
@@ -116,10 +114,9 @@
             // btnPause
             // 
             this.btnPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnPause.Location = new System.Drawing.Point(135, 505);
-            this.btnPause.Margin = new System.Windows.Forms.Padding(4);
+            this.btnPause.Location = new System.Drawing.Point(101, 410);
             this.btnPause.Name = "btnPause";
-            this.btnPause.Size = new System.Drawing.Size(33, 27);
+            this.btnPause.Size = new System.Drawing.Size(25, 22);
             this.btnPause.TabIndex = 4;
             this.btnPause.Text = "P";
             this.btnPause.UseVisualStyleBackColor = true;
@@ -128,10 +125,9 @@
             // btnSettings
             // 
             this.btnSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnSettings.Location = new System.Drawing.Point(93, 505);
-            this.btnSettings.Margin = new System.Windows.Forms.Padding(4);
+            this.btnSettings.Location = new System.Drawing.Point(70, 410);
             this.btnSettings.Name = "btnSettings";
-            this.btnSettings.Size = new System.Drawing.Size(33, 27);
+            this.btnSettings.Size = new System.Drawing.Size(25, 22);
             this.btnSettings.TabIndex = 3;
             this.btnSettings.Text = "S";
             this.btnSettings.UseVisualStyleBackColor = true;
@@ -141,20 +137,18 @@
             // 
             this.lblMessage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblMessage.AutoSize = true;
-            this.lblMessage.Location = new System.Drawing.Point(1067, 510);
-            this.lblMessage.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblMessage.Location = new System.Drawing.Point(618, 414);
             this.lblMessage.Name = "lblMessage";
-            this.lblMessage.Size = new System.Drawing.Size(59, 17);
+            this.lblMessage.Size = new System.Drawing.Size(45, 13);
             this.lblMessage.TabIndex = 2;
             this.lblMessage.Text = "no state";
             // 
             // btnMinimize
             // 
             this.btnMinimize.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnMinimize.Location = new System.Drawing.Point(52, 505);
-            this.btnMinimize.Margin = new System.Windows.Forms.Padding(4);
+            this.btnMinimize.Location = new System.Drawing.Point(39, 410);
             this.btnMinimize.Name = "btnMinimize";
-            this.btnMinimize.Size = new System.Drawing.Size(33, 27);
+            this.btnMinimize.Size = new System.Drawing.Size(25, 22);
             this.btnMinimize.TabIndex = 1;
             this.btnMinimize.Text = "_";
             this.btnMinimize.UseVisualStyleBackColor = true;
@@ -163,10 +157,9 @@
             // btnClose
             // 
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnClose.Location = new System.Drawing.Point(4, 505);
-            this.btnClose.Margin = new System.Windows.Forms.Padding(4);
+            this.btnClose.Location = new System.Drawing.Point(3, 410);
             this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(40, 27);
+            this.btnClose.Size = new System.Drawing.Size(30, 22);
             this.btnClose.TabIndex = 0;
             this.btnClose.Text = "X";
             this.btnClose.UseVisualStyleBackColor = true;
@@ -174,15 +167,14 @@
             // 
             // ScreenSaver
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.BackColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.ClientSize = new System.Drawing.Size(1139, 545);
+            this.ClientSize = new System.Drawing.Size(854, 443);
             this.Controls.Add(this.daPanel);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "ScreenSaver";
             this.ShowInTaskbar = false;
             this.Text = "yoss";

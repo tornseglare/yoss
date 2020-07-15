@@ -141,7 +141,6 @@ namespace FSS
         protected double hideMouseAfterMilliSeconds = 1000 * 3;
         protected bool minimizeOnKeyboard = false;
         protected int minimumMouseMoveToMinimize = -1;   // -1 means don't minimize on mouse move.
-        protected bool minimizeOnMouseClick = false;
 
         protected Point lastMousePosition = new Point(0, 0);
         protected DateTime lastStateChange = DateTime.MinValue; // Good to know when screensaver got into fullscreen or minimized. 
@@ -161,7 +160,7 @@ namespace FSS
         protected SettingsForm settingsForm;
         protected WelcomeForm welcomeForm;
 
-        protected Boolean MaximizeInDebug = true; // false if you want the window "normal".
+        protected Boolean MaximizeInDebug = true; // false if you want the window "normal". In normal window state, the devconsole is visible, so set MaximizeInDebug to false if you need the deconsole.
 
         protected static ScreenSaver theSnigelton = null;
 
@@ -692,9 +691,10 @@ namespace FSS
             else
             {
                 this.WindowState = FormWindowState.Normal;
-            }
 
-            browser.ShowDevTools();
+                // It messes with the fullscreen so show only in normal window state.
+                browser.ShowDevTools();
+            }
 #else
             this.WindowState = FormWindowState.Maximized;
 #endif
@@ -807,7 +807,6 @@ namespace FSS
                 }*/
             }
 
-            int a = 3;
             //System.Runtime.InteropServices.WindowsRuntime.WindowsRuntimeBuffer
             //System.ServiceProcess
             //Windows.ApplicationModel.Background
@@ -1152,19 +1151,6 @@ namespace FSS
             else
             {
                 minimumMouseMoveToMinimize = minimumMove;
-            }
-        }
-
-        public void MinimizeOnMouseClick(bool doIt)
-        {
-            if (this.InvokeRequired)
-            {
-                var d = new delegateHideControlBox(MinimizeOnMouseClick);
-                Invoke(d, new object[] { doIt });
-            }
-            else
-            {
-                minimizeOnMouseClick = doIt;
             }
         }
 
@@ -1720,7 +1706,13 @@ namespace FSS
 
                     // if() probably unneccesary since ReadAllText() throws an exception if file are not found.
                     if(fileContent != null)
-                        return ResourceHandler.FromString(fileContent, extension);
+                    {
+                        // Deprecated:
+                        // return ResourceHandler.FromString(fileContent, extension);
+
+                        // Nice to know it is possible to specify which params to give.
+                        return ResourceHandler.FromString(fileContent, mimeType: Cef.GetMimeType(extension));
+                    }
                 }
                 catch(Exception)
                 {
@@ -1753,14 +1745,14 @@ namespace FSS
                             {
                                 string fileContent = File.ReadAllText(p);
                                 if (fileContent != null)
-                                    return ResourceHandler.FromString(fileContent, extension);
+                                    return ResourceHandler.FromString(fileContent, mimeType: Cef.GetMimeType(extension));
                                 break;
                             }
                         default:
                             {
                                 byte[] fileContent = File.ReadAllBytes(p);
                                 if (fileContent != null)
-                                    return ResourceHandler.FromByteArray(fileContent, extension);
+                                    return ResourceHandler.FromByteArray(fileContent, mimeType: Cef.GetMimeType(extension));
                                 break;
                             }
                     }

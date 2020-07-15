@@ -79,11 +79,6 @@ namespace FSS
             ScreenSaver.GetInstance().MinimizeOnMouseMove(minimumMove);
         }
 
-        public void minimizeOnMouseClick(bool doIt)
-        {
-            ScreenSaver.GetInstance().MinimizeOnMouseClick(doIt);
-        }
-
         /**
          * Set to true to minimize screen saver if any keyboard button is pressed.
          * 

@@ -104,9 +104,10 @@
             this.daPanel.Controls.Add(this.lblMessage);
             this.daPanel.Controls.Add(this.btnMinimize);
             this.daPanel.Controls.Add(this.btnClose);
+            this.daPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.daPanel.Location = new System.Drawing.Point(0, 0);
             this.daPanel.Name = "daPanel";
-            this.daPanel.Size = new System.Drawing.Size(672, 443);
+            this.daPanel.Size = new System.Drawing.Size(854, 443);
             this.daPanel.TabIndex = 0;
             this.daPanel.Enter += new System.EventHandler(this.daPanel_Enter);
             this.daPanel.Leave += new System.EventHandler(this.daPanel_Leave);
@@ -137,7 +138,7 @@
             // 
             this.lblMessage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.lblMessage.AutoSize = true;
-            this.lblMessage.Location = new System.Drawing.Point(618, 414);
+            this.lblMessage.Location = new System.Drawing.Point(800, 414);
             this.lblMessage.Name = "lblMessage";
             this.lblMessage.Size = new System.Drawing.Size(45, 13);
             this.lblMessage.TabIndex = 2;

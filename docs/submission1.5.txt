@@ -68,11 +68,36 @@
 
   }
   
-  TODO: Skapa och lägg till yoss_local_storage.js, ska innehålla ett jätteenkelt exempel för att spara och ladda data.
-  
-  TODO: Lägg till yoss_general.js när den är färdig.
-    <-Kolla in localStorage-biten nu när du kan kolla vad som hamnar i 000003.log filen. 
+  {
+    Nya skärmsläckare upp online: 
+      yoss_local_storage.js
+      yoss_general.js - Usage examples of the jsYossGeneral library.
+  }
+    
+  DUM/FIXAT: Det går inte ens att debugga skiten längre! Checka ut en äldre version o se vad fan som hänt.
+    The process has no package identity.
+    <-För du har glömt att du måste debugga WappPackagingProjectet, du kan inte köra Fancy Screen Saver projektet direkt.
+    
+  TODO: Just nu funkar det inte att köra Publish, felet som visas i visual studio blir: 
+    1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot E:\Use\Programming\CSharp\yoss\WappPackagingProject\ -ConfigXml obj\x64\Release\priconfig.xml -OutputFile E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\resources.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -Verbose -Overwrite  
+    1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot obj\x64\Release\PackageLayout\ -ConfigXml obj\x64\Release\split.priconfig.xml -OutputFile obj\x64\Release\split.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -MappingFile AppX -Verbose -Overwrite  
+    1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot obj\x64\Release\PackageUploadLayout\ -ConfigXml obj\x64\Release\Upload\split.priconfig.xml -OutputFile obj\x64\Release\Upload\split.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -MappingFile AppX -Verbose -Overwrite  
+    1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe Dump -IndexFile obj\x64\Release\split.pri -OutputFile obj\x64\Release\split.pri.xml -Verbose -Overwrite  
+    1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot obj\x64\Release\PackageLayout\ -ConfigXml obj\x64\Release\filemap.priconfig.xml -OutputFile obj\x64\Release\filemap.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -MappingFile AppX -Verbose -Overwrite  
+    1>An attempt was made to load a program with an incorrect format.
+    1>0xdef00001 - Unspecified error occurred.  
+    
+    Fortfarande:
+      Error		PRI175: 0x8007000b - Processing Resources failed with error: An attempt was made to load a program with an incorrect format.	WappPackagingProject	GENERATEPROJECTPRIFILE	1	
+      <-Trots uppdatering till senaste versionerna av cefsharp, .net senaste versionen, rebuild och så vidare.
+    1. Prova några varianter till i Publish. 
+    2. Checka ut en äldre version av skiten i en ny katalog och testa igen. Sen får du köra en diff för att se vad det går sönder av.
+      <-Samma fel!
+    
+    Jag postade till forumet: (15/7)
+      https://social.msdn.microsoft.com/Forums/en-US/f94a43bc-f10c-4399-b87b-7c213438e3a1/creating-app-package-for-microsoft-store-fails-with-newer-version-of-visual-studio?forum=windowscompatibility
 
+    
   TODO: Testa att göra en ren installation i ditt test-windows!
     NU: De flesta krashar som händer är denna: "clr_exception_system.io.filenotfoundexception_clrsetup_missingassembly_cefsharp.core.dll"
       https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#Runtime_dependencies
@@ -82,8 +107,10 @@
       Cefsharp 65.0.0 and above	-> VC++ v2015, .NET	v4.5.2
         <-TODO: Så i princip ska du ta med de redistributable packages som microsoft har, läs här:
           https://docs.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files?view=vs-2019
+          <-MEN: Jag har uppdaterat till version 81 av cefsharp, så testa igen!
           TODO: Testa installationen på en ren windows emulering sen.
-            <-Windows Sandbox är ren och enkel, men tyvärr fungerar inte Windows Store där. 
+            <-NOPE: Windows Sandbox är ren och enkel, men tyvärr fungerar inte Windows Store där. 
+            <-OBS: Starta Hyper-V Manager, starta vm "Windows 10". Där har jag testat Plump, och även yoss.
          
   ONGOING: Gör en video till store, det ser så mycket coolare ut.
     <-FIXAT: Den måste vara 1920x1080 !! 
@@ -94,6 +121,10 @@
         
     docs:
       https://docs.microsoft.com/sv-se/windows/uwp/publish/app-screenshots-and-images#trailers 
+
+  DONE: Lägg till yoss_general.js när den är färdig.
+
+  DONE: Skapa och lägg till yoss_local_storage.js, ska innehålla ett jätteenkelt exempel för att spara och ladda data.
 
   FIXAT: Det verkar som om man kan högerklicka och få upp en meny nu för tiden. Se hur du kan disabla den, eller om det bara är i debugläge?
     <-Nope, alltid! Måste disablas.

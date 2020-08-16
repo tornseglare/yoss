@@ -77,8 +77,9 @@
   DUM/FIXAT: Det går inte ens att debugga skiten längre! Checka ut en äldre version o se vad fan som hänt.
     The process has no package identity.
     <-För du har glömt att du måste debugga WappPackagingProjectet, du kan inte köra Fancy Screen Saver projektet direkt.
-    
-  TODO: Just nu funkar det inte att köra Publish, felet som visas i visual studio blir: 
+      
+  FIXAT: Just nu funkar det inte att köra Publish, felet som visas i visual studio blir: 
+  {
     1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot E:\Use\Programming\CSharp\yoss\WappPackagingProject\ -ConfigXml obj\x64\Release\priconfig.xml -OutputFile E:\Use\Programming\CSharp\yoss\WappPackagingProject\bin\x64\Release\resources.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -Verbose -Overwrite  
     1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot obj\x64\Release\PackageLayout\ -ConfigXml obj\x64\Release\split.priconfig.xml -OutputFile obj\x64\Release\split.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -MappingFile AppX -Verbose -Overwrite  
     1>C:\Program Files (x86)\Windows Kits\10\bin\10.0.17134.0\x64\MakePri.exe New -ProjectRoot obj\x64\Release\PackageUploadLayout\ -ConfigXml obj\x64\Release\Upload\split.priconfig.xml -OutputFile obj\x64\Release\Upload\split.pri -IndexName 48472MadskullCreations.YourOwnScreenSaver -MappingFile AppX -Verbose -Overwrite  
@@ -97,7 +98,34 @@
     Jag postade till forumet: (15/7)
       https://social.msdn.microsoft.com/Forums/en-US/f94a43bc-f10c-4399-b87b-7c213438e3a1/creating-app-package-for-microsoft-store-fails-with-newer-version-of-visual-studio?forum=windowscompatibility
 
-    
+      Svar:
+        To access the packaging and deployment event logs by using Event Viewer, follow these steps:
+
+        Perform one of the following steps:
+
+        Click Start on the Windows menu, type Event Viewer, and press Enter.
+        Run eventvwr.msc.
+        In the left page, expand Event Viewer (Local) > Applications and Services Logs > Microsoft > Windows.
+
+        Check for available logs under these categories:
+
+        AppxPackagingOM > Microsoft-Windows-AppxPackaging/Operational
+        AppXDeployment-Server > Microsoft-Windows-AppXDeploymentServer/Operational
+        Start by looking at the logs under AppXDeployment-Server. If the error was caused by 0x80073CF0 or ERROR_INSTALL_OPEN_PACKAGE_FAILED, additional details may be present in the AppxpackagingOM logs.
+
+        You can also use the Get-AppxLog command in PowerShell to get the first few logged events.
+        
+        <-Korrekt, jag får upp en massa skummlich meddelanden, som detta:
+            App manifest validation warning: Declared namespace http://schemas.microsoft.com/developer/appx/2015/build is inapplicable, it will be ignored during manifest processing.
+          Se denna länken med:
+            https://developercommunity.visualstudio.com/content/problem/229843/can-not-create-app-package-manifest-validation-err.html
+
+    DONE: Om jag inte får ett helt underbart enkelt svar i forumet, så får du starta ett helt nytt projekt, sätta upp samma två wapp+skärmsläckare fast tomma och dumma, och se om det går att göra en publish. 
+      Jag skapade ett projekt med cefsharp här: E:\Use\Programming\CSharp\AktieSpekulator\AktieSpekulator
+      och fick samma problem med create app package. Det gick att förklara problemet lite mer koncist då, postade och fick svar här:
+        LÖSNINGEN: https://stackoverflow.com/questions/63332539/creating-an-app-package-through-a-windows-application-packaging-project-fails-to
+  }
+  
   TODO: Testa att göra en ren installation i ditt test-windows!
     NU: De flesta krashar som händer är denna: "clr_exception_system.io.filenotfoundexception_clrsetup_missingassembly_cefsharp.core.dll"
       https://github.com/cefsharp/CefSharp/wiki/Frequently-asked-questions#Runtime_dependencies

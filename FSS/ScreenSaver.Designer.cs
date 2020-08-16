@@ -48,7 +48,7 @@
             // 
             // notifyIcon1
             // 
-            this.notifyIcon1.BalloonTipText = "Doubleclick icon in system tray to show again";
+            this.notifyIcon1.BalloonTipText = "Click icon in system tray to show again";
             this.notifyIcon1.BalloonTipTitle = "-";
             this.notifyIcon1.ContextMenuStrip = this.contextMenuStripNotifyIcon;
             this.notifyIcon1.Icon = ((System.Drawing.Icon)(resources.GetObject("notifyIcon1.Icon")));
